@@ -1,4 +1,73 @@
-<!doctype html>
+/* ATLAS — FLOATING PEARL COMPOSITION */
+
+.home-hero {
+  position: relative;
+  display: block;
+  min-height: 260px;
+  padding: 34px;
+  overflow: visible;
+
+  border: 1px solid rgba(190,212,240,.24);
+  border-radius: 25px;
+
+  background:
+    radial-gradient(ellipse at 85% 50%,
+      rgba(112,157,211,.18), transparent 42%),
+    linear-gradient(115deg,#233a59,#101d32 76%);
+
+  box-shadow: var(--shadow);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 185px);
+}
+
+.home-hero .pearl-stage {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: -48px;
+  margin-top: -95px;
+  width: 190px;
+  height: 190px;
+  flex-shrink: 0;
+}
+
+.home-hero .hero-date {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 185px);
+  margin-top: 30px;
+  color: #c2d1e3;
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: capitalize;
+}
+
+.hero-symbol {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    min-height: 230px;
+    padding: 26px 22px;
+  }
+
+  .hero-content,
+  .home-hero .hero-date {
+    width: calc(100% - 115px);
+  }
+
+  .home-hero .pearl-stage {
+    width: 145px;
+    height: 145px;
+    right: -30px;
+    margin-top: -72px;
+  }
+}<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -1713,6 +1782,76 @@ dialog::backdrop{
   .pearl-stage,
   .pearl-orbit {
     animation: none;
+  }
+}
+   /* ATLAS — FLOATING PEARL COMPOSITION */
+
+.home-hero {
+  position: relative;
+  display: block;
+  min-height: 260px;
+  padding: 34px;
+  overflow: visible;
+
+  border: 1px solid rgba(190,212,240,.24);
+  border-radius: 25px;
+
+  background:
+    radial-gradient(ellipse at 85% 50%,
+      rgba(112,157,211,.18), transparent 42%),
+    linear-gradient(115deg,#233a59,#101d32 76%);
+
+  box-shadow: var(--shadow);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 185px);
+}
+
+.home-hero .pearl-stage {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: -48px;
+  margin-top: -95px;
+  width: 190px;
+  height: 190px;
+  flex-shrink: 0;
+}
+
+.home-hero .hero-date {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 185px);
+  margin-top: 30px;
+  color: #c2d1e3;
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: capitalize;
+}
+
+.hero-symbol {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    min-height: 230px;
+    padding: 26px 22px;
+  }
+
+  .hero-content,
+  .home-hero .hero-date {
+    width: calc(100% - 115px);
+  }
+
+  .home-hero .pearl-stage {
+    width: 145px;
+    height: 145px;
+    right: -30px;
+    margin-top: -72px;
   }
 }
 </style>
