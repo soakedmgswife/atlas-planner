@@ -1196,6 +1196,274 @@ font-size:17px;
 grid-template-columns:43px minmax(0,1fr);
 }
 }
+   /* ATLAS 3.4 — TASK MANAGEMENT */
+
+.tasks-layout{
+display:grid;
+gap:19px;
+animation:pearlAppear .4s ease both;
+}
+
+.tasks-hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:29px;
+border:1px solid rgba(190,210,235,.15);
+border-radius:24px;
+background:linear-gradient(125deg,rgba(35,55,83,.9),rgba(12,23,42,.96));
+box-shadow:0 18px 45px rgba(0,0,0,.2);
+}
+
+.tasks-hero h1{
+font-size:clamp(24px,4vw,35px);
+letter-spacing:-1px;
+margin:10px 0;
+}
+
+.tasks-hero p{
+color:var(--muted);
+margin:0;
+}
+
+.tasks-hero-symbol{
+font-size:53px;
+color:#dce7f5;
+text-shadow:0 0 28px rgba(190,215,245,.4);
+}
+
+.tasks-overview{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:13px;
+}
+
+.task-stat{
+padding:19px;
+border:1px solid rgba(180,200,225,.14);
+border-radius:18px;
+background:linear-gradient(145deg,rgba(31,48,73,.85),rgba(15,28,47,.95));
+display:grid;
+gap:7px;
+}
+
+.task-stat span,.task-stat small{
+font-size:11px;
+color:var(--muted);
+}
+
+.task-stat strong{
+font-size:29px;
+color:var(--ink);
+}
+
+.tasks-progress-panel,
+.tasks-create-panel,
+.tasks-list-panel{
+padding:23px;
+border:1px solid rgba(180,200,225,.14);
+border-radius:22px;
+background:linear-gradient(150deg,rgba(25,41,65,.94),rgba(13,25,44,.97));
+box-shadow:0 15px 35px rgba(0,0,0,.16);
+min-width:0;
+}
+
+.tasks-progress-heading,
+.tasks-section-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:19px;
+}
+
+.tasks-progress-heading h2,
+.tasks-section-heading h2{
+font-size:19px;
+margin:6px 0 0;
+}
+
+.tasks-progress-heading>strong{
+font-size:27px;
+color:var(--silver);
+}
+
+.tasks-progress-track{
+height:9px;
+border-radius:20px;
+overflow:hidden;
+background:rgba(255,255,255,.08);
+}
+
+.tasks-progress-fill{
+height:100%;
+border-radius:20px;
+background:linear-gradient(90deg,#718daf,#d3dfed);
+transition:width .35s ease;
+}
+
+.tasks-progress-footer{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+font-size:11px;
+color:var(--muted);
+}
+
+.tasks-plus{
+font-size:28px;
+color:var(--silver);
+}
+
+.tasks-filter-tabs{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin-bottom:16px;
+}
+
+.tasks-filter-tabs button{
+padding:9px 13px;
+border:1px solid var(--line);
+border-radius:11px;
+background:rgba(255,255,255,.025);
+color:var(--muted);
+font-size:12px;
+cursor:pointer;
+}
+
+.tasks-filter-tabs button.active{
+background:linear-gradient(130deg,#c6d5e7,#829ab9);
+color:#122039;
+border-color:transparent;
+font-weight:700;
+}
+
+.tasks-filters{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin-bottom:17px;
+}
+
+.tasks-results{
+display:grid;
+gap:10px;
+}
+
+.task-item{
+display:grid;
+grid-template-columns:24px minmax(0,1fr) auto;
+align-items:start;
+gap:12px;
+padding:16px;
+border:1px solid rgba(180,200,225,.12);
+border-radius:16px;
+background:rgba(255,255,255,.035);
+transition:background .2s ease,border-color .2s ease;
+}
+
+.task-item:hover{
+background:rgba(150,180,220,.07);
+border-color:rgba(180,205,235,.25);
+}
+
+.task-item-check{
+padding-top:2px;
+}
+
+.task-item-content{
+min-width:0;
+}
+
+.task-item-title{
+font-size:14px;
+font-weight:700;
+overflow-wrap:anywhere;
+}
+
+.task-item-content p{
+font-size:12px;
+color:var(--muted);
+margin:6px 0;
+overflow-wrap:anywhere;
+}
+
+.task-completed{
+text-decoration:line-through;
+color:#8493aa;
+}
+
+.task-item-meta{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin-top:9px;
+}
+
+.task-item-meta span{
+font-size:10px;
+color:var(--muted);
+padding:5px 8px;
+border-radius:8px;
+background:rgba(255,255,255,.045);
+}
+
+.task-item-meta .task-priority{
+font-weight:700;
+}
+
+.task-priority.priority-high{
+color:#e6b0b0;
+background:rgba(180,95,95,.13);
+}
+
+.task-priority.priority-medium{
+color:#d4c59e;
+background:rgba(170,145,90,.12);
+}
+
+.task-priority.priority-low{
+color:#a9c8b8;
+background:rgba(100,155,125,.12);
+}
+
+.task-item-actions{
+display:flex;
+gap:9px;
+align-items:center;
+font-size:12px;
+flex-wrap:wrap;
+}
+
+@media(max-width:1000px){
+.tasks-overview{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+}
+
+@media(max-width:600px){
+.tasks-hero{
+padding:21px;
+}
+.tasks-hero-symbol{
+font-size:38px;
+}
+.tasks-progress-panel,
+.tasks-create-panel,
+.tasks-list-panel{
+padding:16px;
+}
+.task-item{
+grid-template-columns:22px minmax(0,1fr);
+}
+.task-item-actions{
+grid-column:2;
+}
+.tasks-filters{
+grid-template-columns:1fr;
+}
+}
 </style>
 </head>
 <body>
