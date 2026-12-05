@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#0b1222"/>
+<rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="#8fa9ca" stroke-width="5"/>
+<path d="M256 76 292 220 436 256 292 292 256 436 220 292 76 256 220 220Z" fill="none" stroke="#c8d2df" stroke-width="13" stroke-linejoin="round"/>
+<circle cx="256" cy="256" r="29" fill="#c8d2df"/>
+<text x="256" y="475" text-anchor="middle" font-family="Georgia,serif" font-size="25" letter-spacing="8" fill="#c8d2df">ATLAS</text>
+</svg>
