@@ -1999,6 +1999,266 @@ dialog::backdrop{
     font-size: 12px;
   }
 }
+   /* ATLAS — ACADEMIC STUDIES */
+
+.studies-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.study-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.study-stat-card,
+.study-panel {
+  border: 1px solid rgba(190, 212, 240, .2);
+  border-radius: 22px;
+  background: linear-gradient(145deg,
+    rgba(43, 65, 94, .88),
+    rgba(16, 30, 51, .95));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .13);
+}
+
+.study-stat-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 135px;
+}
+
+.study-stat-card span,
+.study-eyebrow {
+  color: #b9c9dc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.study-stat-card strong {
+  color: #edf3fa;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.study-stat-card small {
+  color: #aebed1;
+  font-size: 11px;
+}
+
+.study-stat-primary {
+  background: linear-gradient(140deg,
+    rgba(65, 94, 132, .95),
+    rgba(22, 42, 68, .98));
+}
+
+.study-panel {
+  padding: 25px;
+}
+
+.study-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.study-panel-heading h2 {
+  color: #edf3fa;
+  font-size: 21px;
+  margin: 7px 0;
+}
+
+.study-panel-heading p {
+  color: #aebed1;
+  font-size: 12px;
+  margin: 0;
+}
+
+.study-heading-symbol {
+  color: #d5e2f1;
+  font-size: 30px;
+  opacity: .8;
+}
+
+.study-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.study-subject-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(190, 212, 240, .16);
+  border-radius: 16px;
+  background: rgba(8, 22, 41, .45);
+  transition: .2s ease;
+}
+
+.study-subject-card:hover {
+  border-color: rgba(190, 212, 240, .38);
+  background: rgba(36, 57, 83, .55);
+}
+
+.study-subject-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #dce8f6;
+  background: rgba(165, 192, 224, .13);
+  border: 1px solid rgba(190, 212, 240, .2);
+  font-size: 20px;
+}
+
+.study-subject-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.study-subject-info h3,
+.study-history-content h3 {
+  color: #edf3fa;
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.study-subject-info p,
+.study-history-content p {
+  color: #aebed1;
+  font-size: 11px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.study-subject-actions,
+.study-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.study-forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.study-form-panel .formgrid {
+  gap: 12px;
+}
+
+.study-form-panel .field {
+  min-height: 47px;
+  border: 1px solid rgba(190, 212, 240, .2);
+  border-radius: 12px;
+  background: rgba(8, 20, 38, .62);
+}
+
+.study-form-panel textarea.field {
+  min-height: 100px;
+}
+
+.study-form-panel .btn {
+  min-height: 46px;
+  border-radius: 12px;
+}
+
+.study-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.study-history-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px;
+  border: 1px solid rgba(190, 212, 240, .16);
+  border-radius: 16px;
+  background: rgba(8, 22, 41, .45);
+}
+
+.study-history-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 85px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: rgba(165, 192, 224, .1);
+  color: #dce8f6;
+  font-size: 11px;
+}
+
+.study-history-icon {
+  font-size: 22px;
+}
+
+.study-history-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.study-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.study-history-meta span {
+  padding: 5px 9px;
+  border: 1px solid rgba(190, 212, 240, .18);
+  border-radius: 20px;
+  color: #cbd9e9;
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .study-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .study-forms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .study-panel {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .study-subjects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .study-history-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .study-history-actions {
+    margin-left: auto;
+  }
+}
 </style>
 </head>
 <body>
@@ -2514,7 +2774,211 @@ ${delAction('events',e.id)}
 function moveMonth(n){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+n,1);render()}
 function selectDate(d){selectedDate=d;render()}
 async function createEvent(e){e.preventDefault();const f=new FormData(e.target);data.events.push({id:uid(),title:f.get('title').trim(),date:f.get('date'),time:f.get('time'),description:f.get('description').trim()});selectedDate=f.get('date');await save();toast('Evento salvo.')}
-function renderStudies(){const mins=data.logs.reduce((s,l)=>s+Number(l.duration||0),0),todayM=data.logs.filter(l=>l.date===today()).reduce((s,l)=>s+Number(l.duration||0),0),weekStart=(()=>{let d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})(),monthStart=today().slice(0,7),weekM=data.logs.filter(l=>l.date>=weekStart).reduce((s,l)=>s+Number(l.duration||0),0),monthM=data.logs.filter(l=>(l.date||'').startsWith(monthStart)).reduce((s,l)=>s+Number(l.duration||0),0),subjects=data.subjects.map(s=>record(esc(s.name),esc(s.goal||''),'Disciplina',action('subjects',s.id)+delAction('subjects',s.id))).join('');const logs=[...data.logs].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(l=>record(esc(l.name),esc(l.content||''),`${dateBR(l.date)} • ${Math.floor(l.duration/60)}h${l.duration%60?` ${l.duration%60}min`:''}${l.difficulty?' • Dificuldade: '+esc(l.difficulty):''}`,action('logs',l.id)+delAction('logs',l.id))).join('');return `<div class="grid"><div class="card span4"><div class="muted">Tempo total registrado</div><div class="metric">${(mins/60).toFixed(1)}h</div></div><div class="card span2"><div class="muted">Hoje</div><div class="metric">${(todayM/60).toFixed(1)}h</div></div><div class="card span2"><div class="muted">Esta semana</div><div class="metric">${(weekM/60).toFixed(1)}h</div></div><div class="card span2"><div class="muted">Este mês</div><div class="metric">${(monthM/60).toFixed(1)}h</div></div><div class="card span2"><div class="muted">Disciplinas</div><div class="metric">${data.subjects.length}</div></div><div class="card span5"><h2>Adicionar disciplina</h2><form class="formgrid" onsubmit="createSubject(event)"><input class="field wide" name="name" placeholder="Nome da disciplina" required><textarea class="field wide" name="goal" placeholder="Objetivo ou observações"></textarea><button class="btn">Salvar disciplina</button></form>${subjects||empty('Nenhuma disciplina cadastrada.')}</div><div class="card span7"><h2>Registrar sessão de estudo</h2><form class="formgrid" onsubmit="createStudy(event)"><select class="field" name="subject" required><option value="">Selecione a disciplina</option>${data.subjects.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')}</select><input class="field" name="date" type="date" value="${today()}" required><input class="field" name="duration" type="number" min="1" step="1" placeholder="Duração em minutos" required><input class="field" name="difficulty" placeholder="Dificuldade (opcional)"><textarea class="field wide" name="content" placeholder="Conteúdo estudado, observações e assuntos para revisar"></textarea><button class="btn">Registrar sessão</button></form></div><div class="card span12"><h2>Histórico de sessões</h2>${logs||empty('Nenhuma sessão registrada ainda.')}</div></div>`}
+function renderStudies() {
+  const mins = data.logs.reduce((s, l) => s + Number(l.duration || 0), 0);
+
+  const todayM = data.logs
+    .filter(l => l.date === today())
+    .reduce((s, l) => s + Number(l.duration || 0), 0);
+
+  const weekStart = (() => {
+    let d = new Date();
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  })();
+
+  const monthStart = today().slice(0, 7);
+
+  const weekM = data.logs
+    .filter(l => l.date >= weekStart)
+    .reduce((s, l) => s + Number(l.duration || 0), 0);
+
+  const monthM = data.logs
+    .filter(l => (l.date || '').startsWith(monthStart))
+    .reduce((s, l) => s + Number(l.duration || 0), 0);
+
+  const subjects = data.subjects.map(s => `
+    <article class="study-subject-card">
+      <div class="study-subject-icon">◇</div>
+
+      <div class="study-subject-info">
+        <h3>${esc(s.name)}</h3>
+        <p>${esc(s.goal || 'Disciplina cadastrada')}</p>
+      </div>
+
+      <div class="study-subject-actions">
+        ${action('subjects', s.id)}
+        ${delAction('subjects', s.id)}
+      </div>
+    </article>
+  `).join('');
+
+  const logs = [...data.logs]
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+    .map(l => `
+      <article class="study-history-card">
+
+        <div class="study-history-date">
+          <span class="study-history-icon">◷</span>
+          <span>${dateBR(l.date)}</span>
+        </div>
+
+        <div class="study-history-content">
+          <h3>${esc(l.name)}</h3>
+          <p>${esc(l.content || 'Nenhuma observação registrada.')}</p>
+          <div class="study-history-meta">
+            <span>${Math.floor(l.duration / 60)}h${l.duration % 60 ? ` ${l.duration % 60}min` : ''}</span>
+            ${l.difficulty ? `<span>Dificuldade: ${esc(l.difficulty)}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="study-history-actions">
+          ${action('logs', l.id)}
+          ${delAction('logs', l.id)}
+        </div>
+
+      </article>
+    `).join('');
+
+  return `
+  <div class="studies-dashboard">
+
+    <section class="study-stats-grid">
+
+      <article class="study-stat-card study-stat-primary">
+        <span>TEMPO TOTAL REGISTRADO</span>
+        <strong>${(mins / 60).toFixed(1)}h</strong>
+        <small>Horas acumuladas</small>
+      </article>
+
+      <article class="study-stat-card">
+        <span>HOJE</span>
+        <strong>${(todayM / 60).toFixed(1)}h</strong>
+        <small>Dedicação diária</small>
+      </article>
+
+      <article class="study-stat-card">
+        <span>ESTA SEMANA</span>
+        <strong>${(weekM / 60).toFixed(1)}h</strong>
+        <small>Progresso semanal</small>
+      </article>
+
+      <article class="study-stat-card">
+        <span>ESTE MÊS</span>
+        <strong>${(monthM / 60).toFixed(1)}h</strong>
+        <small>Dedicação mensal</small>
+      </article>
+
+    </section>
+
+    <section class="card study-panel study-subjects-panel">
+
+      <div class="study-panel-heading">
+        <div>
+          <span class="study-eyebrow">ORGANIZAÇÃO ACADÊMICA</span>
+          <h2>Minhas disciplinas</h2>
+          <p>Suas áreas de conhecimento em um só lugar.</p>
+        </div>
+
+        <span class="tag">${data.subjects.length} disciplinas</span>
+      </div>
+
+      <div class="study-subjects-grid">
+        ${subjects || empty('Nenhuma disciplina cadastrada.')}
+      </div>
+
+    </section>
+
+    <section class="study-forms-grid">
+
+      <div class="card study-panel study-form-panel">
+
+        <div class="study-panel-heading">
+          <div>
+            <span class="study-eyebrow">NOVA MATÉRIA</span>
+            <h2>Adicionar disciplina</h2>
+            <p>Amplie sua organização acadêmica.</p>
+          </div>
+          <span class="study-heading-symbol">◇</span>
+        </div>
+
+        <form class="formgrid" onsubmit="createSubject(event)">
+
+          <input class="field wide" name="name"
+            placeholder="Nome da disciplina" required>
+
+          <textarea class="field wide" name="goal"
+            placeholder="Objetivo ou observações"></textarea>
+
+          <button class="btn" type="submit">
+            + Salvar disciplina
+          </button>
+
+        </form>
+      </div>
+
+      <div class="card study-panel study-form-panel">
+
+        <div class="study-panel-heading">
+          <div>
+            <span class="study-eyebrow">REGISTRO DE ATIVIDADE</span>
+            <h2>Registrar estudo</h2>
+            <p>Documente seu tempo e conteúdo estudado.</p>
+          </div>
+          <span class="study-heading-symbol">◷</span>
+        </div>
+
+        <form class="formgrid" onsubmit="createStudy(event)">
+
+          <select class="field wide" name="subject" required>
+            <option value="">Selecione a disciplina</option>
+            ${data.subjects.map(s =>
+              `<option value="${esc(s.name)}">${esc(s.name)}</option>`
+            ).join('')}
+          </select>
+
+          <input class="field" name="date"
+            type="date" value="${today()}" required>
+
+          <input class="field" name="duration"
+            type="number" min="1" step="1"
+            placeholder="Duração em minutos" required>
+
+          <input class="field wide" name="difficulty"
+            placeholder="Dificuldade (opcional)">
+
+          <textarea class="field wide" name="content"
+            placeholder="Conteúdo estudado, observações e assuntos para revisar"></textarea>
+
+          <button class="btn" type="submit">
+            + Registrar sessão
+          </button>
+
+        </form>
+      </div>
+
+    </section>
+
+    <section class="card study-panel study-history-panel">
+
+      <div class="study-panel-heading">
+        <div>
+          <span class="study-eyebrow">ACOMPANHAMENTO</span>
+          <h2>Histórico de estudos</h2>
+          <p>Consulte suas sessões registradas.</p>
+        </div>
+
+        <span class="tag">${data.logs.length} sessões</span>
+      </div>
+
+      <div class="study-history-list">
+        ${logs || empty('Nenhuma sessão registrada ainda.')}
+      </div>
+
+    </section>
+
+  </div>`;
+}
 async function createSubject(e){e.preventDefault();let f=new FormData(e.target);data.subjects.push({id:uid(),name:f.get('name').trim(),goal:f.get('goal').trim()});await save();toast('Disciplina cadastrada.')}
 async function createStudy(e){e.preventDefault();let f=new FormData(e.target);data.logs.unshift({id:uid(),name:f.get('subject'),date:f.get('date'),duration:Number(f.get('duration')),content:f.get('content').trim(),difficulty:f.get('difficulty').trim()});await save();toast('Sessão registrada.')}
 
