@@ -2,7 +2,7 @@
   "id": "./",
   "name": "ATLAS Planner | Pearl of Wisdom",
   "short_name": "ATLAS",
-  "description": "Planner pessoal local para organizar tarefas, calendário, estudos, hábitos, hidratação, alimentação, compras, anotações e projetos.",
+  "description": "Planner pessoal local com Academic Intelligence integrado, organização acadêmica e preparação para o ENEM.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -55,6 +55,18 @@
       "short_name": "Início",
       "description": "Abrir o painel principal",
       "url": "./index.html?page=home",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Academic Intelligence",
+      "short_name": "Estudos ENEM",
+      "description": "Abrir painel acadêmico",
+      "url": "./index.html?page=academic",
       "icons": [
         {
           "src": "icon-192.png",
