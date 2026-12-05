@@ -17,6 +17,412 @@ main{padding:26px clamp(15px,3.4vw,48px);max-width:1600px;width:100%;margin:auto
 dialog{background:#111d32;color:var(--ink);border:1px solid #405572;border-radius:17px;width:min(620px,calc(100% - 24px));max-height:90vh;padding:20px;box-shadow:0 25px 80px #000b}dialog::backdrop{background:#030813bb}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dialoghead h2{margin:0;font-size:19px}.dialogbody{display:grid;gap:9px}.dialogbody label{font-size:12px;color:var(--muted)}.dialogbody label input,.dialogbody label textarea,.dialogbody label select{display:block;margin-top:5px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#d9e3f0;color:#142238;padding:10px 16px;border-radius:99px;z-index:10;box-shadow:0 5px 24px #0007;font-size:13px}
 .academic-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.academic-tabs button{border:1px solid var(--line);background:transparent;color:var(--silver);border-radius:99px;padding:8px 12px}.academic-tabs button.active{background:#263b58;border-color:#607b9f;color:white}.kpi{font-size:24px;font-weight:650}.muted-label{font-size:11px;color:var(--muted);letter-spacing:.06em}.formgrid label{display:grid;gap:5px;color:var(--muted);font-size:12px}.wide{grid-column:1/-1}@media(max-width:1000px){.app{grid-template-columns:205px 1fr}.span2,.span3{grid-column:span 4}.span5,.span7{grid-column:span 6}}
 @media(max-width:720px){.app{display:block}.side{position:relative;height:auto;padding:15px;border-right:0;border-bottom:1px solid var(--line)}.sub{margin-bottom:12px}.nav{display:flex;overflow:auto;padding-bottom:3px}.nav button{white-space:nowrap;padding:9px 11px}.nav small,.sidefoot{display:none}main{padding:18px 13px 85px}.top{align-items:flex-start;flex-direction:column}.topactions{justify-content:flex-start}.span2,.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.day{min-height:50px;padding:5px;font-size:12px}.quick-fab{right:14px;bottom:14px}.record{flex-wrap:wrap}.record-actions{width:100%;justify-content:flex-start}}
+/* ==========================================
+   ATLAS PLANNER — PEARL INTERFACE REFINEMENT
+   ========================================== */
+
+:root {
+  --bg: #080f1e;
+  --panel: #111d32;
+  --panel2: #192943;
+  --line: #30415d;
+  --ink: #f1f4fa;
+  --muted: #9baac0;
+  --silver: #d0d9e6;
+  --blue: #829fc9;
+  --accent: #c0d0e5;
+}
+
+/* Fundo */
+body {
+  background:
+    radial-gradient(
+      ellipse at 50% -15%,
+      #263b5b 0%,
+      #111d32 35%,
+      #080f1e 78%
+    );
+  background-attachment: fixed;
+}
+
+/* Painel lateral */
+.side {
+  background: linear-gradient(
+    180deg,
+    #101c31 0%,
+    #0a1425 100%
+  );
+  border-right: 1px solid #34445e;
+  padding: 30px 17px;
+}
+
+.brand {
+  font-size: 23px;
+  letter-spacing: .19em;
+  color: #edf2fa;
+  text-shadow: 0 2px 18px #a9bddb20;
+}
+
+.sub {
+  color: #91a2bd;
+  letter-spacing: .17em;
+}
+
+/* Navegação */
+.nav {
+  gap: 7px;
+}
+
+.nav button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px 13px;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    color .2s ease;
+}
+
+.nav button:hover {
+  background: #1b2b45;
+  border-color: #354a68;
+  color: #f3f6fc;
+}
+
+.nav button.active {
+  background: linear-gradient(
+    110deg,
+    #263b59,
+    #1a2b44
+  );
+  border: 1px solid #526987;
+  color: #ffffff;
+  box-shadow: inset 3px 0 #c1d0e2;
+}
+
+/* Cabeçalho */
+main {
+  padding-top: 32px;
+}
+
+.top {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #b3c5df;
+  letter-spacing: .23em;
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(28px, 3.4vw, 39px);
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #a7b5ca;
+}
+
+/* Cartões */
+.grid {
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(27, 44, 69, .97),
+    rgba(15, 27, 47, .98)
+  );
+  border: 1px solid #344762;
+  border-radius: 18px;
+  padding: 19px;
+  box-shadow:
+    0 12px 32px #0003,
+    inset 0 1px #ffffff08;
+  transition:
+    border-color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.card:hover {
+  border-color: #536b8b;
+  box-shadow:
+    0 15px 38px #0004,
+    inset 0 1px #ffffff10;
+}
+
+.sectionhead {
+  margin-bottom: 16px;
+}
+
+.sectionhead h2 {
+  color: #e7edf6;
+  font-size: 16px;
+  letter-spacing: -.015em;
+}
+
+/* Indicadores */
+.metric,
+.kpi {
+  color: #e2eaf5;
+  font-weight: 620;
+  letter-spacing: -.04em;
+}
+
+.metric {
+  font-size: 30px;
+}
+
+.muted-label {
+  color: #9baec8;
+  letter-spacing: .09em;
+}
+
+/* Botões */
+.btn {
+  background: linear-gradient(
+    135deg,
+    #354e70,
+    #253b59
+  );
+  border: 1px solid #607b9e;
+  border-radius: 11px;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .15s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(
+    135deg,
+    #425e82,
+    #304966
+  );
+  border-color: #91a9c8;
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+.btn.secondary {
+  background: #14223a;
+  border-color: #394e6c;
+  color: #d0dbea;
+}
+
+.btn.secondary:hover {
+  background: #20334f;
+  border-color: #7188a8;
+}
+
+.btn.danger {
+  background: #382832;
+  border-color: #79535f;
+}
+
+/* Campos */
+.field {
+  background: #0b1527;
+  border: 1px solid #344762;
+  border-radius: 11px;
+  color: #edf2fa;
+  transition:
+    border-color .2s ease,
+    background .2s ease;
+}
+
+.field:focus {
+  background: #101e33;
+  border-color: #91a9c8;
+}
+
+.field::placeholder {
+  color: #71829c;
+}
+
+/* Listas e registros */
+.record {
+  border-bottom-color: #34476288;
+  padding: 13px 0;
+}
+
+.record-title {
+  color: #e6edf7;
+  font-weight: 570;
+}
+
+.record-desc {
+  color: #a4b2c7;
+  line-height: 1.55;
+}
+
+.tag {
+  background: #263b58;
+  border: 1px solid #3c5474;
+  color: #d4dfed;
+}
+
+/* Progresso */
+.progress {
+  background: #091323;
+  height: 8px;
+}
+
+.progress i {
+  background: linear-gradient(
+    90deg,
+    #718eb8,
+    #b6c9e1,
+    #e0e7f0
+  );
+}
+
+/* Abas */
+.tabs button,
+.academic-tabs button {
+  transition: all .2s ease;
+}
+
+.tabs button:hover,
+.academic-tabs button:hover {
+  background: #1c304c;
+  border-color: #647d9e;
+  color: #fff;
+}
+
+.tabs button.active,
+.academic-tabs button.active {
+  background: linear-gradient(
+    135deg,
+    #344d70,
+    #263c59
+  );
+  border-color: #8da6c6;
+}
+
+/* Calendário */
+.day {
+  background: #0c1729;
+  border-color: #344762;
+  border-radius: 11px;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.day:hover {
+  background: #1b2d48;
+  border-color: #829bbd;
+}
+
+.day.today {
+  background: #253b59;
+  border-color: #b4c6df;
+}
+
+.day.selected {
+  box-shadow: inset 0 0 0 2px #c1d0e2;
+}
+
+/* Etiquetas e avisos */
+.pill,
+.notice {
+  background: #15243b;
+  border-color: #3a506e;
+  color: #c7d4e5;
+}
+
+/* Janelas */
+dialog {
+  background: linear-gradient(
+    145deg,
+    #192943,
+    #101b30
+  );
+  border-color: #536b89;
+  box-shadow: 0 25px 90px #000c;
+}
+
+dialog::backdrop {
+  background: #030914d9;
+  backdrop-filter: blur(5px);
+}
+
+/* Botão flutuante */
+.quick-fab {
+  background: linear-gradient(
+    135deg,
+    #aebfd5,
+    #718caf
+  );
+  color: #101c30;
+  border: 1px solid #d2ddeb;
+  font-weight: 650;
+  box-shadow: 0 9px 32px #0007;
+}
+
+.quick-fab:hover {
+  background: linear-gradient(
+    135deg,
+    #d0dbea,
+    #8da6c6
+  );
+}
+
+/* Ajustes para tablets */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .app {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  main {
+    padding: 24px 20px;
+  }
+
+  .grid {
+    gap: 11px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .span2,
+  .span3 {
+    grid-column: span 6;
+  }
+
+  .span5,
+  .span7 {
+    grid-column: span 6;
+  }
+}
+
+/* Telas pequenas */
+@media (max-width: 720px) {
+  .side {
+    background: #0d192c;
+  }
+
+  .nav button.active {
+    box-shadow: inset 0 -2px #c1d0e2;
+  }
+
+  .card {
+    border-radius: 15px;
+  }
+
+  .top {
+    gap: 12px;
+  }
+}
 </style>
 </head>
 <body>
