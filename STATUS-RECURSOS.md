@@ -28,3 +28,16 @@
 
 ## Próxima etapa técnica
 Criar backend com autenticação e banco de dados para sincronizar os dados do tablet, depois conectar push remoto e sincronização em segundo plano. Sem isso, não existe sincronização de verdade entre sessões/dispositivos, mesmo que o manifesto tenha todos os campos.
+
+
+## Revisão 2.1 — validações e limites reais
+
+- Capturas do manifesto verificadas com leitura dos arquivos: dimensões e MIME types correspondem aos PNGs reais; caminhos relativos conferidos.
+- `display_override` usa o identificador correto `window-controls-overlay` e mantém fallback para `standalone` e `minimal-ui`.
+- CSS de Window Controls Overlay incluído para janelas desktop compatíveis. Não altera o modo de exibição Android/tablet.
+- `edge_side_panel` incluído com largura preferida de 420 px. É recurso do Microsoft Edge desktop e a documentação da Microsoft informa que está em processo de descontinuação (atualização de julho de 2026); não é recurso do Redmi Pad.
+- Background Sync tenta atualizar o cache do shell do aplicativo após conexão instável, quando suportado. **Não sincroniza tarefas/anotações entre dispositivos**: os dados continuam locais até existir backend/API.
+- `related_applications` não recebeu ID fictício. É necessário definir/registrar o pacote Android e a listagem da loja, se aplicável.
+- `iarc_rating_id` não foi inventado. O identificador é emitido após a classificação oficial IARC no fluxo de publicação.
+- `scope_extensions` não foi preenchido com domínios aleatórios. Só deve listar origens adicionais controladas pelo projeto, cada uma com o arquivo de associação `/.well-known/web-app-origin-association`.
+- `widgets` do manifesto documentado pela Microsoft refere-se ao Windows 11 Widgets Board e exige templates Adaptive Cards e dados servidos por URL. Isso não cria widgets Android no Redmi Pad 2. Um widget Android real exige implementação nativa Android.

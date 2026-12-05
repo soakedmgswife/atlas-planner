@@ -1,4 +1,4 @@
-const CACHE = 'atlas-planner-v2';
+const CACHE = 'atlas-planner-v2.1';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png'
@@ -69,5 +69,24 @@ self.addEventListener('periodicsync', event => {
     event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clients => {
       clients.forEach(client => client.postMessage({ type: 'ATLAS_REFRESH' }));
     }));
+  }
+});
+
+
+// Retry refreshing the application shell after connectivity returns.
+// User records remain local in this version; this is not cloud-data synchronization.
+self.addEventListener('sync', event => {
+  if (event.tag === 'atlas-shell-refresh') {
+    event.waitUntil((async () => {
+      const cache = await caches.open(CACHE);
+      for (const resource of ['./', './index.html', './manifest.webmanifest']) {
+        try {
+          const response = await fetch(resource, { cache: 'no-store' });
+          if (response && response.ok) await cache.put(resource, response);
+        } catch (_) {
+          // Keep the last valid cached copy if the connection is still unavailable.
+        }
+      }
+    })());
   }
 });
