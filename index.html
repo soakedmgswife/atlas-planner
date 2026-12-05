@@ -1747,129 +1747,6 @@ dialog::backdrop{
     scroll-behavior:auto!important;
   }
 }
-   /* ATLAS 5.0 — THE CENTRAL PEARL */
-
-.pearl-stage {
-  position: relative;
-  width: 190px;
-  height: 190px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  isolation: isolate;
-  animation: pearl-float 5s ease-in-out infinite;
-}
-
-.pearl-core {
-  position: relative;
-  z-index: 3;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 32% 23%,
-      #ffffff 0%,
-      #e8f0fa 13%,
-      #aabbd0 35%,
-      #526984 67%,
-      #172943 100%);
-  border: 1px solid rgba(255,255,255,.8);
-  box-shadow:
-    inset -12px -15px 25px rgba(5,15,35,.55),
-    inset 8px 8px 18px rgba(255,255,255,.7),
-    0 0 25px rgba(135,177,230,.35),
-    0 0 65px rgba(75,126,195,.22);
-}
-
-.pearl-core span {
-  color: #263d5d;
-  font-family: Georgia, serif;
-  font-size: 43px;
-  text-shadow:
-    0 1px 1px rgba(255,255,255,.9),
-    0 -1px 2px rgba(15,35,65,.25);
-}
-
-.pearl-orbit {
-  position: absolute;
-  z-index: 2;
-  width: 160px;
-  height: 160px;
-  border: 1px solid rgba(174,204,240,.28);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.pearl-orbit-one {
-  transform: rotateX(68deg) rotate(-25deg);
-  animation: pearl-rotate 16s linear infinite;
-}
-
-.pearl-orbit-two {
-  width: 178px;
-  height: 178px;
-  transform: rotateX(72deg) rotate(55deg);
-  border-color: rgba(174,204,240,.16);
-  animation: pearl-rotate 22s linear infinite reverse;
-}
-
-.pearl-glow {
-  position: absolute;
-  z-index: 1;
-  width: 125px;
-  height: 125px;
-  border-radius: 50%;
-  background: rgba(92,151,224,.2);
-  filter: blur(35px);
-}
-
-@keyframes pearl-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-@keyframes pearl-rotate {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
-}
-
-@media (max-width: 600px) {
-  .pearl-stage {
-    width: 145px;
-    height: 145px;
-    margin: 12px auto;
-  }
-
-  .pearl-core {
-    width: 88px;
-    height: 88px;
-  }
-
-  .pearl-core span {
-    font-size: 35px;
-  }
-
-  .pearl-orbit {
-    width: 125px;
-    height: 125px;
-  }
-
-  .pearl-orbit-two {
-    width: 140px;
-    height: 140px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pearl-stage,
-  .pearl-orbit {
-    animation: none;
-  }
-}
 </style>
 </head>
 <body>
@@ -1941,14 +1818,7 @@ function renderHome(){
         <h2>Seu dia, sob seu controle.</h2>
         <p>Planejamento, foco e progresso em um só lugar.</p>
       </div>
-      <div class="pearl-stage">
-  <div class="pearl-orbit pearl-orbit-one"></div>
-  <div class="pearl-orbit pearl-orbit-two"></div>
-  <div class="pearl-core">
-    <span>𝒜</span>
-  </div>
-  <div class="pearl-glow"></div>
-</div>
+      <div class="hero-symbol">✧</div>
       <div class="hero-date">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}</div>
     </section>
 
