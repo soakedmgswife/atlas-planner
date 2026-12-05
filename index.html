@@ -659,53 +659,207 @@ textarea.field{
   display:grid;
   gap:18px;
   animation:elysiumReveal .4s ease both;
-.home-hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  min-height: 390px;
-  padding: 38px 30px 25px;
-  overflow: hidden;
-  border: 1px solid rgba(190,212,240,.20);
-  border-radius: 28px;
+}
+
+.home-hero{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:220px;
+  overflow:hidden;
+  padding:32px;
+
+  border:1px solid rgba(190,212,240,.24);
+  border-radius:25px;
 
   background:
-    radial-gradient(ellipse at 50% 70%,
-      rgba(100,145,205,.16), transparent 48%),
-    linear-gradient(145deg,#233a59,#101d32 78%);
+    radial-gradient(ellipse at 85% 15%,
+      rgba(169,197,231,.25),transparent 38%),
+    linear-gradient(115deg,#233a59,#101d32 76%);
 
-  box-shadow: var(--shadow);
+  box-shadow:var(--shadow);
 }
 
-.hero-content {
-  position: relative;
-  z-index: 3;
-  width: 100%;
+.hero-content{
+  position:relative;
+  z-index:1;
 }
 
-.home-hero .pearl-stage {
-  width: 190px;
-  height: 190px;
-  margin: 12px auto 4px;
-  flex-shrink: 0;
-  z-index: 2;
+.hero-eyebrow,
+.home-label{
+  color:#b6c9e1;
+  font-size:9px;
+  font-weight:650;
+  letter-spacing:.2em;
 }
 
-.hero-date {
-  position: relative;
-  z-index: 3;
-  margin-top: 12px;
-  color: #c2d1e3;
-  font-size: 11px;
-  letter-spacing: .09em;
-  text-transform: capitalize;
+.home-hero h2{
+  max-width:620px;
+  margin:15px 0 9px;
+  color:#f1f5fb;
+  font-size:clamp(28px,4vw,43px);
+  font-weight:560;
+  line-height:1.12;
+  letter-spacing:-.05em;
 }
 
-.hero-symbol {
-  display: none;
+.home-hero p{
+  margin:0;
+  color:#b5c5da;
+  font-size:13px;
 }
+
+.hero-symbol{
+  position:absolute;
+  top:4px;
+  right:8%;
+  color:#d6e4f4;
+  opacity:.15;
+  font-size:155px;
+  line-height:1;
+  pointer-events:none;
+}
+
+.hero-date{
+  position:relative;
+  z-index:1;
+  margin-top:25px;
+  color:#c2d1e3;
+  font-size:11px;
+  letter-spacing:.07em;
+  text-transform:capitalize;
+}
+
+.focus-panel{
+  display:grid;
+  grid-template-columns:minmax(190px,.8fr) minmax(0,1.4fr);
+  align-items:center;
+  gap:20px;
+  padding:23px;
+
+  border:1px solid var(--line-bright);
+  border-radius:20px;
+  background:linear-gradient(110deg,#1a2d47,#101b2e);
+}
+
+.focus-panel h3,
+.home-panel h3{
+  margin:7px 0;
+  color:#edf3fa;
+  font-size:16px;
+  font-weight:620;
+}
+
+.focus-panel p{
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.focus-form{
+  display:flex;
+  gap:9px;
+  min-width:0;
+}
+
+.focus-form .field{
+  min-width:0;
+}
+
+.focus-form .btn{
+  white-space:nowrap;
+}
+
+.home-metrics{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+
+.home-metric{
+  padding:19px;
+}
+
+.home-metric strong{
+  display:block;
+  margin:10px 0 5px;
+  color:#eaf1fa;
+  font-size:clamp(24px,3vw,34px);
+  font-weight:620;
+  letter-spacing:-.05em;
+  overflow-wrap:anywhere;
+}
+
+.home-metric strong i{
+  color:#9cacc2;
+  font-size:16px;
+  font-style:normal;
+}
+
+.home-metric small{
+  color:#91a4bd;
+  font-size:11px;
+}
+
+.home-main-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:16px;
+}
+
+.home-secondary-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+
+.home-panel{
+  padding:21px;
+}
+
+.home-panel-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+}
+
+.home-panel-heading h3{
+  margin-bottom:0;
+}
+
+.home-count{
+  display:grid;
+  place-items:center;
+  min-width:31px;
+  height:31px;
+  padding:0 8px;
+  color:#e1ebf7;
+  background:rgba(135,167,211,.15);
+  border:1px solid var(--line-bright);
+  border-radius:50px;
+  font-size:12px;
+}
+
+.home-summary{
+  display:grid;
+  gap:14px;
+  margin-top:18px;
+}
+
+.home-summary div{
+  display:flex;
+  gap:10px;
+  color:#c3d2e4;
+  font-size:13px;
+}
+
+.home-summary span{
+  color:#aebed2;
+}
+
 /* 15 — CALENDAR MODULE */
 
 .calendar-layout{
@@ -1709,6 +1863,7 @@ dialog::backdrop{
     height: 140px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .pearl-stage,
   .pearl-orbit {
