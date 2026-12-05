@@ -650,6 +650,270 @@ dialog::backdrop {
     padding: 17px;
   }
 }
+   /* =====================================
+   ATLAS 3.2 — HOME EXPERIENCE
+   ===================================== */
+
+.home-layout {
+  display: grid;
+  gap: 17px;
+  animation: pearlAppear .4s ease both;
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 29px 32px;
+  border: 1px solid #536b89;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 85% 20%, #819abd35, transparent 38%),
+    linear-gradient(115deg, #203652, #111e34 75%);
+  box-shadow: 0 18px 45px #0004, inset 0 1px #ffffff12;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow,
+.home-label {
+  color: #aebfd6;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .2em;
+}
+
+.home-hero h2 {
+  max-width: 600px;
+  color: #f1f5fb;
+  font-size: clamp(27px, 4vw, 39px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  font-weight: 570;
+  margin: 15px 0 8px;
+}
+
+.home-hero p {
+  color: #b3c2d7;
+  font-size: 13px;
+  margin: 0;
+}
+
+.hero-symbol {
+  position: absolute;
+  right: 8%;
+  top: 8px;
+  color: #c5d4e8;
+  opacity: .17;
+  font-size: 150px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-date {
+  position: relative;
+  z-index: 1;
+  color: #c3d0e1;
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: capitalize;
+  margin-top: 24px;
+}
+
+.focus-panel {
+  display: grid;
+  grid-template-columns: minmax(190px, .8fr) minmax(0, 1.4fr);
+  gap: 20px;
+  align-items: center;
+  padding: 21px 24px;
+  border: 1px solid #465c79;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #1a2b45, #111d32);
+}
+
+.focus-panel h3,
+.home-panel h3 {
+  color: #edf2f9;
+  font-size: 16px;
+  font-weight: 620;
+  margin: 7px 0;
+}
+
+.focus-panel p {
+  color: #9eafc6;
+  font-size: 12px;
+  margin: 0;
+}
+
+.focus-form {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.focus-form .field {
+  min-width: 0;
+}
+
+.focus-form .btn {
+  white-space: nowrap;
+}
+
+.home-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 13px;
+}
+
+.home-metric {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #354b68;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #1a2b45, #101b30);
+  box-shadow: 0 10px 28px #0002, inset 0 1px #ffffff09;
+}
+
+.home-metric strong {
+  display: block;
+  margin: 11px 0 5px;
+  color: #e6edf7;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 620;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.home-metric strong i {
+  color: #9eafc6;
+  font-size: 17px;
+  font-style: normal;
+}
+
+.home-metric small {
+  display: block;
+  color: #94a6bf;
+  font-size: 11px;
+}
+
+.home-main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 15px;
+}
+
+.home-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+
+.home-panel {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #344a67;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #192a43, #101b30);
+  box-shadow: 0 12px 30px #0002, inset 0 1px #ffffff08;
+}
+
+.home-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.home-panel-heading h3 {
+  margin-bottom: 0;
+}
+
+.home-count {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #536b89;
+  border-radius: 50px;
+  background: #253a57;
+  color: #d9e4f1;
+  font-size: 12px;
+}
+
+.home-summary {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.home-summary div {
+  display: flex;
+  gap: 10px;
+  color: #c2d1e2;
+  font-size: 13px;
+}
+
+.home-summary span {
+  color: #aebdd1;
+}
+
+/* Layout responsivo */
+@media (max-width: 1000px) {
+  .home-metrics {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .home-secondary-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .home-hero {
+    min-height: 190px;
+    padding: 23px;
+  }
+
+  .hero-symbol {
+    font-size: 110px;
+    right: 5%;
+    top: 20px;
+  }
+
+  .focus-panel {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .focus-form {
+    flex-direction: column;
+  }
+
+  .home-main-grid,
+  .home-secondary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-metrics {
+    gap: 9px;
+  }
+
+  .home-metric {
+    padding: 14px;
+  }
+
+  .home-panel {
+    padding: 17px;
+  }
+}
 </style>
 </head>
 <body>
@@ -693,19 +957,134 @@ function record(title,desc='',meta='',actions=''){return `<div class="record"><d
 function action(type,id,label='Editar',danger=false){return `<button class="btn ${danger?'danger':'secondary'} small" onclick="editRecord('${type}','${String(id)}')">${label}</button>`}
 function delAction(type,id){return `<button class="btn danger small" onclick="deleteRecord('${type}','${String(id)}')">Excluir</button>`}
 function render(){const root=$('content');const pages={home:renderHome,calendar:renderCalendar,tasks:renderTasks,studies:renderStudies,academic:renderAcademic,habits:renderHabits,water:renderWater,meals:renderMeals,shopping:renderShopping,notes:renderNotes,projects:renderProjects,search:renderSearch};root.innerHTML=(pages[page]||renderHome)()}
-function renderHome(){const day=today(),tasks=data.tasks.filter(t=>t.dueDate===day&&t.status!=='concluída'),done=data.tasks.filter(t=>t.status==='concluída'&&t.completedAt===day).length,mins=data.logs.filter(l=>l.date===day).reduce((s,l)=>s+Number(l.duration||0),0),hab=data.habits.length,checks=data.checks[day]||[],water=data.waterLogs.filter(x=>x.date===day).reduce((s,x)=>s+Number(x.ml||0),0),meals=data.meals.filter(x=>x.date===day),pending=data.shoppingLists.reduce((s,l)=>s+l.items.filter(i=>!i.done).length,0),events=data.events.filter(e=>e.date>=day).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).slice(0,4),notes=[...data.memoryItems].sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||'')).slice(0,3),projects=data.projects.filter(p=>p.status!=='concluído');
-return `<div class="grid">
-<div class="card span3"><div class="muted">Tarefas pendentes hoje</div><div class="metric">${tasks.length}</div><div class="muted">Prazo para hoje</div></div>
-<div class="card span3"><div class="muted">Estudo registrado hoje</div><div class="metric">${(mins/60).toFixed(1).replace('.',',')}h</div><div class="muted">Com base nas sessões salvas</div></div>
-<div class="card span3"><div class="muted">Hábitos realizados</div><div class="metric">${checks.length}/${hab}</div><div class="muted">Marcações de hoje</div></div>
-<div class="card span3"><div class="muted">Água registrada hoje</div><div class="metric">${water} ml</div><div class="muted">Soma dos registros do dia</div></div>
-${card(6,'Tarefas de hoje',tasks.length?tasks.map(t=>record(esc(t.title),esc(t.description||''),`Prioridade ${esc(t.priority)} • ${esc(t.status)}`,action('tasks',t.id,'Abrir'))).join(''):empty('Nenhuma tarefa com prazo para hoje.'))}
-${card(6,'Próximos compromissos',events.length?events.map(e=>record(esc(e.title),esc(e.description||''),`${dateBR(e.date)}${e.time?' • '+esc(e.time):''}`,action('events',e.id,'Abrir'))).join(''):empty('Nenhum compromisso futuro cadastrado.'))}
-${card(4,'Resumo do dia',`<div class="stack"><div>✓ ${done} tarefa(s) concluída(s) hoje</div><div>◌ ${meals.length} refeição(ões) registrada(s)</div><div>▤ ${pending} item(ns) pendente(s) nas compras</div><div>◇ ${projects.length} projeto(s) em andamento</div></div>`)}
-${card(4,'Informações fixadas',data.memoryItems.filter(n=>n.pinned).slice(0,4).map(n=>record('✧ '+esc(n.title),esc(n.content.slice(0,90)),esc(n.category),action('memoryItems',n.id,'Abrir'))).join('')||empty('Nenhuma anotação fixada.'))}
-${card(4,'Anotações recentes',notes.map(n=>record(esc(n.title),esc(n.content.slice(0,75)),dateBR(n.updatedAt),action('memoryItems',n.id,'Abrir'))).join('')||empty('Ainda não há anotações.'))}
-${card(12,'Foco do dia',`<form class="formgrid" onsubmit="saveFocus(event)"><input class="field" name="focus" value="${esc(data.focus||'')}" placeholder="Sua prioridade principal para hoje"><button class="btn">Salvar foco</button></form>`)}
-</div>`}
+function renderHome(){
+  const day=today();
+  const tasks=data.tasks.filter(t=>t.dueDate===day&&t.status!=='concluída');
+  const done=data.tasks.filter(t=>t.status==='concluída'&&t.completedAt===day).length;
+  const mins=data.logs.filter(l=>l.date===day).reduce((s,l)=>s+Number(l.duration||0),0);
+  const hab=data.habits.length;
+  const checks=data.checks[day]||[];
+  const water=data.waterLogs.filter(x=>x.date===day).reduce((s,x)=>s+Number(x.ml||0),0);
+  const meals=data.meals.filter(x=>x.date===day);
+  const pending=data.shoppingLists.reduce((s,l)=>s+l.items.filter(i=>!i.done).length,0);
+  const events=data.events.filter(e=>e.date>=day)
+    .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))
+    .slice(0,4);
+  const notes=[...data.memoryItems]
+    .sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''))
+    .slice(0,3);
+  const projects=data.projects.filter(p=>p.status!=='concluído');
+  const pinned=data.memoryItems.filter(n=>n.pinned).slice(0,4);
+
+  return `
+  <div class="home-layout">
+
+    <section class="home-hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow">PEARL OF WISDOM · DAILY OVERVIEW</div>
+        <h2>Seu dia, sob seu controle.</h2>
+        <p>Planejamento, foco e progresso em um só lugar.</p>
+      </div>
+      <div class="hero-symbol">✧</div>
+      <div class="hero-date">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}</div>
+    </section>
+
+    <section class="focus-panel">
+      <div>
+        <div class="home-label">PRIORIDADE PRINCIPAL</div>
+        <h3>Foco do dia</h3>
+        <p>Defina o que merece sua atenção hoje.</p>
+      </div>
+      <form class="focus-form" onsubmit="saveFocus(event)">
+        <input class="field" name="focus"
+          value="${esc(data.focus||'')}"
+          placeholder="Sua prioridade principal para hoje">
+        <button class="btn">Salvar foco</button>
+      </form>
+    </section>
+
+    <section class="home-metrics">
+      <article class="home-metric">
+        <span class="home-label">TAREFAS PENDENTES</span>
+        <strong>${tasks.length}</strong>
+        <small>${done} concluída(s) hoje</small>
+      </article>
+      <article class="home-metric">
+        <span class="home-label">TEMPO DE ESTUDO</span>
+        <strong>${(mins/60).toFixed(1).replace('.',',')}h</strong>
+        <small>Tempo registrado hoje</small>
+      </article>
+      <article class="home-metric">
+        <span class="home-label">HÁBITOS REALIZADOS</span>
+        <strong>${checks.length}<i>/${hab}</i></strong>
+        <small>Marcações de hoje</small>
+      </article>
+      <article class="home-metric">
+        <span class="home-label">HIDRATAÇÃO</span>
+        <strong>${water.toLocaleString('pt-BR')}</strong>
+        <small>ml registrados hoje</small>
+      </article>
+    </section>
+
+    <section class="home-main-grid">
+      <div class="home-panel home-agenda">
+        <div class="home-panel-heading">
+          <div>
+            <span class="home-label">EXECUÇÃO</span>
+            <h3>Tarefas de hoje</h3>
+          </div>
+          <span class="home-count">${tasks.length}</span>
+        </div>
+        ${tasks.length
+          ?tasks.map(t=>record(esc(t.title),esc(t.description||''),`Prioridade ${esc(t.priority)} • ${esc(t.status)}`,action('tasks',t.id,'Abrir'))).join('')
+          :empty('Nenhuma tarefa com prazo para hoje.')}
+      </div>
+
+      <div class="home-panel">
+        <div class="home-panel-heading">
+          <div>
+            <span class="home-label">COMPROMISSOS</span>
+            <h3>Próximos eventos</h3>
+          </div>
+          <span class="home-count">${events.length}</span>
+        </div>
+        ${events.length
+          ?events.map(e=>record(esc(e.title),esc(e.description||''),`${dateBR(e.date)}${e.time?' • '+esc(e.time):''}`,action('events',e.id,'Abrir'))).join('')
+          :empty('Nenhum compromisso futuro cadastrado.')}
+      </div>
+    </section>
+
+    <section class="home-secondary-grid">
+      <div class="home-panel">
+        <span class="home-label">PANORAMA</span>
+        <h3>Resumo do dia</h3>
+        <div class="home-summary">
+          <div>✓ <span>${done} tarefa(s) concluída(s)</span></div>
+          <div>◌ <span>${meals.length} refeição(ões) registrada(s)</span></div>
+          <div>▤ <span>${pending} item(ns) pendente(s) nas compras</span></div>
+          <div>◇ <span>${projects.length} projeto(s) em andamento</span></div>
+        </div>
+      </div>
+
+      <div class="home-panel">
+        <span class="home-label">MEMÓRIA</span>
+        <h3>Informações fixadas</h3>
+        ${pinned.length
+          ?pinned.map(n=>record('✧ '+esc(n.title),esc(n.content.slice(0,90)),esc(n.category),action('memoryItems',n.id,'Abrir'))).join('')
+          :empty('Nenhuma anotação fixada.')}
+      </div>
+
+      <div class="home-panel">
+        <span class="home-label">ARQUIVO PESSOAL</span>
+        <h3>Anotações recentes</h3>
+        ${notes.length
+          ?notes.map(n=>record(esc(n.title),esc(n.content.slice(0,75)),dateBR(n.updatedAt),action('memoryItems',n.id,'Abrir'))).join('')
+          :empty('Ainda não há anotações.')}
+      </div>
+    </section>
+
+  </div>`;
+}
 async function saveFocus(e){e.preventDefault();data.focus=new FormData(e.target).get('focus').trim();await save();toast('Foco atualizado.')}
 function renderTasks(){let a=data.tasks.filter(t=>taskFilter==='all'||(taskFilter==='open'&&t.status!=='concluída')||(taskFilter==='done'&&t.status==='concluída')||(taskFilter==='today'&&t.dueDate===today()&&t.status!=='concluída')||(taskFilter==='overdue'&&t.dueDate&&t.dueDate<today()&&t.status!=='concluída')||(taskFilter==='upcoming'&&t.dueDate>today()&&t.status!=='concluída'));if(taskPriorityFilter!=='all')a=a.filter(t=>t.priority===taskPriorityFilter);if(taskDateFilter==='no-date')a=a.filter(t=>!t.dueDate);a.sort((x,y)=>(x.dueDate||'9999').localeCompare(y.dueDate||'9999'));return `<div class="card"><div class="sectionhead"><h2>Nova tarefa</h2><span class="tag">${data.tasks.length} registros</span></div><form class="formgrid" onsubmit="createTask(event)"><input class="field" name="title" placeholder="O que precisa ser feito?" required><input class="field" name="dueDate" type="date" aria-label="Prazo"><select class="field" name="priority"><option>média</option><option>alta</option><option>baixa</option></select><select class="field" name="category"><option>Geral</option><option>Estudos</option><option>Pessoal</option><option>Casa</option><option>Saúde</option></select><textarea class="field wide" name="description" placeholder="Descrição ou observações"></textarea><button class="btn" type="submit">Adicionar tarefa</button></form><div class="tabs"><button class="${taskFilter==='all'?'active':''}" onclick="setTaskFilter('all')">Todas</button><button class="${taskFilter==='today'?'active':''}" onclick="setTaskFilter('today')">Hoje</button><button class="${taskFilter==='overdue'?'active':''}" onclick="setTaskFilter('overdue')">Atrasadas</button><button class="${taskFilter==='upcoming'?'active':''}" onclick="setTaskFilter('upcoming')">Próximas</button><button class="${taskFilter==='open'?'active':''}" onclick="setTaskFilter('open')">Pendentes</button><button class="${taskFilter==='done'?'active':''}" onclick="setTaskFilter('done')">Concluídas</button></div><div class="formgrid"><select class="field" onchange="setPriorityFilter(this.value)"><option value="all">Todas as prioridades</option><option value="alta" ${taskPriorityFilter==='alta'?'selected':''}>Alta</option><option value="média" ${taskPriorityFilter==='média'?'selected':''}>Média</option><option value="baixa" ${taskPriorityFilter==='baixa'?'selected':''}>Baixa</option></select><select class="field" onchange="setDateFilter(this.value)"><option value="all">Todas as datas</option><option value="no-date" ${taskDateFilter==='no-date'?'selected':''}>Sem prazo</option></select></div>${a.map(t=>record(`<label style="display:flex;gap:8px;align-items:center"><input class="inline-check" type="checkbox" ${t.status==='concluída'?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><span style="${t.status==='concluída'?'text-decoration:line-through;color:#8493aa':''}">${esc(t.title)}</span></label>`,esc(t.description||''),`${t.dueDate?'Prazo: '+dateBR(t.dueDate)+' • ':''}Prioridade ${esc(t.priority)} • ${esc(t.category)} • ${esc(t.status)}`,action('tasks',t.id)+delAction('tasks',t.id))).join('')||empty('Nenhuma tarefa nesta visualização.')}</div>`}
 function setTaskFilter(f){taskFilter=f;render()}function setPriorityFilter(v){taskPriorityFilter=v;render()}function setDateFilter(v){taskDateFilter=v;render()}
