@@ -661,51 +661,45 @@ textarea.field{
   animation:elysiumReveal .4s ease both;
 .home-hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
-  grid-template-rows: 1fr auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px 24px;
-  min-height: 250px;
+  text-align: center;
+  min-height: 390px;
+  padding: 38px 30px 25px;
   overflow: hidden;
-  padding: 30px 36px;
-
-  border: 1px solid rgba(190,212,240,.24);
-  border-radius: 25px;
+  border: 1px solid rgba(190,212,240,.20);
+  border-radius: 28px;
 
   background:
-    radial-gradient(ellipse at 82% 45%,
-      rgba(112,157,211,.23), transparent 42%),
-    linear-gradient(115deg,#233a59,#101d32 76%);
+    radial-gradient(ellipse at 50% 70%,
+      rgba(100,145,205,.16), transparent 48%),
+    linear-gradient(145deg,#233a59,#101d32 78%);
 
   box-shadow: var(--shadow);
 }
 
 .hero-content {
-  grid-column: 1;
-  grid-row: 1;
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  width: 100%;
 }
 
 .home-hero .pearl-stage {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  justify-self: center;
-  align-self: center;
-  margin: 0;
+  width: 190px;
+  height: 190px;
+  margin: 12px auto 4px;
+  flex-shrink: 0;
   z-index: 2;
 }
 
 .hero-date {
-  grid-column: 1;
-  grid-row: 2;
   position: relative;
-  z-index: 2;
+  z-index: 3;
   margin-top: 12px;
   color: #c2d1e3;
   font-size: 11px;
-  letter-spacing: .07em;
+  letter-spacing: .09em;
   text-transform: capitalize;
 }
 
@@ -1719,34 +1713,6 @@ dialog::backdrop{
   .pearl-stage,
   .pearl-orbit {
     animation: none;
-  }
-}
-   @media (max-width: 700px) {
-  .home-hero {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    min-height: auto;
-    padding: 24px;
-    gap: 12px;
-  }
-
-  .hero-content {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .home-hero .pearl-stage {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: center;
-    width: 150px;
-    height: 150px;
-  }
-
-  .hero-date {
-    grid-column: 1;
-    grid-row: 3;
-    margin-top: 0;
   }
 }
 </style>
