@@ -659,52 +659,40 @@ textarea.field{
   display:grid;
   gap:18px;
   animation:elysiumReveal .4s ease both;
+
 .home-hero {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  min-height: 390px;
-  padding: 38px 30px 25px;
+  justify-content: space-between;
+  min-height: 220px;
   overflow: hidden;
-  border: 1px solid rgba(190,212,240,.20);
-  border-radius: 28px;
+  padding: 32px;
+
+  border: 1px solid rgba(190,212,240,.24);
+  border-radius: 25px;
 
   background:
-    radial-gradient(ellipse at 50% 70%,
-      rgba(100,145,205,.16), transparent 48%),
-    linear-gradient(145deg,#233a59,#101d32 78%);
+    radial-gradient(ellipse at 85% 15%,
+      rgba(169,197,231,.25),transparent 38%),
+    linear-gradient(115deg,#233a59,#101d32 76%);
 
   box-shadow: var(--shadow);
 }
 
 .hero-content {
   position: relative;
-  z-index: 3;
-  width: 100%;
-}
-
-.home-hero .pearl-stage {
-  width: 190px;
-  height: 190px;
-  margin: 12px auto 4px;
-  flex-shrink: 0;
-  z-index: 2;
+  z-index: 1;
 }
 
 .hero-date {
   position: relative;
-  z-index: 3;
-  margin-top: 12px;
+  z-index: 1;
+  margin-top: 25px;
   color: #c2d1e3;
   font-size: 11px;
-  letter-spacing: .09em;
+  letter-spacing: .07em;
   text-transform: capitalize;
-}
-
-.hero-symbol {
-  display: none;
 }
 /* 15 — CALENDAR MODULE */
 
