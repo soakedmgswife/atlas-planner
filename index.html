@@ -2259,6 +2259,51 @@ dialog::backdrop{
     margin-left: auto;
   }
 }
+   /* FIX — DISCIPLINAS */
+
+.study-subject-card {
+  min-width: 0;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.study-subject-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.study-subject-info h3,
+.study-subject-info p {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+  hyphens: none;
+}
+
+.study-subject-info h3 {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.study-subject-info p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.study-subject-actions {
+  flex-shrink: 0;
+}
+
+.study-subjects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .study-subjects-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
