@@ -2,14 +2,14 @@
   "id": "./",
   "name": "ATLAS Planner | Pearl of Wisdom",
   "short_name": "ATLAS",
-  "description": "Planner acadêmico e pessoal para organizar tarefas, estudos, hábitos, compromissos, anotações e projetos.",
+  "description": "Planner pessoal local para organizar tarefas, calendário, estudos, hábitos, hidratação, alimentação, compras, anotações e projetos.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
-    "window-controls-overlay",
+    "tabbed",
     "standalone",
     "minimal-ui"
   ],
@@ -48,22 +48,7 @@
       "purpose": "any"
     }
   ],
-  "screenshots": [
-    {
-      "src": "./screenshots/atlas-dashboard.png",
-      "sizes": "1600x1000",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Visão geral do ATLAS"
-    },
-    {
-      "src": "./screenshots/atlas-tablet.png",
-      "sizes": "1200x1600",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "ATLAS em formato retrato"
-    }
-  ],
+  "screenshots": [],
   "shortcuts": [
     {
       "name": "Visão geral",
@@ -80,7 +65,7 @@
     {
       "name": "Tarefas",
       "short_name": "Tarefas",
-      "description": "Abrir a lista de tarefas",
+      "description": "Abrir tarefas",
       "url": "./index.html?page=tasks",
       "icons": [
         {
@@ -92,7 +77,7 @@
     {
       "name": "Calendário",
       "short_name": "Calendário",
-      "description": "Abrir o calendário",
+      "description": "Abrir calendário",
       "url": "./index.html?page=calendar",
       "icons": [
         {
@@ -103,9 +88,21 @@
     },
     {
       "name": "Anotações",
-      "short_name": "Notas",
-      "description": "Abrir o bloco de anotações",
+      "short_name": "Memória",
+      "description": "Abrir anotações e memória",
       "url": "./index.html?page=notes",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Hidratação",
+      "short_name": "Água",
+      "description": "Abrir registros de hidratação",
+      "url": "./index.html?page=water",
       "icons": [
         {
           "src": "icon-192.png",
