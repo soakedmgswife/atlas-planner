@@ -1747,6 +1747,258 @@ dialog::backdrop{
     scroll-behavior:auto!important;
   }
 }
+   /* ATLAS — TASKS INTERFACE */
+
+.tasks-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.tasks-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.task-summary-card,
+.tasks-panel {
+  border: 1px solid rgba(190, 212, 240, .19);
+  border-radius: 23px;
+  background:
+    linear-gradient(145deg,
+      rgba(43, 65, 94, .88),
+      rgba(16, 30, 51, .94));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .13);
+}
+
+.task-summary-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 125px;
+}
+
+.task-summary-label,
+.tasks-eyebrow {
+  color: #b9c9dc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.task-summary-card strong {
+  color: #edf3fa;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.task-summary-card small {
+  color: #a9b9cc;
+  font-size: 11px;
+}
+
+.tasks-panel {
+  padding: 25px;
+}
+
+.tasks-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.tasks-panel-heading h2 {
+  color: #edf3fa;
+  font-size: 21px;
+  margin: 7px 0;
+}
+
+.tasks-panel-heading p {
+  color: #aebed1;
+  font-size: 13px;
+  margin: 0;
+}
+
+.tasks-form {
+  gap: 13px;
+}
+
+.tasks-form .field,
+.tasks-filter-selects .field {
+  min-height: 48px;
+  border: 1px solid rgba(190, 212, 240, .2);
+  border-radius: 13px;
+  background: rgba(8, 20, 38, .62);
+}
+
+.tasks-form textarea.field {
+  min-height: 105px;
+}
+
+.tasks-submit {
+  min-height: 47px;
+  border-radius: 13px;
+}
+
+.tasks-filter-panel {
+  padding-bottom: 21px;
+}
+
+.tasks-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 17px;
+}
+
+.tasks-filter-tabs button {
+  border: 1px solid rgba(190, 212, 240, .2);
+  border-radius: 12px;
+  padding: 11px 16px;
+  background: rgba(10, 25, 45, .5);
+  color: #cbd7e6;
+  transition: .2s ease;
+}
+
+.tasks-filter-tabs button.active {
+  background: linear-gradient(135deg, #dce7f5, #aabed8);
+  color: #172943;
+  border-color: #e5edf7;
+}
+
+.tasks-filter-selects {
+  gap: 12px;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgba(190, 212, 240, .16);
+  border-radius: 17px;
+  background: rgba(8, 22, 41, .48);
+  transition: .2s ease;
+}
+
+.task-card:hover {
+  border-color: rgba(190, 212, 240, .38);
+  background: rgba(36, 57, 83, .55);
+}
+
+.task-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+.task-check {
+  padding-top: 3px;
+}
+
+.task-card-content {
+  min-width: 0;
+}
+
+.task-card-content h3 {
+  color: #edf3fa;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 7px;
+}
+
+.task-card-content p {
+  color: #aebed1;
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+.task-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #aebed1;
+  font-size: 11px;
+}
+
+.task-priority {
+  padding: 5px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(190, 212, 240, .2);
+  background: rgba(190, 212, 240, .08);
+  color: #d9e5f3;
+}
+
+.task-priority.high {
+  border-color: rgba(205, 157, 167, .4);
+}
+
+.task-priority.medium {
+  border-color: rgba(190, 212, 240, .3);
+}
+
+.task-priority.low {
+  border-color: rgba(151, 184, 190, .35);
+}
+
+.task-completed .task-card-content h3 {
+  text-decoration: line-through;
+  color: #8799ae;
+}
+
+.task-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .tasks-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tasks-panel {
+    padding: 18px;
+  }
+
+  .task-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-card-actions {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 420px) {
+  .tasks-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .task-summary-card {
+    padding: 15px;
+  }
+
+  .tasks-filter-tabs button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1919,7 +2171,224 @@ function renderHome(){
   </div>`;
 }
 async function saveFocus(e){e.preventDefault();data.focus=new FormData(e.target).get('focus').trim();await save();toast('Foco atualizado.')}
-function renderTasks(){let a=data.tasks.filter(t=>taskFilter==='all'||(taskFilter==='open'&&t.status!=='concluída')||(taskFilter==='done'&&t.status==='concluída')||(taskFilter==='today'&&t.dueDate===today()&&t.status!=='concluída')||(taskFilter==='overdue'&&t.dueDate&&t.dueDate<today()&&t.status!=='concluída')||(taskFilter==='upcoming'&&t.dueDate>today()&&t.status!=='concluída'));if(taskPriorityFilter!=='all')a=a.filter(t=>t.priority===taskPriorityFilter);if(taskDateFilter==='no-date')a=a.filter(t=>!t.dueDate);a.sort((x,y)=>(x.dueDate||'9999').localeCompare(y.dueDate||'9999'));return `<div class="card"><div class="sectionhead"><h2>Nova tarefa</h2><span class="tag">${data.tasks.length} registros</span></div><form class="formgrid" onsubmit="createTask(event)"><input class="field" name="title" placeholder="O que precisa ser feito?" required><input class="field" name="dueDate" type="date" aria-label="Prazo"><select class="field" name="priority"><option>média</option><option>alta</option><option>baixa</option></select><select class="field" name="category"><option>Geral</option><option>Estudos</option><option>Pessoal</option><option>Casa</option><option>Saúde</option></select><textarea class="field wide" name="description" placeholder="Descrição ou observações"></textarea><button class="btn" type="submit">Adicionar tarefa</button></form><div class="tabs"><button class="${taskFilter==='all'?'active':''}" onclick="setTaskFilter('all')">Todas</button><button class="${taskFilter==='today'?'active':''}" onclick="setTaskFilter('today')">Hoje</button><button class="${taskFilter==='overdue'?'active':''}" onclick="setTaskFilter('overdue')">Atrasadas</button><button class="${taskFilter==='upcoming'?'active':''}" onclick="setTaskFilter('upcoming')">Próximas</button><button class="${taskFilter==='open'?'active':''}" onclick="setTaskFilter('open')">Pendentes</button><button class="${taskFilter==='done'?'active':''}" onclick="setTaskFilter('done')">Concluídas</button></div><div class="formgrid"><select class="field" onchange="setPriorityFilter(this.value)"><option value="all">Todas as prioridades</option><option value="alta" ${taskPriorityFilter==='alta'?'selected':''}>Alta</option><option value="média" ${taskPriorityFilter==='média'?'selected':''}>Média</option><option value="baixa" ${taskPriorityFilter==='baixa'?'selected':''}>Baixa</option></select><select class="field" onchange="setDateFilter(this.value)"><option value="all">Todas as datas</option><option value="no-date" ${taskDateFilter==='no-date'?'selected':''}>Sem prazo</option></select></div>${a.map(t=>record(`<label style="display:flex;gap:8px;align-items:center"><input class="inline-check" type="checkbox" ${t.status==='concluída'?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><span style="${t.status==='concluída'?'text-decoration:line-through;color:#8493aa':''}">${esc(t.title)}</span></label>`,esc(t.description||''),`${t.dueDate?'Prazo: '+dateBR(t.dueDate)+' • ':''}Prioridade ${esc(t.priority)} • ${esc(t.category)} • ${esc(t.status)}`,action('tasks',t.id)+delAction('tasks',t.id))).join('')||empty('Nenhuma tarefa nesta visualização.')}</div>`}
+function renderTasks() {
+  let a = data.tasks.filter(t =>
+    taskFilter === 'all' ||
+    (taskFilter === 'open' && t.status !== 'concluída') ||
+    (taskFilter === 'done' && t.status === 'concluída') ||
+    (taskFilter === 'today' && t.dueDate === today() && t.status !== 'concluída') ||
+    (taskFilter === 'overdue' && t.dueDate && t.dueDate < today() && t.status !== 'concluída') ||
+    (taskFilter === 'upcoming' && t.dueDate > today() && t.status !== 'concluída')
+  );
+
+  if (taskPriorityFilter !== 'all') {
+    a = a.filter(t => t.priority === taskPriorityFilter);
+  }
+
+  if (taskDateFilter === 'no-date') {
+    a = a.filter(t => !t.dueDate);
+  }
+
+  a.sort((x, y) =>
+    (x.dueDate || '9999').localeCompare(y.dueDate || '9999')
+  );
+
+  const total = data.tasks.length;
+  const completed = data.tasks.filter(t => t.status === 'concluída').length;
+  const pending = total - completed;
+  const overdue = data.tasks.filter(t =>
+    t.dueDate && t.dueDate < today() && t.status !== 'concluída'
+  ).length;
+
+  return `
+  <div class="tasks-dashboard">
+
+    <section class="tasks-summary-grid">
+
+      <article class="task-summary-card">
+        <span class="task-summary-label">TOTAL DE TAREFAS</span>
+        <strong>${total}</strong>
+        <small>Registros cadastrados</small>
+      </article>
+
+      <article class="task-summary-card">
+        <span class="task-summary-label">PENDENTES</span>
+        <strong>${pending}</strong>
+        <small>Aguardando execução</small>
+      </article>
+
+      <article class="task-summary-card">
+        <span class="task-summary-label">CONCLUÍDAS</span>
+        <strong>${completed}</strong>
+        <small>Tarefas finalizadas</small>
+      </article>
+
+      <article class="task-summary-card">
+        <span class="task-summary-label">ATRASADAS</span>
+        <strong>${overdue}</strong>
+        <small>Precisam de atenção</small>
+      </article>
+
+    </section>
+
+    <section class="card tasks-panel tasks-create-panel">
+
+      <div class="tasks-panel-heading">
+        <div>
+          <span class="tasks-eyebrow">ORGANIZAÇÃO E EXECUÇÃO</span>
+          <h2>Nova tarefa</h2>
+          <p>Transforme suas prioridades em ações.</p>
+        </div>
+        <span class="tag">${total} registros</span>
+      </div>
+
+      <form class="formgrid tasks-form" onsubmit="createTask(event)">
+
+        <input class="field" name="title"
+          placeholder="O que precisa ser feito?" required>
+
+        <input class="field" name="dueDate"
+          type="date" aria-label="Prazo">
+
+        <select class="field" name="priority">
+          <option>média</option>
+          <option>alta</option>
+          <option>baixa</option>
+        </select>
+
+        <select class="field" name="category">
+          <option>Geral</option>
+          <option>Estudos</option>
+          <option>Pessoal</option>
+          <option>Casa</option>
+          <option>Saúde</option>
+        </select>
+
+        <textarea class="field wide" name="description"
+          placeholder="Descrição ou observações"></textarea>
+
+        <button class="btn tasks-submit" type="submit">
+          + Adicionar tarefa
+        </button>
+
+      </form>
+    </section>
+
+    <section class="card tasks-panel tasks-filter-panel">
+
+      <div class="tasks-panel-heading">
+        <div>
+          <span class="tasks-eyebrow">VISUALIZAÇÃO</span>
+          <h2>Suas tarefas</h2>
+          <p>Filtre e acompanhe sua organização.</p>
+        </div>
+      </div>
+
+      <div class="tabs tasks-filter-tabs">
+
+        <button class="${taskFilter === 'all' ? 'active' : ''}"
+          onclick="setTaskFilter('all')">Todas</button>
+
+        <button class="${taskFilter === 'today' ? 'active' : ''}"
+          onclick="setTaskFilter('today')">Hoje</button>
+
+        <button class="${taskFilter === 'overdue' ? 'active' : ''}"
+          onclick="setTaskFilter('overdue')">Atrasadas</button>
+
+        <button class="${taskFilter === 'upcoming' ? 'active' : ''}"
+          onclick="setTaskFilter('upcoming')">Próximas</button>
+
+        <button class="${taskFilter === 'open' ? 'active' : ''}"
+          onclick="setTaskFilter('open')">Pendentes</button>
+
+        <button class="${taskFilter === 'done' ? 'active' : ''}"
+          onclick="setTaskFilter('done')">Concluídas</button>
+
+      </div>
+
+      <div class="formgrid tasks-filter-selects">
+
+        <select class="field"
+          onchange="setPriorityFilter(this.value)">
+          <option value="all">Todas as prioridades</option>
+          <option value="alta" ${taskPriorityFilter === 'alta' ? 'selected' : ''}>Alta</option>
+          <option value="média" ${taskPriorityFilter === 'média' ? 'selected' : ''}>Média</option>
+          <option value="baixa" ${taskPriorityFilter === 'baixa' ? 'selected' : ''}>Baixa</option>
+        </select>
+
+        <select class="field"
+          onchange="setDateFilter(this.value)">
+          <option value="all">Todas as datas</option>
+          <option value="no-date" ${taskDateFilter === 'no-date' ? 'selected' : ''}>Sem prazo</option>
+        </select>
+
+      </div>
+    </section>
+
+    <section class="card tasks-panel tasks-list-panel">
+
+      <div class="tasks-panel-heading">
+        <div>
+          <span class="tasks-eyebrow">ACOMPANHAMENTO</span>
+          <h2>Lista de tarefas</h2>
+        </div>
+        <span class="tag">${a.length} encontradas</span>
+      </div>
+
+      <div class="tasks-list">
+
+        ${a.map(t => {
+          const priorityClass =
+            t.priority === 'alta' ? 'high' :
+            t.priority === 'baixa' ? 'low' : 'medium';
+
+          return `
+          <article class="task-card ${t.status === 'concluída' ? 'task-completed' : ''}">
+
+            <div class="task-card-main">
+
+              <label class="task-check">
+                <input class="inline-check" type="checkbox"
+                  ${t.status === 'concluída' ? 'checked' : ''}
+                  onchange="toggleTask('${t.id}',this.checked)">
+                <span></span>
+              </label>
+
+              <div class="task-card-content">
+                <h3>${esc(t.title)}</h3>
+
+                ${t.description
+                  ? `<p>${esc(t.description)}</p>`
+                  : ''}
+
+                <div class="task-card-meta">
+                  <span class="task-priority ${priorityClass}">
+                    ${esc(t.priority)}
+                  </span>
+
+                  <span>${esc(t.category)}</span>
+
+                  <span>
+                    ${t.dueDate ? 'Prazo: ' + dateBR(t.dueDate) : 'Sem prazo'}
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="task-card-actions">
+              ${action('tasks', t.id)}
+              ${delAction('tasks', t.id)}
+            </div>
+
+          </article>`;
+        }).join('') || empty('Nenhuma tarefa nesta visualização.')}
+
+      </div>
+    </section>
+
+  </div>`;
+}
 function setTaskFilter(f){taskFilter=f;render()}function setPriorityFilter(v){taskPriorityFilter=v;render()}function setDateFilter(v){taskDateFilter=v;render()}
 async function createTask(e){e.preventDefault();const f=new FormData(e.target);data.tasks.unshift({id:uid(),title:f.get('title').trim(),description:f.get('description').trim(),createdAt:today(),dueDate:f.get('dueDate'),priority:f.get('priority'),category:f.get('category'),status:'pendente'});await save();toast('Tarefa adicionada.')}
 async function toggleTask(id,checked){const t=data.tasks.find(x=>String(x.id)===String(id));if(t){t.status=checked?'concluída':'pendente';t.completedAt=checked?today():null;await save()}}
