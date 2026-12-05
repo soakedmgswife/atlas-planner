@@ -659,40 +659,52 @@ textarea.field{
   display:grid;
   gap:18px;
   animation:elysiumReveal .4s ease both;
-
 .home-hero {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 220px;
+  align-items: center;
+  text-align: center;
+  min-height: 390px;
+  padding: 38px 30px 25px;
   overflow: hidden;
-  padding: 32px;
-
-  border: 1px solid rgba(190,212,240,.24);
-  border-radius: 25px;
+  border: 1px solid rgba(190,212,240,.20);
+  border-radius: 28px;
 
   background:
-    radial-gradient(ellipse at 85% 15%,
-      rgba(169,197,231,.25),transparent 38%),
-    linear-gradient(115deg,#233a59,#101d32 76%);
+    radial-gradient(ellipse at 50% 70%,
+      rgba(100,145,205,.16), transparent 48%),
+    linear-gradient(145deg,#233a59,#101d32 78%);
 
   box-shadow: var(--shadow);
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 3;
+  width: 100%;
+}
+
+.home-hero .pearl-stage {
+  width: 190px;
+  height: 190px;
+  margin: 12px auto 4px;
+  flex-shrink: 0;
+  z-index: 2;
 }
 
 .hero-date {
   position: relative;
-  z-index: 1;
-  margin-top: 25px;
+  z-index: 3;
+  margin-top: 12px;
   color: #c2d1e3;
   font-size: 11px;
-  letter-spacing: .07em;
+  letter-spacing: .09em;
   text-transform: capitalize;
+}
+
+.hero-symbol {
+  display: none;
 }
 /* 15 — CALENDAR MODULE */
 
@@ -1701,76 +1713,6 @@ dialog::backdrop{
   .pearl-stage,
   .pearl-orbit {
     animation: none;
-  }
-}
-   /* ATLAS — FLOATING PEARL COMPOSITION */
-
-.home-hero {
-  position: relative;
-  display: block;
-  min-height: 260px;
-  padding: 34px;
-  overflow: visible;
-
-  border: 1px solid rgba(190,212,240,.24);
-  border-radius: 25px;
-
-  background:
-    radial-gradient(ellipse at 85% 50%,
-      rgba(112,157,211,.18), transparent 42%),
-    linear-gradient(115deg,#233a59,#101d32 76%);
-
-  box-shadow: var(--shadow);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 3;
-  width: calc(100% - 185px);
-}
-
-.home-hero .pearl-stage {
-  position: absolute;
-  z-index: 4;
-  top: 50%;
-  right: -48px;
-  margin-top: -95px;
-  width: 190px;
-  height: 190px;
-  flex-shrink: 0;
-}
-
-.home-hero .hero-date {
-  position: relative;
-  z-index: 3;
-  width: calc(100% - 185px);
-  margin-top: 30px;
-  color: #c2d1e3;
-  font-size: 11px;
-  letter-spacing: .07em;
-  text-transform: capitalize;
-}
-
-.hero-symbol {
-  display: none;
-}
-
-@media (max-width: 600px) {
-  .home-hero {
-    min-height: 230px;
-    padding: 26px 22px;
-  }
-
-  .hero-content,
-  .home-hero .hero-date {
-    width: calc(100% - 115px);
-  }
-
-  .home-hero .pearl-stage {
-    width: 145px;
-    height: 145px;
-    right: -30px;
-    margin-top: -72px;
   }
 }
 </style>
