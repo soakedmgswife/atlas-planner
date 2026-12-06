@@ -5501,10 +5501,104 @@ function renderShopping(){
     </div>
   `;
 }
-function shoppingItem(l,i){return record(`<label style="display:flex;gap:8px;align-items:center"><input class="inline-check" type="checkbox" ${i.done?'checked':''} onchange="toggleBought('${l.id}','${i.id}',this.checked)"><span style="${i.done?'text-decoration:line-through;color:#8493aa':''}">${esc(i.name)}</span></label>`,`${esc(i.quantity||'')} ${esc(i.unit||'')} ${i.category?'• '+esc(i.category):''}`,'',action('shoppingItem:'+l.id,i.id)+`<button class="btn danger small" onclick="deleteShoppingItem('${l.id}','${i.id}')">Excluir</button>`)}
-async function createList(e){e.preventDefault();let f=new FormData(e.target),l={id:uid(),name:f.get('name').trim(),createdAt:today(),items:[]};data.shoppingLists.push(l);shoppingCurrent=l.id;await save();toast('Lista criada.')}
-function openList(id){shoppingCurrent=id;render()}
-async function addShoppingItem(e,id){e.preventDefault();let f=new FormData(e.target),l=data.shoppingLists.find(x=>x.id===id);if(!l)return;l.items.push({id:uid(),name:f.get('name').trim(),quantity:f.get('quantity').trim(),unit:f.get('unit').trim(),category:f.get('category').trim(),done:false});await save();toast('Item adicionado.')}
+function shoppingItem(l,i){
+  const price=Number(i.price)||0;
+  const quantity=Number.parseFloat(String(i.quantity||'').replace(',','.'))||1;
+  const subtotal=price*quantity;
+  const money=value=>value.toLocaleString('pt-BR',{
+    style:'currency',
+    currency:'BRL'
+  });
+
+  return record(
+    `<label style="display:flex;gap:9px;align-items:center">
+      <input class="inline-check" type="checkbox"
+        ${i.done?'checked':''}
+        onchange="toggleBought('${l.id}','${i.id}',this.checked)">
+      <span style="${i.done?'text-decoration:line-through;color:#8493aa':''}">
+        ${esc(i.name)}
+      </span>
+    </label>`,
+    `${esc(i.quantity||'')} ${esc(i.unit||'')}
+    ${i.category?'• '+esc(i.category):''}
+    ${price?'• '+money(price)+' / unidade':''}
+    ${price?'• Total: '+money(subtotal):''}`,
+    '',
+    action('shoppingItem:'+l.id,i.id)+
+    `<button class="btn danger small"
+      onclick="deleteShoppingItem('${l.id}','${i.id}')">Excluir</button>`
+  );
+}
+
+async function createList(e){
+  e.preventDefault();
+  let f=new FormData(e.target);
+
+  let l={
+    id:uid(),
+    name:f.get('name').trim(),
+    category:(f.get('category')||'Outros').trim(),
+    budget:Number(f.get('budget'))||0,
+    createdAt:today(),
+    items:[]
+  };
+
+  data.shoppingLists.push(l);
+  shoppingCurrent=l.id;
+  await save();
+  toast('Lista criada.');
+}
+
+async function addShoppingItem(e,id){
+  e.preventDefault();
+  let f=new FormData(e.target);
+  let l=data.shoppingLists.find(x=>x.id===id);
+  if(!l)return;
+
+  l.items.push({
+    id:uid(),
+    name:f.get('name').trim(),
+    quantity:f.get('quantity').trim(),
+    unit:f.get('unit').trim(),
+    category:f.get('category').trim(),
+    price:Number(f.get('price'))||0,
+    done:false
+  });
+
+  await save();
+  toast('Item adicionado.');
+       }
+   async function createShoppingTemplate(name,category){
+  let l={
+    id:uid(),
+    name:name,
+    category:category,
+    budget:0,
+    createdAt:today(),
+    items:[]
+  };
+
+  data.shoppingLists.push(l);
+  shoppingCurrent=l.id;
+
+  await save();
+  toast('Modelo de lista criado.');
+  render();
+}
+
+async function updateShoppingBudget(e,id){
+  e.preventDefault();
+
+  let f=new FormData(e.target);
+  let l=data.shoppingLists.find(x=>x.id===id);
+  if(!l)return;
+
+  l.budget=Number(f.get('budget'))||0;
+
+  await save();
+  toast('Orçamento atualizado.');
+  render();
+}
 async function toggleBought(lid,id,checked){let l=data.shoppingLists.find(x=>x.id===lid),i=l?.items.find(x=>x.id===id);if(i)i.done=checked;await save()}
 async function deleteShoppingItem(lid,id){if(!confirm('Excluir este item?'))return;let l=data.shoppingLists.find(x=>x.id===lid);if(l)l.items=l.items.filter(i=>i.id!==id);await save()}
 function renderNotes(){const a=[...data.memoryItems].sort((x,y)=>Number(y.pinned)-Number(x.pinned)||(y.updatedAt||'').localeCompare(x.updatedAt||''));return `<div class="card"><div class="sectionhead"><h2>Nova anotação</h2><span class="tag">${data.memoryItems.length} registros</span></div><form class="formgrid" onsubmit="createMemory(event)"><input class="field" name="title" placeholder="Título" required><select class="field" name="category"><option>Ideias</option><option>Informações importantes</option><option>Estudos</option><option>Projetos</option><option>Pensamentos</option><option>Referências</option><option>Lembretes</option><option>Pessoal</option><option>Outros</option></select><input class="field wide" name="tags" placeholder="Tags separadas por vírgula"><textarea class="field wide" name="content" placeholder="Escreva o que deseja guardar..." required></textarea><button class="btn">Salvar anotação</button></form><h2 style="margin-top:20px">Informações guardadas</h2>${a.map(n=>record(`${n.pinned?'✧ ':''}${esc(n.title)}`,esc(n.content),`${esc(n.category)} • ${n.tags.map(esc).join(', ')} • Atualizado ${dateBR(n.updatedAt)}`,`<button class="btn secondary small" onclick="togglePin('${n.id}')">${n.pinned?'Desafixar':'Fixar'}</button> ${action('memoryItems',n.id)} ${delAction('memoryItems',n.id)}`)).join('')||empty('Suas anotações individuais aparecerão aqui.')}${data.notes?`<div class="notice">O texto original de anotações da versão 2.2 foi preservado. ${esc(data.notes.slice(0,150))}</div>`:''}</div>`}
