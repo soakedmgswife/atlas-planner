@@ -7020,50 +7020,25 @@ if(kind==='project')data.projects.unshift({id:uid(),name:title,detail:desc,statu
 return true}
 function openSearchResult(type,id){if(type.startsWith('shoppingItem:')){shoppingCurrent=type.split(':')[1];go('shopping');return}const map={academicContents:'academic',studyPlans:'academic',questions:'academic',errorRecords:'academic',reviewSchedules:'academic',mockExams:'academic',essays:'academic',academicGoals:'academic',tasks:'tasks',events:'calendar',subjects:'studies',logs:'studies',habits:'habits',projects:'projects',memoryItems:'notes',waterLogs:'water',meals:'meals',shoppingLists:'shopping'};go(map[type]||'home');if(type==='events'){let x=data.events.find(e=>String(e.id)===String(id));if(x)selectedDate=x.date;render()}toast('Registro localizado.')}
 async function exportBackup(){
-  const payload = {
-    app: 'ATLAS Planner',
-    version: 3,
-    exportedAt: new Date().toISOString(),
-    data
-  };
-
-  const blob = new Blob(
-    [JSON.stringify(payload, null, 2)],
-    {type: 'application/json'}
-  );
-
-  const fileName = `ATLAS-backup-${new Date().toISOString().replace(/[:.]/g,'-')}.json`;
-
-  if ('showSaveFilePicker' in window) {
-    try {
-      const handle = await window.showSaveFilePicker({
-        suggestedName: fileName,
-        types: [{
-          description: 'Backup ATLAS',
-          accept: {'application/json': ['.json']}
-        }]
-      });
-
-      const writable = await handle.createWritable();
-      await writable.write(blob);
-      await writable.close();
-
-      toast('Backup salvo com sucesso!');
-      return;
-    } catch (e) {
-      if (e.name === 'AbortError') return;
-      console.error(e);
-    }
+  if(!('showDirectoryPicker' in window)){
+    alert('O seletor de pastas não é suportado neste ambiente.');
+    return;
   }
 
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  a.click();
+  try{
+    const pasta = await window.showDirectoryPicker({mode:'readwrite'});
+    const arquivo = await pasta.getFileHandle('ATLAS-teste.txt',{create:true});
+    const escritor = await arquivo.createWritable();
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast('Backup preparado para download.');
+    await escritor.write('Teste de acesso à pasta do ATLAS.');
+    await escritor.close();
+
+    alert('Arquivo de teste criado na pasta selecionada!');
+  }catch(e){
+    if(e.name !== 'AbortError'){
+      alert('Não foi possível acessar a pasta: '+e.message);
+    }
+  }
 }
 async function importBackupFile(file){if(!file)return;const raw=await file.text();try{const parsed=JSON.parse(raw),incoming=parsed.data||parsed;if(!incoming||typeof incoming!=='object'||!Array.isArray(incoming.tasks)||!Array.isArray(incoming.events))throw new Error('Estrutura inválida');if(!confirm('Restaurar este backup substituirá os dados atuais deste dispositivo. Faça um backup atual antes de continuar. Deseja prosseguir?'))return;data=normalize(incoming);if(typeof data.notes==='string'&&data.notes.trim()&&!data.memoryItems.some(n=>n.legacy))data.memoryItems.unshift({id:uid(),title:'Anotações anteriores • backup',content:data.notes,category:'Pessoal',tags:['migração'],createdAt:today(),updatedAt:today(),pinned:false,legacy:true});await persist();render();toast('Backup restaurado com sucesso.')}catch(e){if(/\.(txt|md)$/i.test(file.name)){data.memoryItems.unshift({id:uid(),title:file.name,content:raw,category:'Referências',tags:['arquivo importado'],createdAt:today(),updatedAt:today(),pinned:false});await save();go('notes');toast('Arquivo de texto importado nas anotações.')}else{console.error(e);alert('Não foi possível restaurar: arquivo inválido ou incompatível. Nenhum dado atual foi alterado.')}}}
 async function registerSW(){if(!('serviceWorker'in navigator))return;try{const reg=await navigator.serviceWorker.register('./sw.js');if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});try{if('sync'in reg)await reg.sync.register('atlas-refresh-shell')}catch(_){}window.addEventListener('online',async()=>{try{const r=await navigator.serviceWorker.ready;if('sync'in r)await r.sync.register('atlas-refresh-shell')}catch(_){}});if('periodicSync'in reg){try{const permission=await navigator.permissions.query({name:'periodic-background-sync'});if(permission.state==='granted')await reg.periodicSync.register('atlas-periodic-refresh',{minInterval:24*60*60*1000})}catch(_){}}}catch(e){console.warn('Service Worker não registrado',e)}}
