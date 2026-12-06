@@ -7019,7 +7019,52 @@ if(kind==='note'||kind==='idea')data.memoryItems.unshift({id:uid(),title,content
 if(kind==='project')data.projects.unshift({id:uid(),name:title,detail:desc,status:'em andamento',createdAt:today()});
 return true}
 function openSearchResult(type,id){if(type.startsWith('shoppingItem:')){shoppingCurrent=type.split(':')[1];go('shopping');return}const map={academicContents:'academic',studyPlans:'academic',questions:'academic',errorRecords:'academic',reviewSchedules:'academic',mockExams:'academic',essays:'academic',academicGoals:'academic',tasks:'tasks',events:'calendar',subjects:'studies',logs:'studies',habits:'habits',projects:'projects',memoryItems:'notes',waterLogs:'water',meals:'meals',shoppingLists:'shopping'};go(map[type]||'home');if(type==='events'){let x=data.events.find(e=>String(e.id)===String(id));if(x)selectedDate=x.date;render()}toast('Registro localizado.')}
-async function exportBackup(){const payload={app:'ATLAS Planner',version:3,exportedAt:new Date().toISOString(),data};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`ATLAS-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup preparado para download.')}
+async function exportBackup(){
+  const payload = {
+    app: 'ATLAS Planner',
+    version: 3,
+    exportedAt: new Date().toISOString(),
+    data
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(payload, null, 2)],
+    {type: 'application/json'}
+  );
+
+  const fileName = `ATLAS-backup-${new Date().toISOString().replace(/[:.]/g,'-')}.json`;
+
+  if ('showSaveFilePicker' in window) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: fileName,
+        types: [{
+          description: 'Backup ATLAS',
+          accept: {'application/json': ['.json']}
+        }]
+      });
+
+      const writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+
+      toast('Backup salvo com sucesso!');
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+      console.error(e);
+    }
+  }
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Backup preparado para download.');
+}
 async function importBackupFile(file){if(!file)return;const raw=await file.text();try{const parsed=JSON.parse(raw),incoming=parsed.data||parsed;if(!incoming||typeof incoming!=='object'||!Array.isArray(incoming.tasks)||!Array.isArray(incoming.events))throw new Error('Estrutura inválida');if(!confirm('Restaurar este backup substituirá os dados atuais deste dispositivo. Faça um backup atual antes de continuar. Deseja prosseguir?'))return;data=normalize(incoming);if(typeof data.notes==='string'&&data.notes.trim()&&!data.memoryItems.some(n=>n.legacy))data.memoryItems.unshift({id:uid(),title:'Anotações anteriores • backup',content:data.notes,category:'Pessoal',tags:['migração'],createdAt:today(),updatedAt:today(),pinned:false,legacy:true});await persist();render();toast('Backup restaurado com sucesso.')}catch(e){if(/\.(txt|md)$/i.test(file.name)){data.memoryItems.unshift({id:uid(),title:file.name,content:raw,category:'Referências',tags:['arquivo importado'],createdAt:today(),updatedAt:today(),pinned:false});await save();go('notes');toast('Arquivo de texto importado nas anotações.')}else{console.error(e);alert('Não foi possível restaurar: arquivo inválido ou incompatível. Nenhum dado atual foi alterado.')}}}
 async function registerSW(){if(!('serviceWorker'in navigator))return;try{const reg=await navigator.serviceWorker.register('./sw.js');if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});try{if('sync'in reg)await reg.sync.register('atlas-refresh-shell')}catch(_){}window.addEventListener('online',async()=>{try{const r=await navigator.serviceWorker.ready;if('sync'in r)await r.sync.register('atlas-refresh-shell')}catch(_){}});if('periodicSync'in reg){try{const permission=await navigator.permissions.query({name:'periodic-background-sync'});if(permission.state==='granted')await reg.periodicSync.register('atlas-periodic-refresh',{minInterval:24*60*60*1000})}catch(_){}}}catch(e){console.warn('Service Worker não registrado',e)}}
 function routeLaunch(){const q=new URLSearchParams(location.search);if(q.get('page')&&['home','calendar','tasks','studies','academic','habits','water','meals','shopping','notes','projects','search'].includes(q.get('page')))go(q.get('page'));if(q.has('share')||q.has('title')||q.has('text')||q.has('url')){const text=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n');if(text){data.memoryItems.unshift({id:uid(),title:q.get('title')||'Conteúdo compartilhado',content:text,category:'Referências',tags:['compartilhado'],createdAt:today(),updatedAt:today(),pinned:false});persist().then(()=>{go('notes');toast('Conteúdo compartilhado salvo nas anotações.')})}}history.replaceState({},'',location.pathname)}
