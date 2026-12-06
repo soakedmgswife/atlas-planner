@@ -5077,6 +5077,232 @@ dialog::backdrop{
     flex: 1 1 40%;
   }
 }
+   /* =================================
+   ATLAS — MEMORY PALACE
+================================= */
+
+.mp-create,
+.mp-palace {
+  background: linear-gradient(145deg, #101d32, #091323);
+  border: 1px solid rgba(190,205,225,.14);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.14);
+}
+
+.mp-create {
+  margin-bottom: 24px;
+}
+
+.mp-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mp-section-title h3,
+.mp-section-title h4 {
+  color: #dce5f1;
+  margin: 0;
+}
+
+.mp-section-title span {
+  color: #8195b0;
+  font-size: .68rem;
+  letter-spacing: .12em;
+}
+
+.mp-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mp-form label {
+  display: grid;
+  gap: 8px;
+  color: #aebdd0;
+  font-size: .85rem;
+}
+
+.mp-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.mp-list {
+  display: grid;
+  gap: 20px;
+}
+
+.mp-palace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(190,205,225,.13);
+}
+
+.mp-palace-header h3 {
+  color: #e2eaf5;
+  font-size: 1.45rem;
+  margin: 8px 0;
+}
+
+.mp-palace-header p,
+.mp-room-header small {
+  color: #91a2b9;
+  font-size: .88rem;
+}
+
+.mp-category {
+  color: #a9bfdc;
+  font-size: .7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.mp-rooms {
+  padding-top: 22px;
+}
+
+.mp-room {
+  background: rgba(5,14,27,.48);
+  border: 1px solid rgba(190,205,225,.1);
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 14px;
+}
+
+.mp-room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-room-header h4 {
+  color: #dce5f1;
+  margin: 0 0 6px;
+}
+
+.mp-room-header small {
+  display: block;
+}
+
+.mp-associations {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.mp-association {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(24,40,62,.62);
+  border: 1px solid rgba(190,205,225,.09);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.mp-association strong {
+  color: #dce5f1;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.mp-association p {
+  color: #9aabc0;
+  font-size: .88rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.mp-delete {
+  border: 0;
+  background: transparent;
+  color: #91a2b9;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.mp-delete:hover {
+  color: #e2eaf5;
+}
+
+.mp-association-form {
+  border-top: 1px solid rgba(190,205,225,.1);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+
+.mp-new-room {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(190,205,225,.12);
+}
+
+.mp-new-room h4 {
+  color: #bdcce0;
+  margin: 0;
+}
+
+.mp-empty {
+  color: #8192a8;
+  font-size: .85rem;
+  padding: 8px 0;
+}
+
+.mp-empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  border: 1px dashed rgba(190,205,225,.2);
+  border-radius: 20px;
+  color: #91a2b9;
+}
+
+.mp-empty-state span {
+  display: block;
+  color: #c2d1e5;
+  font-size: 2.5rem;
+  margin-bottom: 14px;
+}
+
+.mp-empty-state h3 {
+  color: #dce5f1;
+  margin-bottom: 8px;
+}
+
+.mp-empty-state p {
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+@media(max-width:600px) {
+  .mp-create,
+  .mp-palace {
+    padding: 18px;
+  }
+
+  .mp-palace-header {
+    flex-direction: column;
+  }
+
+  .mp-room {
+    padding: 14px;
+  }
+
+  .mp-section-title {
+    align-items: flex-start;
+  }
+   }
 </style>
 </head>
 <body>
@@ -5380,7 +5606,208 @@ async function finishFocus(){
 }
 
 function renderMemoryPalace(){
-  return `<div class="page-header"><h2>Memory Palace</h2><p>Organize seus palácios da memória.</p></div>`;
+  const palaces=data.memoryPalaces;
+
+  return `
+    <div class="page-header">
+      <h2>Memory Palace</h2>
+      <p>Transforme informações em lugares, imagens e associações.</p>
+    </div>
+
+    <section class="mp-create">
+      <div class="mp-section-title">
+        <h3>Novo palácio</h3>
+        <span>MEMÓRIA ESPACIAL</span>
+      </div>
+
+      <div class="mp-form">
+        <label>
+          Nome do palácio
+          <input class="field" id="mpNewName" placeholder="Ex.: Palácio da Literatura">
+        </label>
+
+        <label>
+          Matéria ou categoria
+          <input class="field" id="mpNewSubject" placeholder="Ex.: Português">
+        </label>
+
+        <label>
+          Descrição
+          <input class="field" id="mpNewDescription" placeholder="Qual será o tema deste palácio?">
+        </label>
+
+        <button class="btn" onclick="addMemoryPalace()">Criar palácio</button>
+      </div>
+    </section>
+
+    <div class="mp-list">
+      ${palaces.length ? palaces.map(p=>`
+        <article class="mp-palace">
+          <div class="mp-palace-header">
+            <div>
+              <span class="mp-category">${esc(p.subject||'Sem categoria')}</span>
+              <h3>${esc(p.name)}</h3>
+              <p>${esc(p.description||'Sem descrição.')}</p>
+            </div>
+            <button class="btn danger small" onclick="deleteMemoryPalace('${p.id}')">Excluir</button>
+          </div>
+
+          <div class="mp-rooms">
+            <div class="mp-section-title">
+              <h4>Salas e locais</h4>
+              <span>${(p.rooms||[]).length} LOCAIS</span>
+            </div>
+
+            ${(p.rooms||[]).map(r=>`
+              <div class="mp-room">
+                <div class="mp-room-header">
+                  <div>
+                    <h4>${esc(r.name)}</h4>
+                    <small>${esc(r.location||'Local não especificado')}</small>
+                  </div>
+                  <button class="btn danger small" onclick="deleteMemoryRoom('${p.id}','${r.id}')">Excluir</button>
+                </div>
+
+                <div class="mp-associations">
+                  ${(r.associations||[]).map(a=>`
+                    <div class="mp-association">
+                      <div>
+                        <strong>${esc(a.title)}</strong>
+                        <p>${esc(a.content)}</p>
+                      </div>
+                      <button class="mp-delete" onclick="deleteMemoryAssociation('${p.id}','${r.id}','${a.id}')">×</button>
+                    </div>
+                  `).join('') || '<p class="mp-empty">Nenhuma associação nesta sala.</p>'}
+                </div>
+
+                <div class="mp-form mp-association-form">
+                  <input class="field" id="mp-title-${p.id}-${r.id}" placeholder="Nome da associação">
+                  <textarea class="field" id="mp-content-${p.id}-${r.id}" placeholder="Descreva a imagem, ideia ou informação que deseja memorizar."></textarea>
+                  <button class="btn secondary" onclick="addMemoryAssociation('${p.id}','${r.id}')">Adicionar associação</button>
+                </div>
+              </div>
+            `).join('')}
+
+            <div class="mp-new-room">
+              <h4>Adicionar sala ou local</h4>
+              <div class="mp-form">
+                <input class="field" id="mp-room-name-${p.id}" placeholder="Nome da sala">
+                <input class="field" id="mp-room-location-${p.id}" placeholder="Localização ou referência">
+                <button class="btn secondary" onclick="addMemoryRoom('${p.id}')">Adicionar sala</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('') : `
+        <div class="mp-empty-state">
+          <span>⌘</span>
+          <h3>Seu primeiro palácio começa aqui.</h3>
+          <p>Crie um palácio e organize suas informações em salas e associações.</p>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+async function addMemoryPalace(){
+  const name=document.getElementById('mpNewName').value.trim();
+  const subject=document.getElementById('mpNewSubject').value.trim();
+  const description=document.getElementById('mpNewDescription').value.trim();
+
+  if(!name){
+    alert('Digite um nome para o palácio.');
+    return;
+  }
+
+  data.memoryPalaces.push({
+    id:uid(),
+    name,
+    subject,
+    description,
+    rooms:[]
+  });
+
+  await save();
+  render();
+}
+
+async function addMemoryRoom(palaceId){
+  const palace=data.memoryPalaces.find(p=>String(p.id)===String(palaceId));
+  if(!palace)return;
+
+  const name=document.getElementById(`mp-room-name-${palaceId}`).value.trim();
+  const location=document.getElementById(`mp-room-location-${palaceId}`).value.trim();
+
+  if(!name){
+    alert('Digite um nome para a sala.');
+    return;
+  }
+
+  if(!Array.isArray(palace.rooms))palace.rooms=[];
+
+  palace.rooms.push({
+    id:uid(),
+    name,
+    location,
+    associations:[]
+  });
+
+  await save();
+  render();
+}
+
+async function addMemoryAssociation(palaceId,roomId){
+  const palace=data.memoryPalaces.find(p=>String(p.id)===String(palaceId));
+  const room=palace?.rooms?.find(r=>String(r.id)===String(roomId));
+  if(!room)return;
+
+  const title=document.getElementById(`mp-title-${palaceId}-${roomId}`).value.trim();
+  const content=document.getElementById(`mp-content-${palaceId}-${roomId}`).value.trim();
+
+  if(!title||!content){
+    alert('Preencha o nome e a descrição da associação.');
+    return;
+  }
+
+  if(!Array.isArray(room.associations))room.associations=[];
+
+  room.associations.push({
+    id:uid(),
+    title,
+    content
+  });
+
+  await save();
+  render();
+}
+
+async function deleteMemoryPalace(palaceId){
+  if(!confirm('Excluir este palácio e todo o seu conteúdo?'))return;
+
+  data.memoryPalaces=data.memoryPalaces.filter(p=>String(p.id)!==String(palaceId));
+  await save();
+  render();
+}
+
+async function deleteMemoryRoom(palaceId,roomId){
+  const palace=data.memoryPalaces.find(p=>String(p.id)===String(palaceId));
+  if(!palace)return;
+
+  if(!confirm('Excluir esta sala e suas associações?'))return;
+
+  palace.rooms=palace.rooms.filter(r=>String(r.id)!==String(roomId));
+  await save();
+  render();
+}
+
+async function deleteMemoryAssociation(palaceId,roomId,associationId){
+  const palace=data.memoryPalaces.find(p=>String(p.id)===String(palaceId));
+  const room=palace?.rooms?.find(r=>String(r.id)===String(roomId));
+  if(!room)return;
+
+  room.associations=room.associations.filter(a=>String(a.id)!==String(associationId));
+  await save();
+  render();
 }
 
 function renderLibrary(){
