@@ -5537,6 +5537,350 @@ dialog::backdrop{
     grid-template-columns: 1fr;
   }
    }
+   /* =================================
+   ATLAS — INFORMATION CENTER
+================================= */
+
+.info-panel {
+  background: linear-gradient(145deg,#101d32,#091323);
+  border: 1px solid rgba(190,205,225,.14);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.14);
+}
+
+.info-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.info-heading h3 {
+  color: #dce5f1;
+  margin: 0;
+}
+
+.info-heading span {
+  color: #8195b0;
+  font-size: .68rem;
+  letter-spacing: .12em;
+}
+
+.info-clock-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+
+.info-clock-card {
+  position: relative;
+  background: rgba(5,14,27,.5);
+  border: 1px solid rgba(190,205,225,.1);
+  border-radius: 14px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.info-clock-card span {
+  display: block;
+  color: #91a9c5;
+  font-size: .8rem;
+  margin-bottom: 10px;
+}
+
+.info-clock-card strong {
+  display: block;
+  color: #e2eaf5;
+  font-size: clamp(1.25rem,3vw,1.8rem);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+
+.info-clock-card small {
+  display: block;
+  color: #8195b0;
+  margin-top: 8px;
+  text-transform: capitalize;
+}
+
+.info-add-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.info-add-row .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-weather-search {
+  display: flex;
+  gap: 10px;
+}
+
+.info-weather-search .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-weather-result {
+  margin-top: 22px;
+  color: #91a2b9;
+}
+
+.info-weather-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: rgba(5,14,27,.5);
+  border: 1px solid rgba(190,205,225,.1);
+  border-radius: 16px;
+}
+
+.info-weather-main span {
+  color: #91a9c5;
+  font-size: .9rem;
+}
+
+.info-weather-main strong {
+  display: block;
+  color: #e2eaf5;
+  font-size: 3rem;
+  font-weight: 300;
+  margin: 8px 0;
+}
+
+.info-weather-main p {
+  color: #a9bad0;
+  margin: 0;
+}
+
+.info-weather-symbol {
+  color: #c4d3e7;
+  font-size: 3.5rem;
+}
+
+.info-weather-details {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.info-weather-details div {
+  background: rgba(24,40,62,.55);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.info-weather-details span {
+  display: block;
+  color: #8195b0;
+  font-size: .65rem;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+
+.info-weather-details strong {
+  color: #dce5f1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.info-source {
+  display: block;
+  color: #71839b;
+  margin-top: 14px;
+}
+
+.info-weather-error {
+  color: #e2b8b8;
+  padding: 12px;
+}
+
+.info-agenda {
+  display: grid;
+  gap: 12px;
+}
+
+.info-event {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  background: rgba(5,14,27,.48);
+  border: 1px solid rgba(190,205,225,.1);
+  border-radius: 13px;
+}
+
+.info-event-date {
+  min-width: 95px;
+  padding-right: 15px;
+  border-right: 1px solid rgba(190,205,225,.15);
+}
+
+.info-event-date strong {
+  display: block;
+  color: #dce5f1;
+  font-size: .85rem;
+}
+
+.info-event-date small {
+  display: block;
+  color: #91a2b9;
+  margin-top: 5px;
+}
+
+.info-event > div:last-child strong {
+  color: #dce5f1;
+}
+
+.info-event p {
+  color: #91a2b9;
+  font-size: .83rem;
+  margin: 5px 0 0;
+}
+
+.info-countdown-form,
+.info-note-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.info-countdown-grid,
+.info-note-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.info-countdown-card,
+.info-note-card {
+  position: relative;
+  background: rgba(5,14,27,.5);
+  border: 1px solid rgba(190,205,225,.1);
+  border-radius: 14px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.info-countdown-card > span {
+  display: block;
+  color: #91a9c5;
+  font-size: .85rem;
+  margin-bottom: 12px;
+  padding-right: 20px;
+}
+
+.info-countdown-card > strong {
+  display: block;
+  color: #e2eaf5;
+  font-size: clamp(1.15rem,3vw,1.7rem);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-countdown-card > small {
+  display: block;
+  color: #8195b0;
+  margin-top: 10px;
+}
+
+.info-remove {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: #91a2b9;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.info-remove:hover {
+  color: #e2eaf5;
+}
+
+.info-note-form {
+  grid-template-columns: 1fr;
+}
+
+.info-note-card h4 {
+  color: #dce5f1;
+  margin: 0 25px 12px 0;
+}
+
+.info-note-card p {
+  color: #a0b0c5;
+  line-height: 1.6;
+  font-size: .9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.info-muted {
+  color: #8195b0;
+  font-size: .88rem;
+  padding: 12px 0;
+}
+
+@media(max-width:700px) {
+  .info-panel {
+    padding: 18px;
+  }
+
+  .info-clock-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .info-weather-details {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .info-countdown-form {
+    grid-template-columns: 1fr;
+  }
+
+  .info-countdown-grid,
+  .info-note-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:430px) {
+  .info-add-row,
+  .info-weather-search {
+    flex-direction: column;
+  }
+
+  .info-clock-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .info-event {
+    gap: 12px;
+  }
+
+  .info-event-date {
+    min-width: 78px;
+    padding-right: 10px;
+  }
+
+  .info-weather-main strong {
+    font-size: 2.5rem;
+  }
+                             }
 </style>
 </head>
 <body>
@@ -6295,9 +6639,377 @@ function filterLibrary(){
     : '<div class="lib-empty"><p>Nenhum material encontrado.</p></div>';
    }
 
+let informationLiveTimer=null;
+
 function renderInformation(){
-  return `<div class="page-header"><h2>Information Center</h2><p>Suas informações em um só lugar.</p></div>`;
+  const widgets=data.informationWidgets;
+  const clocks=[
+    {name:'Brasília',zone:'America/Sao_Paulo'},
+    {name:'Seul',zone:'Asia/Seoul'},
+    {name:'Tóquio',zone:'Asia/Tokyo'},
+    {name:'Londres',zone:'Europe/London'},
+    {name:'Nova York',zone:'America/New_York'}
+  ];
+
+  const customClocks=widgets.filter(w=>w.kind==='clock');
+
+  const countdowns=widgets.filter(w=>w.kind==='countdown');
+  const notes=widgets.filter(w=>w.kind==='note');
+
+  const upcoming=(data.events||[])
+    .filter(e=>e.date&&e.date>=today())
+    .sort((a,b)=>(a.date||'').localeCompare(b.date||''))
+    .slice(0,5);
+
+  setTimeout(refreshInformationLive,0);
+
+  if(informationLiveTimer)clearInterval(informationLiveTimer);
+  informationLiveTimer=setInterval(refreshInformationLive,1000);
+
+  return `
+    <div class="page-header">
+      <h2>Information Center</h2>
+      <p>Informações importantes, reunidas em um único espaço.</p>
+    </div>
+
+    <section class="info-panel">
+      <div class="info-heading">
+        <h3>Relógios mundiais</h3>
+        <span>WORLD TIME</span>
+      </div>
+
+      <div class="info-clock-grid">
+        ${clocks.map(c=>`
+          <article class="info-clock-card">
+            <span>${esc(c.name)}</span>
+            <strong data-info-clock="${esc(c.zone)}">--:--:--</strong>
+            <small data-info-date="${esc(c.zone)}">Carregando...</small>
+          </article>
+        `).join('')}
+
+        ${customClocks.map(c=>`
+          <article class="info-clock-card">
+            <button class="info-remove" onclick="deleteInformationWidget('${c.id}')">×</button>
+            <span>${esc(c.name)}</span>
+            <strong data-info-clock="${esc(c.zone)}">--:--:--</strong>
+            <small data-info-date="${esc(c.zone)}">Carregando...</small>
+          </article>
+        `).join('')}
+      </div>
+
+      <div class="info-add-row">
+        <select class="field" id="infoClockZone">
+          <option value="America/Los_Angeles">Los Angeles</option>
+          <option value="America/Mexico_City">Cidade do México</option>
+          <option value="America/Toronto">Toronto</option>
+          <option value="Europe/Paris">Paris</option>
+          <option value="Europe/Rome">Roma</option>
+          <option value="Europe/London">Londres</option>
+          <option value="Asia/Dubai">Dubai</option>
+          <option value="Asia/Seoul">Seul</option>
+          <option value="Asia/Tokyo">Tóquio</option>
+          <option value="Asia/Shanghai">Xangai</option>
+          <option value="Australia/Sydney">Sydney</option>
+        </select>
+        <button class="btn secondary" onclick="addInformationClock()">Adicionar relógio</button>
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <div class="info-heading">
+        <h3>Previsão do tempo</h3>
+        <span>WEATHER</span>
+      </div>
+
+      <div class="info-weather-search">
+        <input class="field" id="infoWeatherCity" placeholder="Digite uma cidade. Ex.: Brasília">
+        <button class="btn" onclick="loadInformationWeather()">Consultar</button>
+      </div>
+
+      <div id="infoWeatherResult" class="info-weather-result">
+        <p>Pesquise uma cidade para consultar as condições meteorológicas atuais.</p>
+      </div>
+      <small class="info-source">Dados meteorológicos: Open-Meteo.</small>
+    </section>
+
+    <section class="info-panel">
+      <div class="info-heading">
+        <h3>Agenda próxima</h3>
+        <span>UPCOMING EVENTS</span>
+      </div>
+
+      <div class="info-agenda">
+        ${upcoming.length?upcoming.map(e=>`
+          <article class="info-event">
+            <div class="info-event-date">
+              <strong>${esc(e.date)}</strong>
+              <small>${esc(e.time||'')}</small>
+            </div>
+            <div>
+              <strong>${esc(e.title||e.name||'Evento')}</strong>
+              <p>${esc(e.description||'')}</p>
+            </div>
+          </article>
+        `).join(''):'<p class="info-muted">Nenhum evento futuro cadastrado no calendário.</p>'}
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <div class="info-heading">
+        <h3>Contagens regressivas</h3>
+        <span>COUNTDOWN</span>
+      </div>
+
+      <div class="info-countdown-form">
+        <input class="field" id="infoCountdownName" placeholder="Nome do acontecimento">
+        <input class="field" id="infoCountdownDate" type="datetime-local">
+        <button class="btn" onclick="addInformationCountdown()">Criar contagem</button>
+      </div>
+
+      <div class="info-countdown-grid">
+        ${countdowns.length?countdowns.map(c=>`
+          <article class="info-countdown-card">
+            <button class="info-remove" onclick="deleteInformationWidget('${c.id}')">×</button>
+            <span>${esc(c.name)}</span>
+            <strong class="info-countdown-value" data-target="${esc(c.target)}">Calculando...</strong>
+            <small>${esc(c.target.replace('T',' '))}</small>
+          </article>
+        `).join(''):'<p class="info-muted">Nenhuma contagem regressiva criada.</p>'}
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <div class="info-heading">
+        <h3>Widgets pessoais</h3>
+        <span>PERSONAL SPACE</span>
+      </div>
+
+      <div class="info-note-form">
+        <input class="field" id="infoNoteTitle" placeholder="Título do widget">
+        <textarea class="field" id="infoNoteContent" placeholder="Anote uma informação importante, lembrete ou objetivo."></textarea>
+        <button class="btn secondary" onclick="addInformationNote()">Criar widget</button>
+      </div>
+
+      <div class="info-note-grid">
+        ${notes.length?notes.map(n=>`
+          <article class="info-note-card">
+            <button class="info-remove" onclick="deleteInformationWidget('${n.id}')">×</button>
+            <h4>${esc(n.name)}</h4>
+            <p>${esc(n.content)}</p>
+          </article>
+        `).join(''):'<p class="info-muted">Seus widgets personalizados aparecerão aqui.</p>'}
+      </div>
+    </section>
+  `;
 }
+
+function refreshInformationLive(){
+  document.querySelectorAll('[data-info-clock]').forEach(el=>{
+    const zone=el.dataset.infoClock;
+    try{
+      el.textContent=new Intl.DateTimeFormat('pt-BR',{
+        timeZone:zone,
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit',
+        hour12:false
+      }).format(new Date());
+    }catch(e){
+      el.textContent='Fuso inválido';
+    }
+  });
+
+  document.querySelectorAll('[data-info-date]').forEach(el=>{
+    const zone=el.dataset.infoDate;
+    try{
+      el.textContent=new Intl.DateTimeFormat('pt-BR',{
+        timeZone:zone,
+        weekday:'short',
+        day:'2-digit',
+        month:'short'
+      }).format(new Date());
+    }catch(e){
+      el.textContent='';
+    }
+  });
+
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target=new Date(el.dataset.target).getTime();
+    const diff=target-Date.now();
+
+    if(!Number.isFinite(target)){
+      el.textContent='Data inválida';
+      return;
+    }
+
+    if(diff<=0){
+      el.textContent='Chegou o momento!';
+      return;
+    }
+
+    const days=Math.floor(diff/86400000);
+    const hours=Math.floor(diff%86400000/3600000);
+    const minutes=Math.floor(diff%3600000/60000);
+    const seconds=Math.floor(diff%60000/1000);
+
+    el.textContent=`${days}d ${hours}h ${minutes}m ${seconds}s`;
+  });
+}
+
+async function addInformationClock(){
+  const zone=document.getElementById('infoClockZone').value;
+  const name=document.getElementById('infoClockZone').selectedOptions[0].text;
+
+  if(data.informationWidgets.some(w=>w.kind==='clock'&&w.zone===zone)){
+    alert('Este relógio já foi adicionado.');
+    return;
+  }
+
+  data.informationWidgets.push({
+    id:uid(),
+    kind:'clock',
+    name,
+    zone
+  });
+
+  await save();
+  render();
+}
+
+async function addInformationCountdown(){
+  const name=document.getElementById('infoCountdownName').value.trim();
+  const target=document.getElementById('infoCountdownDate').value;
+
+  if(!name||!target){
+    alert('Preencha o nome e a data.');
+    return;
+  }
+
+  if(new Date(target).getTime()<=Date.now()){
+    alert('Escolha uma data futura.');
+    return;
+  }
+
+  data.informationWidgets.push({
+    id:uid(),
+    kind:'countdown',
+    name,
+    target
+  });
+
+  await save();
+  render();
+}
+
+async function addInformationNote(){
+  const name=document.getElementById('infoNoteTitle').value.trim();
+  const content=document.getElementById('infoNoteContent').value.trim();
+
+  if(!name||!content){
+    alert('Preencha o título e o conteúdo.');
+    return;
+  }
+
+  data.informationWidgets.push({
+    id:uid(),
+    kind:'note',
+    name,
+    content
+  });
+
+  await save();
+  render();
+}
+
+async function deleteInformationWidget(id){
+  if(!confirm('Excluir este widget?'))return;
+
+  data.informationWidgets=data.informationWidgets.filter(w=>String(w.id)!==String(id));
+  await save();
+  render();
+}
+
+function informationWeatherDescription(code){
+  const descriptions={
+    0:'Céu limpo',
+    1:'Predominantemente limpo',
+    2:'Parcialmente nublado',
+    3:'Nublado',
+    45:'Nevoeiro',
+    48:'Nevoeiro com geada',
+    51:'Garoa leve',
+    53:'Garoa moderada',
+    55:'Garoa intensa',
+    61:'Chuva leve',
+    63:'Chuva moderada',
+    65:'Chuva intensa',
+    71:'Neve leve',
+    73:'Neve moderada',
+    75:'Neve intensa',
+    80:'Pancadas de chuva leves',
+    81:'Pancadas de chuva moderadas',
+    82:'Pancadas de chuva fortes',
+    95:'Trovoadas',
+    96:'Trovoadas com granizo leve',
+    99:'Trovoadas com granizo forte'
+  };
+
+  return descriptions[code]||'Condição não identificada';
+}
+
+async function loadInformationWeather(){
+  const city=document.getElementById('infoWeatherCity').value.trim();
+  const result=document.getElementById('infoWeatherResult');
+
+  if(!city){
+    alert('Digite o nome de uma cidade.');
+    return;
+  }
+
+  result.innerHTML='<p>Consultando condições meteorológicas...</p>';
+
+  try{
+    const geoResponse=await fetch(
+      'https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=pt&format=json'
+    );
+
+    if(!geoResponse.ok)throw new Error('Falha na busca da cidade.');
+
+    const geo=await geoResponse.json();
+    const place=geo.results?.[0];
+
+    if(!place)throw new Error('Cidade não encontrada.');
+
+    const weatherResponse=await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto`
+    );
+
+    if(!weatherResponse.ok)throw new Error('Não foi possível consultar o clima.');
+
+    const weather=await weatherResponse.json();
+    const current=weather.current;
+
+    result.innerHTML=`
+      <div class="info-weather-main">
+        <div>
+          <span>${esc(place.name)}${place.admin1?', '+esc(place.admin1):''}</span>
+          <strong>${Math.round(current.temperature_2m)}°C</strong>
+          <p>${informationWeatherDescription(current.weather_code)}</p>
+        </div>
+        <div class="info-weather-symbol">☁</div>
+      </div>
+
+      <div class="info-weather-details">
+        <div><span>SENSAÇÃO TÉRMICA</span><strong>${Math.round(current.apparent_temperature)}°C</strong></div>
+        <div><span>UMIDADE</span><strong>${current.relative_humidity_2m}%</strong></div>
+        <div><span>VENTO</span><strong>${current.wind_speed_10m} km/h</strong></div>
+        <div><span>PRECIPITAÇÃO</span><strong>${current.precipitation} mm</strong></div>
+      </div>
+    `;
+  }catch(error){
+    result.innerHTML=`<p class="info-weather-error">${esc(error.message||'Erro ao consultar o clima. Verifique sua conexão e tente novamente.')}</p>`;
+  }
+   }
 
 function renderReports(){
   return `<div class="page-header"><h2>Reports</h2><p>Acompanhe seus resultados.</p></div>`;
