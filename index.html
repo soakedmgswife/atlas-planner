@@ -5121,7 +5121,30 @@ function renderReports(){
 function renderWatchlist(){
   return `<div class="page-header"><h2>Watchlist</h2><p>Seu catálogo pessoal de entretenimento.</p></div>`;
 }
-function render(){const root=$('content');const pages={home:renderHome,calendar:renderCalendar,tasks:renderTasks,studies:renderStudies,academic:renderAcademic,habits:renderHabits,water:renderWater,meals:renderMeals,shopping:renderShopping,notes:renderNotes,projects:renderProjects,search:renderSearch};root.innerHTML=(pages[page]||renderHome)()}
+function render(){
+  const root=$('content');
+  const pages={
+    home:renderHome,
+    calendar:renderCalendar,
+    tasks:renderTasks,
+    studies:renderStudies,
+    academic:renderAcademic,
+    habits:renderHabits,
+    water:renderWater,
+    meals:renderMeals,
+    shopping:renderShopping,
+    notes:renderNotes,
+    projects:renderProjects,
+    search:renderSearch,
+    focus:renderFocus,
+    memoryPalace:renderMemoryPalace,
+    library:renderLibrary,
+    information:renderInformation,
+    reports:renderReports,
+    watchlist:renderWatchlist
+  };
+  root.innerHTML=(pages[page]||renderHome)();
+}
 function renderHome(){
   const day=today();
   const tasks=data.tasks.filter(t=>t.dueDate===day&&t.status!=='concluída');
