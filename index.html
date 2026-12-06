@@ -6487,14 +6487,12 @@ dialog::backdrop{
   .gym-symbol{width:48px;height:48px;font-size:23px}
   .gym-card-actions .gym-button{flex:1}
 }
-   /* =================================
-   ATLAS | GLOBAL SEARCH
-================================= */
+   /* ATLAS - GLOBAL SEARCH */
 
 .global-search-page{
   width:100%;
   max-width:1050px;
-  margin:0 auto;
+  margin:auto;
   padding:28px 22px;
   color:var(--text,#e8eaf0);
 }
@@ -6531,7 +6529,7 @@ dialog::backdrop{
   border:1px solid rgba(130,149,189,.25);
   border-radius:15px;
   background:rgba(25,35,55,.65);
-  transition:border .2s,box-shadow .2s;
+  transition:.2s;
 }
 
 .global-search-box:focus-within{
@@ -6540,15 +6538,15 @@ dialog::backdrop{
 }
 
 .global-search-icon{
-  font-size:27px;
+  font-size:28px;
   color:#9aaccd;
 }
 
 .global-search-box input{
   flex:1;
   min-width:0;
-  border:none;
-  outline:none;
+  border:0;
+  outline:0;
   background:transparent;
   color:inherit;
   font-size:15px;
@@ -6561,11 +6559,11 @@ dialog::backdrop{
 .global-search-shortcut{
   color:#8295bd;
   font-size:9px;
-  letter-spacing:1.5px;
+  letter-spacing:2px;
 }
 
 .global-search-categories{
-  margin:20px 0 12px;
+  margin:22px 0 12px;
 }
 
 .global-search-categories span{
@@ -6594,7 +6592,7 @@ dialog::backdrop{
 
 .global-search-empty>span{
   display:block;
-  font-size:42px;
+  font-size:44px;
   color:#8295bd;
   margin-bottom:12px;
 }
@@ -6602,7 +6600,7 @@ dialog::backdrop{
 .global-search-empty h3{
   color:var(--text,#e8eaf0);
   font-size:16px;
-  margin:0 0 8px;
+  margin-bottom:8px;
 }
 
 .global-search-empty p{
@@ -6611,20 +6609,20 @@ dialog::backdrop{
 }
 
 .global-search-result{
-  padding:16px 18px;
+  padding:17px 19px;
   border:1px solid rgba(130,149,189,.16);
-  border-radius:12px;
+  border-radius:13px;
   background:rgba(25,35,55,.45);
-  transition:background .2s,border .2s;
+  transition:.2s;
 }
 
 .global-search-result:hover{
+  border-color:rgba(130,149,189,.4);
   background:rgba(45,58,83,.45);
-  border-color:rgba(130,149,189,.35);
 }
 
 .global-search-result-category{
-  display:inline-block;
+  display:block;
   color:#9aaccd;
   font-size:10px;
   letter-spacing:1px;
@@ -6634,8 +6632,8 @@ dialog::backdrop{
 
 .global-search-result p{
   margin:0;
-  font-size:13px;
   color:var(--text,#e8eaf0);
+  font-size:13px;
   line-height:1.6;
   overflow-wrap:anywhere;
 }
@@ -6664,7 +6662,7 @@ dialog::backdrop{
   .global-search-shortcut{
     display:none;
   }
-                                      }
+}
 </style>
 </head>
 <body>
