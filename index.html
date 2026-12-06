@@ -5283,68 +5283,6 @@ function renderFocus(){
   </div>
   `;
 }
-  const sessions=data.focusSessions;
-  const completed=sessions.filter(s=>s.completed);
-  const totalMinutes=completed.reduce((sum,s)=>sum+Number(s.duration||0),0);
-
-  return `
-  <div class="page-header">
-    <h2>Focus Mode</h2>
-    <p>Concentração, disciplina e consistência.</p>
-  </div>
-
-  <div class="home-metrics">
-    <article class="home-metric">
-      <span class="home-label">SESSÕES CONCLUÍDAS</span>
-      <strong>${completed.length}</strong>
-    </article>
-    <article class="home-metric">
-      <span class="home-label">TEMPO CONCENTRADO</span>
-      <strong>${(totalMinutes/60).toFixed(1)}h</strong>
-    </article>
-  </div>
-
-  <section class="card" style="padding:24px;margin-top:20px">
-    <h2>Modo de concentração</h2>
-
-    <div class="formgrid">
-      <label>Tipo de sessão
-        <select class="field" id="focusMode" onchange="changeFocusMode(this.value)">
-          <option value="pomodoro">Pomodoro</option>
-          <option value="free">Cronômetro livre</option>
-        </select>
-      </label>
-
-      <label>Duração (minutos)
-        <input class="field" id="focusDuration" type="number" min="1" max="180" value="25">
-      </label>
-    </div>
-
-    <div style="text-align:center;padding:30px 0">
-      <div id="focusClock" style="font-size:clamp(48px,12vw,76px);font-weight:600;letter-spacing:3px;font-variant-numeric:tabular-nums">25:00</div>
-      <p id="focusStatus">Pronto para começar</p>
-    </div>
-
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <button class="btn" id="focusStart" onclick="startFocus()">Iniciar</button>
-      <button class="btn secondary" onclick="pauseFocus()">Pausar</button>
-      <button class="btn secondary" onclick="finishFocus()">Finalizar</button>
-      <button class="btn secondary" onclick="resetFocus()">Reiniciar</button>
-    </div>
-  </section>
-
-  <section class="card" style="padding:24px;margin-top:20px">
-    <h2>Histórico de sessões</h2>
-    ${completed.length ? completed.slice().reverse().map(s=>`
-      <div style="padding:12px 0;border-bottom:1px solid var(--line)">
-        <strong>${esc(s.mode==='free'?'Cronômetro livre':'Pomodoro')}</strong>
-        <span>${Number(s.duration)} min</span>
-        <small style="display:block">${esc(s.date)}</small>
-      </div>
-    `).join('') : '<p>Nenhuma sessão concluída ainda.</p>'}
-  </section>
-  `;
-}
 
 let focusTimer=null;
 let focusRemaining=1500;
