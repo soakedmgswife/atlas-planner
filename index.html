@@ -5303,6 +5303,240 @@ dialog::backdrop{
     align-items: flex-start;
   }
    }
+   /* =================================
+   ATLAS — LIBRARY
+================================= */
+
+.lib-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lib-stat {
+  background: linear-gradient(145deg,#14243b,#0a1526);
+  border: 1px solid rgba(190,205,225,.13);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.lib-stat span {
+  display: block;
+  color: #91a2b9;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  margin-bottom: 10px;
+}
+
+.lib-stat strong {
+  color: #e2eaf5;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.lib-panel {
+  background: linear-gradient(145deg,#101d32,#091323);
+  border: 1px solid rgba(190,205,225,.14);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.14);
+}
+
+.lib-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.lib-heading h3 {
+  color: #dce5f1;
+  margin: 0;
+}
+
+.lib-heading span {
+  color: #8195b0;
+  font-size: .68rem;
+  letter-spacing: .12em;
+}
+
+.lib-form {
+  display: grid;
+  gap: 15px;
+}
+
+.lib-form label,
+.lib-item-details label,
+.lib-notes label {
+  display: grid;
+  gap: 8px;
+  color: #aebdd0;
+  font-size: .84rem;
+}
+
+.lib-form textarea,
+.lib-notes textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.lib-filters {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.lib-items {
+  display: grid;
+  gap: 14px;
+}
+
+.lib-item {
+  background: rgba(5,14,27,.48);
+  border: 1px solid rgba(190,205,225,.11);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.lib-item-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lib-item-icon {
+  width: 44px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(190,205,225,.18);
+  border-radius: 9px;
+  color: #c2d1e5;
+  background: rgba(30,48,72,.7);
+  font-size: 1.3rem;
+}
+
+.lib-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lib-category {
+  color: #91a9c5;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.lib-item-info h4 {
+  color: #e2eaf5;
+  font-size: 1.05rem;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.lib-item-info p {
+  color: #91a2b9;
+  font-size: .85rem;
+  margin: 0;
+}
+
+.lib-delete {
+  border: 0;
+  background: transparent;
+  color: #91a2b9;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.lib-delete:hover {
+  color: #e2eaf5;
+}
+
+.lib-item-details {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.lib-link {
+  color: #c0d2e9;
+  font-size: .82rem;
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.lib-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.lib-notes {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid rgba(190,205,225,.1);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+.lib-notes .btn {
+  justify-self: start;
+}
+
+.lib-empty {
+  text-align: center;
+  padding: 45px 20px;
+  border: 1px dashed rgba(190,205,225,.2);
+  border-radius: 16px;
+  color: #91a2b9;
+}
+
+.lib-empty span {
+  display: block;
+  font-size: 2.4rem;
+  color: #c2d1e5;
+  margin-bottom: 12px;
+}
+
+.lib-empty h3 {
+  color: #dce5f1;
+  margin-bottom: 8px;
+}
+
+.lib-empty p {
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+@media(max-width:650px) {
+  .lib-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .lib-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .lib-panel {
+    padding: 18px;
+  }
+
+  .lib-item {
+    padding: 14px;
+  }
+
+  .lib-item-details {
+    grid-template-columns: 1fr;
+  }
+   }
 </style>
 </head>
 <body>
@@ -5811,8 +6045,255 @@ async function deleteMemoryAssociation(palaceId,roomId,associationId){
 }
 
 function renderLibrary(){
-  return `<div class="page-header"><h2>Library</h2><p>Sua biblioteca pessoal.</p></div>`;
+  const items=data.libraryItems;
+  const reading=items.filter(x=>x.status==='lendo').length;
+  const finished=items.filter(x=>x.status==='concluído').length;
+
+  return `
+    <div class="page-header">
+      <h2>Library</h2>
+      <p>Seu acervo pessoal de conhecimento.</p>
+    </div>
+
+    <div class="lib-stats">
+      <article class="lib-stat">
+        <span>MATERIAIS NO ACERVO</span>
+        <strong>${items.length}</strong>
+      </article>
+      <article class="lib-stat">
+        <span>EM LEITURA</span>
+        <strong>${reading}</strong>
+      </article>
+      <article class="lib-stat">
+        <span>CONCLUÍDOS</span>
+        <strong>${finished}</strong>
+      </article>
+    </div>
+
+    <section class="lib-panel">
+      <div class="lib-heading">
+        <h3>Adicionar material</h3>
+        <span>NOVO ITEM</span>
+      </div>
+
+      <div class="lib-form">
+        <label>
+          Título
+          <input class="field" id="libTitle" placeholder="Nome do livro ou documento">
+        </label>
+
+        <div class="formgrid">
+          <label>
+            Autor
+            <input class="field" id="libAuthor" placeholder="Autor ou responsável">
+          </label>
+
+          <label>
+            Categoria
+            <select class="field" id="libCategory">
+              <option value="Medicina">Medicina</option>
+              <option value="Biologia">Biologia</option>
+              <option value="Química">Química</option>
+              <option value="Física">Física</option>
+              <option value="Matemática">Matemática</option>
+              <option value="Literatura">Literatura</option>
+              <option value="História">História</option>
+              <option value="Filosofia">Filosofia</option>
+              <option value="Idiomas">Idiomas</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="formgrid">
+          <label>
+            Tipo de material
+            <select class="field" id="libType">
+              <option value="Livro">Livro</option>
+              <option value="PDF">PDF</option>
+              <option value="Documento">Documento</option>
+              <option value="Artigo">Artigo científico</option>
+              <option value="Apostila">Apostila</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </label>
+
+          <label>
+            Status
+            <select class="field" id="libStatus">
+              <option value="quero ler">Quero ler</option>
+              <option value="lendo">Lendo</option>
+              <option value="pausado">Pausado</option>
+              <option value="concluído">Concluído</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Link ou localização do material
+          <input class="field" id="libLink" placeholder="Cole um endereço ou referência">
+        </label>
+
+        <label>
+          Anotações iniciais
+          <textarea class="field" id="libNotes" placeholder="Observações, ideias ou objetivos de leitura"></textarea>
+        </label>
+
+        <button class="btn" onclick="addLibraryItem()">Adicionar à biblioteca</button>
+      </div>
+    </section>
+
+    <section class="lib-panel lib-collection">
+      <div class="lib-heading">
+        <h3>Meu acervo</h3>
+        <span>${items.length} MATERIAIS</span>
+      </div>
+
+      <div class="lib-filters">
+        <input class="field" id="libSearch" placeholder="Buscar por título ou autor..." oninput="filterLibrary()">
+
+        <select class="field" id="libFilterCategory" onchange="filterLibrary()">
+          <option value="">Todas as categorias</option>
+          ${[...new Set(items.map(x=>x.category).filter(Boolean))].sort().map(c=>`
+            <option value="${esc(c)}">${esc(c)}</option>
+          `).join('')}
+        </select>
+
+        <select class="field" id="libFilterStatus" onchange="filterLibrary()">
+          <option value="">Todos os status</option>
+          <option value="quero ler">Quero ler</option>
+          <option value="lendo">Lendo</option>
+          <option value="pausado">Pausado</option>
+          <option value="concluído">Concluído</option>
+        </select>
+      </div>
+
+      <div class="lib-items" id="libItems">
+        ${items.length ? items.slice().reverse().map(item=>libraryCard(item)).join('') : `
+          <div class="lib-empty">
+            <span>▤</span>
+            <h3>Sua biblioteca está vazia.</h3>
+            <p>Adicione seu primeiro material para começar a organizar seu acervo.</p>
+          </div>
+        `}
+      </div>
+    </section>
+  `;
 }
+
+function libraryCard(item){
+  const statusLabels={
+    'quero ler':'Quero ler',
+    'lendo':'Em leitura',
+    'pausado':'Pausado',
+    'concluído':'Concluído'
+  };
+
+  return `
+    <article class="lib-item">
+      <div class="lib-item-top">
+        <div class="lib-item-icon">▤</div>
+        <div class="lib-item-info">
+          <span class="lib-category">${esc(item.category||'Outros')} · ${esc(item.type||'Material')}</span>
+          <h4>${esc(item.title)}</h4>
+          <p>${esc(item.author||'Autor não informado')}</p>
+        </div>
+        <button class="lib-delete" onclick="deleteLibraryItem('${item.id}')" title="Excluir material">×</button>
+      </div>
+
+      <div class="lib-item-details">
+        <label>
+          Status de leitura
+          <select class="field" onchange="updateLibraryStatus('${item.id}',this.value)">
+            ${Object.entries(statusLabels).map(([value,label])=>`
+              <option value="${value}" ${item.status===value?'selected':''}>${label}</option>
+            `).join('')}
+          </select>
+        </label>
+
+        ${item.link ? `
+          <a class="lib-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">Abrir material ↗</a>
+        ` : ''}
+      </div>
+
+      <div class="lib-notes">
+        <label for="lib-note-${item.id}">Anotações pessoais</label>
+        <textarea class="field" id="lib-note-${item.id}" placeholder="Registre suas observações...">${esc(item.notes||'')}</textarea>
+        <button class="btn secondary small" onclick="saveLibraryNotes('${item.id}')">Salvar anotações</button>
+      </div>
+    </article>
+  `;
+}
+
+async function addLibraryItem(){
+  const title=document.getElementById('libTitle').value.trim();
+
+  if(!title){
+    alert('Digite o título do material.');
+    return;
+  }
+
+  data.libraryItems.push({
+    id:uid(),
+    title,
+    author:document.getElementById('libAuthor').value.trim(),
+    category:document.getElementById('libCategory').value,
+    type:document.getElementById('libType').value,
+    status:document.getElementById('libStatus').value,
+    link:document.getElementById('libLink').value.trim(),
+    notes:document.getElementById('libNotes').value.trim(),
+    createdAt:today()
+  });
+
+  await save();
+  render();
+}
+
+async function updateLibraryStatus(id,status){
+  const item=data.libraryItems.find(x=>String(x.id)===String(id));
+  if(!item)return;
+
+  item.status=status;
+  await save();
+  render();
+}
+
+async function saveLibraryNotes(id){
+  const item=data.libraryItems.find(x=>String(x.id)===String(id));
+  if(!item)return;
+
+  item.notes=document.getElementById(`lib-note-${id}`).value;
+  await save();
+  render();
+}
+
+async function deleteLibraryItem(id){
+  if(!confirm('Excluir este material da biblioteca?'))return;
+
+  data.libraryItems=data.libraryItems.filter(x=>String(x.id)!==String(id));
+  await save();
+  render();
+}
+
+function filterLibrary(){
+  const search=(document.getElementById('libSearch')?.value||'').toLowerCase();
+  const category=document.getElementById('libFilterCategory')?.value||'';
+  const status=document.getElementById('libFilterStatus')?.value||'';
+
+  const filtered=data.libraryItems.filter(item=>{
+    const matchesSearch=
+      (item.title||'').toLowerCase().includes(search)||
+      (item.author||'').toLowerCase().includes(search);
+
+    return matchesSearch&&
+      (!category||item.category===category)&&
+      (!status||item.status===status);
+  });
+
+  document.getElementById('libItems').innerHTML=filtered.length
+    ? filtered.slice().reverse().map(item=>libraryCard(item)).join('')
+    : '<div class="lib-empty"><p>Nenhum material encontrado.</p></div>';
+   }
 
 function renderInformation(){
   return `<div class="page-header"><h2>Information Center</h2><p>Suas informações em um só lugar.</p></div>`;
