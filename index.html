@@ -3203,6 +3203,401 @@ dialog::backdrop{
     font-size: 25px;
   }
    }
+   /* ATLAS — MEALS / FOOD JOURNAL */
+
+.meals-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.meals-header {
+  padding: 25px;
+  border: 1px solid rgba(176,197,218,.2);
+  border-radius: 22px;
+  color: #edf4fb;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(140,177,207,.17),transparent 42%),
+    linear-gradient(135deg,#17263b,#253d55 65%,#304b63);
+  box-shadow: 0 12px 30px rgba(4,15,29,.18);
+}
+
+.meals-header-top,
+.meals-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.meals-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #9dbbd4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.meals-header h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.meals-header p,
+.meals-section-title p {
+  margin: 7px 0 0;
+  color: #aebfd0;
+  font-size: 12px;
+}
+
+.meals-date {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 130px;
+}
+
+.meals-date span,
+.meals-form label > span {
+  color: #a9bed1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.meals-date .field {
+  width: 100%;
+  min-width: 0;
+  color: #edf4fb;
+  background: rgba(255,255,255,.07);
+  border-color: rgba(190,211,231,.2);
+}
+
+.meals-header-bottom {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 27px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(220,235,248,.15);
+}
+
+.meals-header-bottom > div:not(.meals-header-divider) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.meals-header-bottom strong {
+  font-size: 25px;
+  color: #f1f7fc;
+}
+
+.meals-header-bottom span {
+  color: #afc1d2;
+  font-size: 11px;
+}
+
+.meals-header-divider {
+  height: 37px;
+  width: 1px;
+  background: rgba(220,235,248,.2);
+}
+
+.meals-overview,
+.meals-form-panel,
+.meals-timeline-panel {
+  padding: 21px;
+  border: 1px solid rgba(143,169,194,.2);
+  border-radius: 19px;
+  background: linear-gradient(145deg,rgba(28,46,67,.97),rgba(17,31,48,.99));
+  color: #edf4fb;
+  box-shadow: 0 9px 24px rgba(3,13,27,.12);
+}
+
+.meals-section-title {
+  align-items: center;
+}
+
+.meals-section-title h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.meals-date-label,
+.meals-entry-count {
+  padding: 7px 10px;
+  border-radius: 9px;
+  color: #bcd4e8;
+  background: rgba(141,181,212,.11);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.meals-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.meals-category-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid rgba(157,190,218,.14);
+  border-radius: 13px;
+  background: rgba(255,255,255,.035);
+}
+
+.meals-category-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 37px;
+  height: 37px;
+  border-radius: 11px;
+  color: #c4dff2;
+  background: rgba(137,182,215,.13);
+  font-size: 19px;
+}
+
+.meals-category-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.meals-category-card strong {
+  color: #f0f6fb;
+  font-size: 17px;
+}
+
+.meals-category-card div span {
+  color: #aabed0;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.meals-form-mark {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  color: #c5deef;
+  background: rgba(140,183,215,.12);
+  font-size: 22px;
+}
+
+.meals-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.meals-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.meals-form .field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.meals-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.meals-full-field {
+  grid-column: 1 / -1;
+}
+
+.meals-submit {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.meals-timeline {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.meal-entry {
+  display: grid;
+  grid-template-columns: 20px minmax(0,1fr);
+  gap: 11px;
+  min-width: 0;
+}
+
+.meal-entry-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100%;
+}
+
+.meal-entry-dot {
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  margin-top: 17px;
+  border: 2px solid #b9d5e9;
+  border-radius: 50%;
+  background: #243e57;
+  box-shadow: 0 0 0 4px rgba(157,190,218,.1);
+}
+
+.meal-entry-line {
+  flex: 1;
+  width: 1px;
+  min-height: 20px;
+  margin-top: 7px;
+  background: rgba(160,190,215,.27);
+}
+
+.meal-entry-card {
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 15px;
+  border: 1px solid rgba(157,190,218,.15);
+  border-radius: 14px;
+  background: rgba(255,255,255,.035);
+}
+
+.meal-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.meal-entry-type {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.meal-entry-type > span {
+  color: #bdd9ed;
+  font-size: 18px;
+}
+
+.meal-entry-type strong {
+  font-size: 13px;
+  color: #eaf3fa;
+}
+
+.meal-entry-top time {
+  color: #9fb7ca;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.meal-entry-description {
+  margin: 13px 0 0;
+  color: #d1deea;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meal-entry-notes {
+  margin-top: 11px;
+  padding: 10px 12px;
+  border-left: 2px solid #8eafc9;
+  border-radius: 0 8px 8px 0;
+  color: #a9bfd2;
+  background: rgba(132,171,201,.07);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meal-entry-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(157,190,218,.12);
+}
+
+.meals-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 35px 12px;
+  border: 1px dashed rgba(157,190,218,.2);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.meals-empty > span {
+  color: #b5d1e6;
+  font-size: 30px;
+}
+
+.meals-empty strong {
+  font-size: 13px;
+}
+
+.meals-empty p {
+  margin: 0;
+  color: #9fb4c8;
+  font-size: 11px;
+}
+
+@media(max-width:600px) {
+  .meals-header,
+  .meals-overview,
+  .meals-form-panel,
+  .meals-timeline-panel {
+    padding: 17px;
+  }
+
+  .meals-header-top {
+    flex-direction: column;
+  }
+
+  .meals-date {
+    width: 100%;
+  }
+
+  .meals-category-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:390px) {
+  .meals-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meals-form {
+    grid-template-columns: 1fr;
+  }
+
+  .meals-full-field,
+  .meals-submit {
+    grid-column: auto;
+  }
+   }
 </style>
 </head>
 <body>
@@ -4321,7 +4716,173 @@ function selectDay(d){selectedDate=d;render()}
 async function quickWater(ml){data.waterLogs.unshift({id:uid(),ml,date:selectedDate,time:new Date().toTimeString().slice(0,5)});await save();toast(`${ml} ml registrados.`)}
 async function createWater(e){e.preventDefault();let f=new FormData(e.target);data.waterLogs.unshift({id:uid(),ml:Number(f.get('ml')),date:selectedDate,time:f.get('time')});await save();toast('Consumo registrado.')}
 async function setWaterGoal(e){e.preventDefault();let f=new FormData(e.target);data.settings.waterGoal=Number(f.get('goal'))||null;await save();toast('Preferência salva.')}
-function renderMeals(){const day=selectedDate,meals=data.meals.filter(x=>x.date===day).sort((a,b)=>(a.time||'').localeCompare(b.time||''));return `<div class="card"><div class="sectionhead"><h2>Diário alimentar</h2><input class="field" style="max-width:170px" type="date" value="${day}" onchange="selectDay(this.value)"></div><form class="formgrid" onsubmit="createMeal(event)"><select class="field" name="type"><option>Café da manhã</option><option>Almoço</option><option>Jantar</option><option>Lanche</option><option>Personalizado</option></select><input class="field" name="custom" placeholder="Nome personalizado (opcional)"><input class="field" name="time" type="time"><textarea class="field wide" name="description" placeholder="Alimentos consumidos" required></textarea><textarea class="field wide" name="notes" placeholder="Observações opcionais"></textarea><button class="btn">Registrar refeição</button></form><h2 style="margin-top:20px">Refeições de ${dateBR(day)}</h2>${meals.map(x=>record(esc(x.type),esc(x.description),`${x.time||'Horário não informado'}${x.notes?' • '+esc(x.notes):''}`,action('meals',x.id)+delAction('meals',x.id))).join('')||empty('Nenhuma refeição registrada nesta data.')}</div>`}
+function renderMeals(){
+  const day=selectedDate;
+  const meals=data.meals
+    .filter(x=>x.date===day)
+    .sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+
+  const types=['Café da manhã','Almoço','Jantar','Lanche','Personalizado'];
+  const icons={
+    'Café da manhã':'☀',
+    'Almoço':'◉',
+    'Jantar':'☾',
+    'Lanche':'◇',
+    'Personalizado':'✧'
+  };
+
+  const countByType=types.map(type=>({
+    type,
+    count:meals.filter(x=>x.type===type).length
+  }));
+
+  return `
+    <div class="meals-dashboard">
+
+      <section class="meals-header">
+        <div class="meals-header-top">
+          <div>
+            <span class="meals-eyebrow">ATLAS • DAILY JOURNAL</span>
+            <h2>Diário alimentar</h2>
+            <p>Um registro cuidadoso dos seus momentos à mesa.</p>
+          </div>
+          <div class="meals-date">
+            <span>CONSULTAR DATA</span>
+            <input class="field" type="date" value="${day}" onchange="selectDay(this.value)">
+          </div>
+        </div>
+
+        <div class="meals-header-bottom">
+          <div>
+            <strong>${meals.length.toString().padStart(2,'0')}</strong>
+            <span>refeições registradas</span>
+          </div>
+          <div class="meals-header-divider"></div>
+          <div>
+            <strong>${new Set(meals.map(x=>x.type)).size}</strong>
+            <span>categorias utilizadas</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="meals-overview">
+        <div class="meals-section-title">
+          <div>
+            <span class="meals-eyebrow">OVERVIEW</span>
+            <h3>Visão do dia</h3>
+          </div>
+          <span class="meals-date-label">${dateBR(day)}</span>
+        </div>
+
+        <div class="meals-category-grid">
+          ${countByType.map(item=>`
+            <div class="meals-category-card">
+              <span class="meals-category-icon">${icons[item.type]}</span>
+              <div>
+                <strong>${item.count}</strong>
+                <span>${esc(item.type)}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="meals-form-panel">
+        <div class="meals-section-title">
+          <div>
+            <span class="meals-eyebrow">NEW ENTRY</span>
+            <h3>Registrar refeição</h3>
+            <p>Adicione os detalhes do que consumiu.</p>
+          </div>
+          <span class="meals-form-mark">✧</span>
+        </div>
+
+        <form class="meals-form" onsubmit="createMeal(event)">
+          <label>
+            <span>TIPO DE REFEIÇÃO</span>
+            <select class="field" name="type">
+              <option>Café da manhã</option>
+              <option>Almoço</option>
+              <option>Jantar</option>
+              <option>Lanche</option>
+              <option>Personalizado</option>
+            </select>
+          </label>
+
+          <label>
+            <span>NOME PERSONALIZADO</span>
+            <input class="field" name="custom" placeholder="Opcional">
+          </label>
+
+          <label>
+            <span>HORÁRIO</span>
+            <input class="field" name="time" type="time">
+          </label>
+
+          <label class="meals-full-field">
+            <span>ALIMENTOS CONSUMIDOS</span>
+            <textarea class="field" name="description" placeholder="Descreva sua refeição..." required></textarea>
+          </label>
+
+          <label class="meals-full-field">
+            <span>OBSERVAÇÕES</span>
+            <textarea class="field" name="notes" placeholder="Detalhes adicionais (opcional)"></textarea>
+          </label>
+
+          <button class="btn meals-submit">Salvar no diário</button>
+        </form>
+      </section>
+
+      <section class="meals-timeline-panel">
+        <div class="meals-section-title">
+          <div>
+            <span class="meals-eyebrow">FOOD JOURNAL</span>
+            <h3>Registro das refeições</h3>
+            <p>Seus registros organizados cronologicamente.</p>
+          </div>
+          <span class="meals-entry-count">${meals.length} entradas</span>
+        </div>
+
+        <div class="meals-timeline">
+          ${meals.map((x,i)=>`
+            <article class="meal-entry">
+              <div class="meal-entry-rail">
+                <span class="meal-entry-dot"></span>
+                ${i!==meals.length-1?'<span class="meal-entry-line"></span>':''}
+              </div>
+
+              <div class="meal-entry-card">
+                <div class="meal-entry-top">
+                  <div class="meal-entry-type">
+                    <span>${icons[x.type]||'✧'}</span>
+                    <strong>${esc(x.type)}</strong>
+                  </div>
+                  <time>${x.time?esc(x.time):'Sem horário'}</time>
+                </div>
+
+                <p class="meal-entry-description">${esc(x.description)}</p>
+
+                ${x.notes?`<div class="meal-entry-notes">${esc(x.notes)}</div>`:''}
+
+                <div class="meal-entry-actions">
+                  ${action('meals',x.id)}
+                  ${delAction('meals',x.id)}
+                </div>
+              </div>
+            </article>
+          `).join('')||`
+            <div class="meals-empty">
+              <span>✧</span>
+              <strong>Seu diário começa aqui</strong>
+              <p>Nenhuma refeição foi registrada nesta data.</p>
+            </div>
+          `}
+        </div>
+      </section>
+
+    </div>
+  `;
+   }
 async function createMeal(e){e.preventDefault();let f=new FormData(e.target),type=f.get('type');if(type==='Personalizado'&&f.get('custom').trim())type=f.get('custom').trim();data.meals.unshift({id:uid(),type,date:selectedDate,time:f.get('time'),description:f.get('description').trim(),notes:f.get('notes').trim()});await save();toast('Refeição registrada.')}
 function renderShopping(){let lists=data.shoppingLists;return `<div class="grid"><div class="card span4"><h2>Criar lista</h2><form class="formgrid" onsubmit="createList(event)"><input class="field wide" name="name" placeholder="Ex.: Mercado" required><button class="btn">Criar lista</button></form><div class="stack">${lists.map(l=>`<button class="btn ${shoppingCurrent===l.id?'':'secondary'}" style="text-align:left" onclick="openList('${l.id}')">${esc(l.name)} <span class="tag">${l.items.filter(i=>!i.done).length} pendentes</span></button>`).join('')||empty('Nenhuma lista criada.')}</div></div><div class="card span8">${(()=>{let l=lists.find(x=>x.id===shoppingCurrent)||lists[0];if(!l)return '<h2>Itens da lista</h2>'+empty('Crie ou selecione uma lista para adicionar produtos.');shoppingCurrent=l.id;return `<div class="sectionhead"><h2>${esc(l.name)}</h2><div>${action('shoppingLists',l.id,'Editar lista')} ${delAction('shoppingLists',l.id)}</div></div><form class="formgrid" onsubmit="addShoppingItem(event,'${l.id}')"><input class="field" name="name" placeholder="Produto" required><input class="field" name="quantity" placeholder="Quantidade"><input class="field" name="unit" placeholder="Unidade"><input class="field" name="category" placeholder="Categoria"><button class="btn">Adicionar item</button></form><h3 class="muted">Pendentes</h3>${l.items.filter(i=>!i.done).map(i=>shoppingItem(l,i)).join('')||empty('Nenhum item pendente.')}<h3 class="muted" style="margin-top:18px">Comprados</h3>${l.items.filter(i=>i.done).map(i=>shoppingItem(l,i)).join('')||empty('Nenhum item marcado como comprado.')}`})()}</div></div>`}
 function shoppingItem(l,i){return record(`<label style="display:flex;gap:8px;align-items:center"><input class="inline-check" type="checkbox" ${i.done?'checked':''} onchange="toggleBought('${l.id}','${i.id}',this.checked)"><span style="${i.done?'text-decoration:line-through;color:#8493aa':''}">${esc(i.name)}</span></label>`,`${esc(i.quantity||'')} ${esc(i.unit||'')} ${i.category?'• '+esc(i.category):''}`,'',action('shoppingItem:'+l.id,i.id)+`<button class="btn danger small" onclick="deleteShoppingItem('${l.id}','${i.id}')">Excluir</button>`)}
