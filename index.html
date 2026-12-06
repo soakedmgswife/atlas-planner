@@ -2431,6 +2431,337 @@ dialog::backdrop{
     padding: 10px 13px;
   }
 }
+/* =====================================
+   ATLAS — HABITS / CONSISTENCY TRACKER
+===================================== */
+
+.habits-dashboard {
+  display: grid;
+  gap: 17px;
+}
+
+.habits-hero,
+.habits-week-panel,
+.habits-list-panel {
+  border: 1px solid rgba(175, 200, 230, .17);
+  border-radius: 21px;
+  padding: 21px;
+  background: linear-gradient(145deg, #1d3552, #101f34);
+  box-shadow: 0 12px 30px rgba(0,0,0,.13);
+}
+
+.habits-hero {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(111,151,193,.17), transparent 48%),
+    linear-gradient(135deg, #263f5e, #11243b 80%);
+  padding: 25px;
+}
+
+.habits-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.habits-eyebrow {
+  display: block;
+  color: #9eb6d2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.habits-hero h2 {
+  color: #edf4fc;
+  font-size: 25px;
+  margin: 0 0 7px;
+}
+
+.habits-hero p {
+  color: #aebed0;
+  font-size: 13px;
+  margin: 0;
+}
+
+.habits-date-control {
+  display: grid;
+  gap: 7px;
+  min-width: 155px;
+}
+
+.habits-date-control label {
+  color: #9eb6d2;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+.habits-date-control .field {
+  width: 100%;
+  background: rgba(5,17,32,.55);
+  border: 1px solid rgba(190,210,235,.2);
+  color: #edf4fc;
+  border-radius: 10px;
+}
+
+.habits-progress-area {
+  margin-top: 28px;
+}
+
+.habits-progress-heading,
+.habits-progress-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.habits-progress-heading {
+  color: #dce8f6;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.habits-progress-heading strong {
+  color: #e8f2ff;
+  font-size: 20px;
+}
+
+.habits-progress-track {
+  height: 9px;
+  background: rgba(5,16,30,.6);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.habits-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8baacb, #dce9f8);
+  transition: width .3s ease;
+}
+
+.habits-progress-footer {
+  color: #9eafc3;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+.habits-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.habits-section-heading h3 {
+  color: #e5edf8;
+  font-size: 17px;
+  margin: 0;
+}
+
+.habits-week-caption,
+.habits-count {
+  color: #a8bbd1;
+  font-size: 11px;
+}
+
+.habits-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0,1fr));
+  gap: 8px;
+}
+
+.habit-week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 3px;
+  border-radius: 14px;
+  background: rgba(5,17,32,.32);
+  border: 1px solid transparent;
+}
+
+.habit-week-day.selected {
+  border-color: rgba(175,205,240,.5);
+  background: rgba(95,130,170,.17);
+}
+
+.habit-week-day > span {
+  color: #aabbd0;
+  font-size: 10px;
+}
+
+.habit-week-circle {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(160,185,215,.25);
+  color: #d7e4f3;
+  font-size: 10px;
+}
+
+.habit-week-circle.complete {
+  background: rgba(135,174,210,.2);
+  border-color: #9ebbd9;
+  color: #f0f6ff;
+}
+
+.habit-week-day small {
+  color: #8499b2;
+  font-size: 9px;
+}
+
+.habits-create-form {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 17px;
+}
+
+.habits-create-form .field {
+  flex: 1;
+  min-width: 0;
+  background: rgba(5,17,32,.5);
+  border: 1px solid rgba(175,200,230,.17);
+  border-radius: 11px;
+  color: #e8f0fa;
+}
+
+.habits-create-form .btn {
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #466487, #263f60);
+  color: #f2f6fc;
+}
+
+.habits-list {
+  display: grid;
+  gap: 10px;
+}
+
+.habit-card {
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(170,195,225,.13);
+  border-radius: 15px;
+  background: rgba(5,17,32,.34);
+  transition: .2s ease;
+}
+
+.habit-card-done {
+  background: rgba(105,145,180,.12);
+  border-color: rgba(160,195,225,.3);
+}
+
+.habit-checkbox-wrap {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.habit-checkbox-wrap input {
+  width: 21px;
+  height: 21px;
+  accent-color: #a9c4e2;
+  cursor: pointer;
+}
+
+.habit-card-name {
+  color: #e5edf8;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.habit-card-done .habit-card-name {
+  color: #a9c3df;
+}
+
+.habit-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  color: #8fa4bd;
+  font-size: 10px;
+}
+
+.habit-streak {
+  color: #c0d4e9;
+}
+
+.habit-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.habits-empty {
+  text-align: center;
+  padding: 35px 15px;
+  color: #a8bad0;
+}
+
+.habits-empty > span {
+  display: block;
+  font-size: 27px;
+  color: #c0d4e9;
+  margin-bottom: 10px;
+}
+
+.habits-empty strong {
+  display: block;
+  color: #e5edf8;
+  margin-bottom: 7px;
+}
+
+.habits-empty p {
+  font-size: 12px;
+  margin: 0;
+}
+
+@media(max-width:480px) {
+  .habits-hero,
+  .habits-week-panel,
+  .habits-list-panel {
+    padding: 16px;
+  }
+
+  .habits-week-grid {
+    gap: 4px;
+  }
+
+  .habit-week-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 9px;
+  }
+
+  .habits-create-form {
+    flex-wrap: wrap;
+  }
+
+  .habits-create-form .btn {
+    width: 100%;
+  }
+
+  .habit-card {
+    grid-template-columns: 28px minmax(0,1fr);
+  }
+
+  .habit-card-actions {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+}
 </style>
 </head>
 <body>
@@ -3236,7 +3567,168 @@ async function addEssay(e){e.preventDefault();let f=new FormData(e.target);data.
 async function addGoal(e){e.preventDefault();let f=new FormData(e.target);data.academicGoals.unshift({id:uid(),title:f.get('title'),deadline:f.get('deadline'),category:f.get('category'),done:false,createdAt:today()});await save();toast('Meta criada.')}
 async function toggleGoal(id){let g=data.academicGoals.find(x=>x.id===id);if(g){g.done=!g.done;await save()}}
 
-function renderHabits(){const day=selectedDate,done=(data.checks[day]||[]).map(String);return `<div class="card"><div class="sectionhead"><h2>Hábitos</h2><input class="field" style="max-width:170px" type="date" value="${day}" onchange="selectHabitDate(this.value)"></div><form class="formgrid" onsubmit="createHabit(event)"><input class="field" name="name" placeholder="Novo hábito" required><button class="btn">Adicionar hábito</button></form>${data.habits.map(h=>{let history=Object.entries(data.checks).filter(([d,ids])=>ids.some(x=>String(x)===String(h.id))).length;return record(`<label style="display:flex;gap:8px;align-items:center"><input class="inline-check" type="checkbox" ${done.includes(String(h.id))?'checked':''} onchange="toggleHabit('${h.id}',this.checked)">${esc(h.name)}</label>`,`Realizado em ${history} dia(s) no histórico`,`Criado: ${dateBR(h.createdAt||today())}`,action('habits',h.id)+delAction('habits',h.id))}).join('')||empty('Adicione hábitos para acompanhar sua frequência.')}</div>`}
+function renderHabits(){
+ const day=selectedDate;
+ const done=(data.checks[day]||[]).map(String);
+ const total=data.habits.length;
+ const completed=done.filter(id=>data.habits.some(h=>String(h.id)===id)).length;
+ const percent=total?Math.round(completed/total*100):0;
+
+ const dateFromString=(value)=>{
+   const [y,m,d]=value.split('-').map(Number);
+   return new Date(y,m-1,d,12);
+ };
+
+ const formatDate=(date)=>{
+   const y=date.getFullYear();
+   const m=String(date.getMonth()+1).padStart(2,'0');
+   const d=String(date.getDate()).padStart(2,'0');
+   return `${y}-${m}-${d}`;
+ };
+
+ const week=Array.from({length:7},(_,i)=>{
+   const d=dateFromString(day);
+   d.setDate(d.getDate()-(6-i));
+   const key=formatDate(d);
+   const ids=(data.checks[key]||[]).map(String);
+   const count=data.habits.filter(h=>ids.includes(String(h.id))).length;
+   return {
+     key,
+     label:['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()],
+     count,
+     percent:total?Math.round(count/total*100):0,
+     selected:key===day
+   };
+ });
+
+ const habitCards=data.habits.map(h=>{
+   const id=String(h.id);
+   const history=Object.entries(data.checks)
+     .filter(([d,ids])=>ids.map(String).includes(id))
+     .map(([d])=>d)
+     .sort();
+
+   let streak=0;
+   const cursor=dateFromString(day);
+
+   while(history.includes(formatDate(cursor))){
+     streak++;
+     cursor.setDate(cursor.getDate()-1);
+   }
+
+   const isDone=done.includes(id);
+
+   return `
+    <div class="habit-card ${isDone?'habit-card-done':''}">
+      <div class="habit-check-area">
+        <label class="habit-checkbox-wrap">
+          <input class="inline-check"
+            type="checkbox"
+            ${isDone?'checked':''}
+            onchange="toggleHabit('${h.id}',this.checked)">
+          <span class="habit-custom-check"></span>
+        </label>
+      </div>
+
+      <div class="habit-card-info">
+        <div class="habit-card-name">${esc(h.name)}</div>
+        <div class="habit-card-details">
+          <span>${history.length} dia(s) registrado(s)</span>
+          <span class="habit-streak">✧ ${streak} dia(s) consecutivos</span>
+        </div>
+      </div>
+
+      <div class="habit-card-actions">
+        ${action('habits',h.id)}
+        ${delAction('habits',h.id)}
+      </div>
+    </div>`;
+ }).join('');
+
+ return `
+ <div class="habits-dashboard">
+
+   <section class="habits-hero">
+     <div class="habits-hero-top">
+       <div>
+         <span class="habits-eyebrow">CONSISTÊNCIA • DISCIPLINA</span>
+         <h2>Seus hábitos</h2>
+         <p>Pequenas ações, construídas dia após dia.</p>
+       </div>
+       <div class="habits-date-control">
+         <label>ACOMPANHAR DATA</label>
+         <input class="field" type="date"
+           value="${day}"
+           onchange="selectHabitDate(this.value)">
+       </div>
+     </div>
+
+     <div class="habits-progress-area">
+       <div class="habits-progress-heading">
+         <span>Progresso diário</span>
+         <strong>${percent}%</strong>
+       </div>
+       <div class="habits-progress-track">
+         <div class="habits-progress-fill" style="width:${percent}%"></div>
+       </div>
+       <div class="habits-progress-footer">
+         <span>${completed} de ${total} hábitos concluídos</span>
+         <span>${total-completed} restantes</span>
+       </div>
+     </div>
+   </section>
+
+   <section class="habits-week-panel">
+     <div class="habits-section-heading">
+       <div>
+         <span class="habits-eyebrow">SEU RITMO</span>
+         <h3>Últimos sete dias</h3>
+       </div>
+       <span class="habits-week-caption">Consistência semanal</span>
+     </div>
+
+     <div class="habits-week-grid">
+       ${week.map(d=>`
+         <div class="habit-week-day ${d.selected?'selected':''}">
+           <span>${d.label}</span>
+           <div class="habit-week-circle ${d.percent===100&&total?'complete':''}">
+             ${d.percent}%
+           </div>
+           <small>${d.count}/${total}</small>
+         </div>
+       `).join('')}
+     </div>
+   </section>
+
+   <section class="habits-list-panel">
+     <div class="habits-section-heading">
+       <div>
+         <span class="habits-eyebrow">ACOMPANHAMENTO DIÁRIO</span>
+         <h3>Minha rotina</h3>
+       </div>
+       <span class="habits-count">${total} hábitos</span>
+     </div>
+
+     <form class="habits-create-form" onsubmit="createHabit(event)">
+       <input class="field" name="name"
+         placeholder="Adicionar um novo hábito..."
+         required>
+       <button class="btn">+ Adicionar</button>
+     </form>
+
+     <div class="habits-list">
+       ${habitCards||`
+         <div class="habits-empty">
+           <span>✧</span>
+           <strong>Sua rotina começa aqui.</strong>
+           <p>Cadastre seu primeiro hábito para acompanhar sua consistência.</p>
+         </div>
+       `}
+     </div>
+   </section>
+
+ </div>`;
+}
 function selectHabitDate(d){selectedDate=d;render()}
 async function createHabit(e){e.preventDefault();let f=new FormData(e.target);data.habits.push({id:uid(),name:f.get('name').trim(),createdAt:today()});await save();toast('Hábito criado.')}
 async function toggleHabit(id,checked){let a=data.checks[selectedDate]||[];data.checks[selectedDate]=checked?[...new Set([...a,String(id)])]:a.filter(x=>String(x)!==String(id));await save()}
