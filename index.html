@@ -3598,6 +3598,438 @@ dialog::backdrop{
     grid-column: auto;
   }
    }
+   /* ATLAS — SHOPPING / INVENTORY */
+
+.shopping-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.shopping-hero {
+  padding: 24px;
+  border: 1px solid rgba(173,197,220,.2);
+  border-radius: 22px;
+  color: #edf5fc;
+  background:
+    radial-gradient(circle at 90% 15%,rgba(119,165,204,.2),transparent 34%),
+    linear-gradient(135deg,#111f34,#203a55 65%,#294966);
+  box-shadow: 0 12px 30px rgba(3,13,27,.18);
+}
+
+.shopping-hero-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.shopping-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #9ebbd4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.shopping-hero h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.shopping-hero p {
+  margin: 7px 0 0;
+  color: #afc2d4;
+  font-size: 12px;
+}
+
+.shopping-hero-symbol {
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+  border: 1px solid rgba(190,215,235,.2);
+  border-radius: 16px;
+  color: #c5dfef;
+  background: rgba(255,255,255,.07);
+  font-size: 27px;
+}
+
+.shopping-overview {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(220,235,248,.14);
+}
+
+.shopping-overview > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.shopping-overview strong {
+  font-size: 25px;
+  color: #f0f6fc;
+}
+
+.shopping-overview span {
+  color: #aec2d4;
+  font-size: 10px;
+}
+
+.shopping-layout {
+  display: grid;
+  grid-template-columns: minmax(210px,.75fr) minmax(0,1.8fr);
+  align-items: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.shopping-sidebar,
+.shopping-main {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+.shopping-create-panel,
+.shopping-lists-panel,
+.shopping-current-header,
+.shopping-progress-panel,
+.shopping-add-panel,
+.shopping-items-panel {
+  padding: 19px;
+  border: 1px solid rgba(143,169,194,.2);
+  border-radius: 18px;
+  color: #edf5fc;
+  background: linear-gradient(145deg,rgba(28,46,67,.97),rgba(17,31,48,.99));
+  box-shadow: 0 8px 22px rgba(3,13,27,.11);
+}
+
+.shopping-create-panel h3,
+.shopping-panel-heading h3,
+.shopping-items-heading h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.shopping-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.shopping-create-form .field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.shopping-create-form button {
+  width: 100%;
+}
+
+.shopping-panel-heading,
+.shopping-items-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.shopping-panel-heading > span,
+.shopping-count {
+  display: grid;
+  place-items: center;
+  min-width: 27px;
+  height: 27px;
+  padding: 0 7px;
+  border-radius: 9px;
+  color: #c2d9eb;
+  background: rgba(135,179,211,.13);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.shopping-list-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.shopping-list-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid rgba(157,190,218,.13);
+  border-radius: 12px;
+  color: #dce9f4;
+  background: rgba(255,255,255,.025);
+  text-align: left;
+  cursor: pointer;
+}
+
+.shopping-list-active {
+  border-color: rgba(155,198,229,.45);
+  background: linear-gradient(110deg,rgba(115,164,202,.19),rgba(255,255,255,.04));
+}
+
+.shopping-list-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #c5dfef;
+  background: rgba(136,182,215,.13);
+  font-size: 17px;
+}
+
+.shopping-list-option-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.shopping-list-option-info strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.shopping-list-option-info small {
+  color: #9eb4c8;
+  font-size: 9px;
+}
+
+.shopping-list-arrow {
+  color: #a9c7df;
+  font-size: 20px;
+}
+
+.shopping-current-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.shopping-current-header h2 {
+  margin: 0;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+.shopping-current-header p {
+  margin: 6px 0 0;
+  color: #a7bbce;
+  font-size: 11px;
+}
+
+.shopping-current-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.shopping-progress-panel {
+  padding: 17px 19px;
+}
+
+.shopping-progress-heading,
+.shopping-progress-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shopping-progress-heading {
+  color: #bdcfdf;
+  font-size: 11px;
+}
+
+.shopping-progress-heading strong {
+  color: #e5f1fa;
+}
+
+.shopping-progress-track {
+  height: 7px;
+  margin: 12px 0 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(220,235,248,.12);
+}
+
+.shopping-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#7daecc,#c5e1f3);
+  transition: width .3s ease;
+}
+
+.shopping-progress-footer {
+  color: #9eb4c8;
+  font-size: 9px;
+}
+
+.shopping-add-symbol {
+  color: #bdd8ec;
+  font-size: 24px;
+}
+
+.shopping-add-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  margin-top: 17px;
+}
+
+.shopping-add-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.shopping-add-form label > span {
+  color: #a9bed1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.shopping-add-form .field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.shopping-item-name,
+.shopping-add-submit {
+  grid-column: 1 / -1;
+}
+
+.shopping-add-submit {
+  width: 100%;
+}
+
+.shopping-items-heading {
+  margin-bottom: 15px;
+}
+
+.shopping-items-heading .shopping-eyebrow {
+  margin-bottom: 5px;
+}
+
+.shopping-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.shopping-items-list > * {
+  min-width: 0;
+}
+
+.shopping-completed-panel {
+  background: linear-gradient(145deg,rgba(24,42,60,.95),rgba(15,28,43,.98));
+}
+
+.shopping-empty-small {
+  padding: 17px 12px;
+  border: 1px dashed rgba(157,190,218,.2);
+  border-radius: 12px;
+  color: #9eb4c8;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.shopping-no-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 25px;
+  border: 1px dashed rgba(157,190,218,.25);
+  border-radius: 18px;
+  color: #e5f0f8;
+  background: rgba(23,40,59,.7);
+  text-align: center;
+}
+
+.shopping-no-list > span {
+  color: #b6d4e9;
+  font-size: 38px;
+}
+
+.shopping-no-list h3 {
+  margin: 12px 0 5px;
+}
+
+.shopping-no-list p {
+  margin: 0;
+  color: #a7bbce;
+  font-size: 12px;
+}
+
+@media(max-width:650px) {
+  .shopping-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .shopping-list-options {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:420px) {
+  .shopping-hero,
+  .shopping-create-panel,
+  .shopping-lists-panel,
+  .shopping-current-header,
+  .shopping-progress-panel,
+  .shopping-add-panel,
+  .shopping-items-panel {
+    padding: 15px;
+  }
+
+  .shopping-list-options {
+    grid-template-columns: 1fr;
+  }
+
+  .shopping-current-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shopping-add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .shopping-item-name,
+  .shopping-add-submit {
+    grid-column: auto;
+  }
+}
 </style>
 </head>
 <body>
@@ -4884,7 +5316,191 @@ function renderMeals(){
   `;
    }
 async function createMeal(e){e.preventDefault();let f=new FormData(e.target),type=f.get('type');if(type==='Personalizado'&&f.get('custom').trim())type=f.get('custom').trim();data.meals.unshift({id:uid(),type,date:selectedDate,time:f.get('time'),description:f.get('description').trim(),notes:f.get('notes').trim()});await save();toast('Refeição registrada.')}
-function renderShopping(){let lists=data.shoppingLists;return `<div class="grid"><div class="card span4"><h2>Criar lista</h2><form class="formgrid" onsubmit="createList(event)"><input class="field wide" name="name" placeholder="Ex.: Mercado" required><button class="btn">Criar lista</button></form><div class="stack">${lists.map(l=>`<button class="btn ${shoppingCurrent===l.id?'':'secondary'}" style="text-align:left" onclick="openList('${l.id}')">${esc(l.name)} <span class="tag">${l.items.filter(i=>!i.done).length} pendentes</span></button>`).join('')||empty('Nenhuma lista criada.')}</div></div><div class="card span8">${(()=>{let l=lists.find(x=>x.id===shoppingCurrent)||lists[0];if(!l)return '<h2>Itens da lista</h2>'+empty('Crie ou selecione uma lista para adicionar produtos.');shoppingCurrent=l.id;return `<div class="sectionhead"><h2>${esc(l.name)}</h2><div>${action('shoppingLists',l.id,'Editar lista')} ${delAction('shoppingLists',l.id)}</div></div><form class="formgrid" onsubmit="addShoppingItem(event,'${l.id}')"><input class="field" name="name" placeholder="Produto" required><input class="field" name="quantity" placeholder="Quantidade"><input class="field" name="unit" placeholder="Unidade"><input class="field" name="category" placeholder="Categoria"><button class="btn">Adicionar item</button></form><h3 class="muted">Pendentes</h3>${l.items.filter(i=>!i.done).map(i=>shoppingItem(l,i)).join('')||empty('Nenhum item pendente.')}<h3 class="muted" style="margin-top:18px">Comprados</h3>${l.items.filter(i=>i.done).map(i=>shoppingItem(l,i)).join('')||empty('Nenhum item marcado como comprado.')}`})()}</div></div>`}
+function renderShopping(){
+  const lists=data.shoppingLists;
+  let current=lists.find(x=>x.id===shoppingCurrent)||lists[0];
+
+  if(current) shoppingCurrent=current.id;
+
+  const totalLists=lists.length;
+  const totalItems=lists.reduce((s,l)=>s+l.items.length,0);
+  const totalDone=lists.reduce((s,l)=>s+l.items.filter(i=>i.done).length,0);
+  const totalPending=totalItems-totalDone;
+
+  return `
+    <div class="shopping-dashboard">
+
+      <section class="shopping-hero">
+        <div class="shopping-hero-heading">
+          <div>
+            <span class="shopping-eyebrow">ATLAS • INVENTORY</span>
+            <h2>Central de compras</h2>
+            <p>Suas listas, itens e aquisições em um só lugar.</p>
+          </div>
+          <span class="shopping-hero-symbol">▤</span>
+        </div>
+
+        <div class="shopping-overview">
+          <div>
+            <strong>${totalLists}</strong>
+            <span>Listas criadas</span>
+          </div>
+          <div>
+            <strong>${totalPending}</strong>
+            <span>Itens pendentes</span>
+          </div>
+          <div>
+            <strong>${totalDone}</strong>
+            <span>Itens adquiridos</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="shopping-layout">
+
+        <aside class="shopping-sidebar">
+          <section class="shopping-create-panel">
+            <span class="shopping-eyebrow">NEW COLLECTION</span>
+            <h3>Nova lista</h3>
+            <form class="shopping-create-form" onsubmit="createList(event)">
+              <input class="field" name="name" placeholder="Nome da lista" required>
+              <button class="btn">+ Criar lista</button>
+            </form>
+          </section>
+
+          <section class="shopping-lists-panel">
+            <div class="shopping-panel-heading">
+              <h3>Minhas listas</h3>
+              <span>${totalLists}</span>
+            </div>
+
+            <div class="shopping-list-options">
+              ${lists.map(l=>{
+                const pending=l.items.filter(i=>!i.done).length;
+                const done=l.items.filter(i=>i.done).length;
+                const active=shoppingCurrent===l.id;
+                return `
+                  <button class="shopping-list-option ${active?'shopping-list-active':''}"
+                    onclick="openList('${l.id}')">
+                    <span class="shopping-list-icon">▤</span>
+                    <span class="shopping-list-option-info">
+                      <strong>${esc(l.name)}</strong>
+                      <small>${done} adquiridos • ${pending} pendentes</small>
+                    </span>
+                    <span class="shopping-list-arrow">›</span>
+                  </button>
+                `;
+              }).join('')||`
+                <div class="shopping-empty-small">
+                  Nenhuma lista criada ainda.
+                </div>
+              `}
+            </div>
+          </section>
+        </aside>
+
+        <main class="shopping-main">
+          ${!current?`
+            <div class="shopping-no-list">
+              <span>▤</span>
+              <h3>Sua central está pronta</h3>
+              <p>Crie uma lista para começar a organizar seus itens.</p>
+            </div>
+          `:`
+            <section class="shopping-current-header">
+              <div>
+                <span class="shopping-eyebrow">SELECTED COLLECTION</span>
+                <h2>${esc(current.name)}</h2>
+                <p>${current.items.length} item(ns) nesta lista</p>
+              </div>
+              <div class="shopping-current-actions">
+                ${action('shoppingLists',current.id,'Editar')}
+                ${delAction('shoppingLists',current.id)}
+              </div>
+            </section>
+
+            <section class="shopping-progress-panel">
+              <div class="shopping-progress-heading">
+                <span>Progresso da lista</span>
+                <strong>${current.items.length?Math.round(current.items.filter(i=>i.done).length/current.items.length*100):0}%</strong>
+              </div>
+              <div class="shopping-progress-track">
+                <div class="shopping-progress-fill"
+                  style="width:${current.items.length?current.items.filter(i=>i.done).length/current.items.length*100:0}%">
+                </div>
+              </div>
+              <div class="shopping-progress-footer">
+                <span>${current.items.filter(i=>i.done).length} adquiridos</span>
+                <span>${current.items.filter(i=>!i.done).length} restantes</span>
+              </div>
+            </section>
+
+            <section class="shopping-add-panel">
+              <div class="shopping-panel-heading">
+                <div>
+                  <span class="shopping-eyebrow">ADD TO COLLECTION</span>
+                  <h3>Adicionar item</h3>
+                </div>
+                <span class="shopping-add-symbol">＋</span>
+              </div>
+
+              <form class="shopping-add-form" onsubmit="addShoppingItem(event,'${current.id}')">
+                <label class="shopping-item-name">
+                  <span>PRODUTO</span>
+                  <input class="field" name="name" placeholder="Nome do produto" required>
+                </label>
+                <label>
+                  <span>QUANTIDADE</span>
+                  <input class="field" name="quantity" placeholder="Ex.: 2">
+                </label>
+                <label>
+                  <span>UNIDADE</span>
+                  <input class="field" name="unit" placeholder="Ex.: unidades">
+                </label>
+                <label class="shopping-category-field">
+                  <span>CATEGORIA</span>
+                  <input class="field" name="category" placeholder="Ex.: Alimentação">
+                </label>
+                <button class="btn shopping-add-submit">Adicionar à lista</button>
+              </form>
+            </section>
+
+            <section class="shopping-items-panel">
+              <div class="shopping-items-heading">
+                <div>
+                  <span class="shopping-eyebrow">TO ACQUIRE</span>
+                  <h3>Itens pendentes</h3>
+                </div>
+                <span class="shopping-count">${current.items.filter(i=>!i.done).length}</span>
+              </div>
+
+              <div class="shopping-items-list">
+                ${current.items.filter(i=>!i.done).map(i=>shoppingItem(current,i)).join('')
+                  ||'<div class="shopping-empty-small">Nenhum item pendente. Sua lista está em dia!</div>'}
+              </div>
+            </section>
+
+            <section class="shopping-items-panel shopping-completed-panel">
+              <div class="shopping-items-heading">
+                <div>
+                  <span class="shopping-eyebrow">COMPLETED</span>
+                  <h3>Itens adquiridos</h3>
+                </div>
+                <span class="shopping-count">${current.items.filter(i=>i.done).length}</span>
+              </div>
+
+              <div class="shopping-items-list">
+                ${current.items.filter(i=>i.done).map(i=>shoppingItem(current,i)).join('')
+                  ||'<div class="shopping-empty-small">Os itens concluídos aparecerão aqui.</div>'}
+              </div>
+            </section>
+          `}
+        </main>
+
+      </div>
+    </div>
+  `;
+}
 function shoppingItem(l,i){return record(`<label style="display:flex;gap:8px;align-items:center"><input class="inline-check" type="checkbox" ${i.done?'checked':''} onchange="toggleBought('${l.id}','${i.id}',this.checked)"><span style="${i.done?'text-decoration:line-through;color:#8493aa':''}">${esc(i.name)}</span></label>`,`${esc(i.quantity||'')} ${esc(i.unit||'')} ${i.category?'• '+esc(i.category):''}`,'',action('shoppingItem:'+l.id,i.id)+`<button class="btn danger small" onclick="deleteShoppingItem('${l.id}','${i.id}')">Excluir</button>`)}
 async function createList(e){e.preventDefault();let f=new FormData(e.target),l={id:uid(),name:f.get('name').trim(),createdAt:today(),items:[]};data.shoppingLists.push(l);shoppingCurrent=l.id;await save();toast('Lista criada.')}
 function openList(id){shoppingCurrent=id;render()}
