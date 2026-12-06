@@ -4968,7 +4968,27 @@ dialog::backdrop{
 <div class="app">
 <aside class="side"><div class="brand">ATLAS <span style="color:#9eb4d3">✧</span></div><div class="sub">PLANNER • PEARL OF WISDOM</div>
 <nav class="nav" id="nav">
-<button class="active" data-page="home">⌂ Visão geral</button><button data-page="calendar">▦ Calendário</button><button data-page="tasks">☷ Tarefas</button><button data-page="studies">◇ Estudos</button><button data-page="academic">✧ Academic Intelligence</button><button data-page="habits">◷ Hábitos</button><button data-page="water">♧ Hidratação</button><button data-page="meals">◌ Alimentação</button><button data-page="shopping">▤ Compras</button><button data-page="notes">✎ Memória</button><button data-page="projects">▱ Projetos</button><button data-page="search">⌕ Busca global</button>
+  <button class="active" data-page="home">⌂ Visão geral</button>
+  <button data-page="calendar">▦ Calendário</button>
+  <button data-page="tasks">☷ Tarefas</button>
+  <button data-page="studies">◇ Estudos</button>
+  <button data-page="academic">✧ Academic Intelligence</button>
+  <button data-page="habits">◷ Hábitos</button>
+  <button data-page="water">♧ Hidratação</button>
+  <button data-page="meals">◌ Alimentação</button>
+  <button data-page="shopping">▤ Compras</button>
+  <button data-page="notes">✎ Memória</button>
+  <button data-page="projects">▱ Projetos</button>
+
+  <button data-page="focus">◉ Focus Mode</button>
+  <button data-page="memoryPalace">⌘ Memory Palace</button>
+  <button data-page="library">▤ Library</button>
+  <button data-page="information">◷ Information Center</button>
+  <button data-page="reports">▥ Reports</button>
+  <button data-page="watchlist">▷ Watchlist</button>
+
+  <button data-page="search">⌕ Busca global</button>
+</nav>
 </nav><div class="sidefoot">ORGANIZE O PRESENTE.<br>CONSTRUA O FUTURO.</div></aside>
 <main>
 <header class="top"><div><div class="eyebrow" id="eyebrow">PEARL OF WISDOM</div><div class="title" id="pageTitle">Visão geral</div><div class="subtitle" id="pageSub">Seu espaço pessoal de organização.</div></div><div class="topactions"><button class="btn secondary" id="installBtn" hidden>Instalar</button><button class="btn secondary" id="notifyBtn" onclick="enableNotifications()">Notificações</button><button class="btn secondary" onclick="openQuick()">＋ Adicionar ao ATLAS</button><button class="btn secondary" onclick="exportBackup()">Backup</button><button class="btn secondary" onclick="$('importFile').click()">Restaurar</button><span class="pill" id="todayPill"></span></div></header>
@@ -4984,10 +5004,83 @@ const KEY='atlasPlanner_v1', DB_NAME='atlasPlannerDB', DB_STORE='state', VERSION
 const $=id=>document.getElementById(id), today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const uid=()=>`${Date.now()}-${Math.random().toString(36).slice(2,8)}`, esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateBR=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'Sem data';
-const defaults=()=>({tasks:[],events:[],subjects:[],logs:[],habits:[],checks:{},projects:[],notes:'',focus:'',waterLogs:[],meals:[],shoppingLists:[],memoryItems:[],academicAreas:[],academicContents:[],studyPlans:[],questions:[],errorRecords:[],reviewSchedules:[],reviewSessions:[],mockExams:[],mockExamResults:[],essays:[],essayCompetencies:[],repertories:[],academicGoals:[],settings:{waterGoal:null}});
+const defaults=()=>({
+  tasks:[],
+  events:[],
+  subjects:[],
+  logs:[],
+  habits:[],
+  checks:{},
+  projects:[],
+  notes:'',
+  focus:'',
+  waterLogs:[],
+  meals:[],
+  shoppingLists:[],
+  memoryItems:[],
+  academicAreas:[],
+  academicContents:[],
+  studyPlans:[],
+  questions:[],
+  errorRecords:[],
+  reviewSchedules:[],
+  reviewSessions:[],
+  mockExams:[],
+  mockExamResults:[],
+  essays:[],
+  essayCompetencies:[],
+  repertories:[],
+  academicGoals:[],
+
+  focusSessions:[],
+  memoryPalaces:[],
+  libraryItems:[],
+  informationWidgets:[],
+  watchlistItems:[],
+
+  settings:{waterGoal:null}
+});
 let data=defaults(),page='home',taskFilter='all',taskPriorityFilter='all',taskDateFilter='all',calendarMonth=new Date(),selectedDate=today(),shoppingCurrent=null,searchTerm='';
 let db=null;
-function normalize(raw){const d={...defaults(),...(raw||{})};for(const k of ['tasks','events','subjects','logs','habits','projects','waterLogs','meals','shoppingLists','memoryItems','academicAreas','academicContents','studyPlans','questions','errorRecords','reviewSchedules','reviewSessions','mockExams','mockExamResults','essays','essayCompetencies','repertories','academicGoals'])if(!Array.isArray(d[k]))d[k]=[];if(!d.checks||typeof d.checks!=='object')d.checks={};if(!d.settings||typeof d.settings!=='object')d.settings={waterGoal:null};d.tasks=d.tasks.map(t=>({...t,id:t.id??uid(),status:(t.status==='concluida'?'concluída':(t.status||(t.done?'concluída':'pendente'))),priority:(/alta/i.test(t.priority||'')?'alta':/baixa/i.test(t.priority||'')?'baixa':'média'),createdAt:t.createdAt||t.date||today()}));d.events=d.events.map(e=>({...e,id:e.id??uid(),description:e.description||''}));d.logs=d.logs.map(l=>({...l,id:l.id??uid(),duration:Number(l.duration??(Number(l.hours||0)*60)),date:l.date||today(),content:l.content||''}));d.habits=d.habits.map(h=>({...h,id:h.id??uid()}));d.projects=d.projects.map(p=>({...p,id:p.id??uid(),status:p.status||'em andamento'}));d.memoryItems=d.memoryItems.map(n=>({...n,id:n.id??uid(),tags:Array.isArray(n.tags)?n.tags:[],pinned:!!n.pinned}));d.shoppingLists=d.shoppingLists.map(l=>({...l,id:l.id??uid(),items:Array.isArray(l.items)?l.items:[]}));d.subjects=d.subjects.map(x=>({...x,id:x.id??uid(),createdAt:x.createdAt||today(),updatedAt:x.updatedAt||today()}));for(const k of ['academicAreas','academicContents','studyPlans','questions','errorRecords','reviewSchedules','reviewSessions','mockExams','mockExamResults','essays','essayCompetencies','repertories','academicGoals'])d[k]=d[k].map(x=>({...x,id:x.id??uid(),createdAt:x.createdAt||today(),updatedAt:x.updatedAt||today()}));return d}
+function normalize(raw){
+  const d={...defaults(),...(raw||{})};
+
+  for(const k of [
+    'tasks','events','subjects','logs','habits','projects',
+    'waterLogs','meals','shoppingLists','memoryItems',
+    'academicAreas','academicContents','studyPlans','questions',
+    'errorRecords','reviewSchedules','reviewSessions','mockExams',
+    'mockExamResults','essays','essayCompetencies','repertories',
+    'academicGoals',
+    'focusSessions','memoryPalaces','libraryItems',
+    'informationWidgets','watchlistItems'
+  ]){
+    if(!Array.isArray(d[k]))d[k]=[];
+  }
+
+  if(!d.checks||typeof d.checks!=='object')d.checks={};
+  if(!d.settings||typeof d.settings!=='object')d.settings={waterGoal:null};
+
+  d.tasks=d.tasks.map(t=>({...t,id:t.id??uid(),status:(t.status==='concluida'?'concluída':(t.status||(t.done?'concluída':'pendente'))),priority:(/alta/i.test(t.priority||'')?'alta':/baixa/i.test(t.priority||'')?'baixa':'média'),createdAt:t.createdAt||t.date||today()}));
+  d.events=d.events.map(e=>({...e,id:e.id??uid(),description:e.description||''}));
+  d.logs=d.logs.map(l=>({...l,id:l.id??uid(),duration:Number(l.duration??(Number(l.hours||0)*60)),date:l.date||today(),content:l.content||''}));
+  d.habits=d.habits.map(h=>({...h,id:h.id??uid()}));
+  d.projects=d.projects.map(p=>({...p,id:p.id??uid(),status:p.status||'em andamento'}));
+  d.memoryItems=d.memoryItems.map(n=>({...n,id:n.id??uid(),tags:Array.isArray(n.tags)?n.tags:[],pinned:!!n.pinned}));
+  d.shoppingLists=d.shoppingLists.map(l=>({...l,id:l.id??uid(),items:Array.isArray(l.items)?l.items:[]}));
+  d.subjects=d.subjects.map(x=>({...x,id:x.id??uid(),createdAt:x.createdAt||today(),updatedAt:x.updatedAt||today()}));
+
+  for(const k of [
+    'academicAreas','academicContents','studyPlans','questions',
+    'errorRecords','reviewSchedules','reviewSessions','mockExams',
+    'mockExamResults','essays','essayCompetencies','repertories',
+    'academicGoals'
+  ]){
+    d[k]=d[k].map(x=>({...x,id:x.id??uid(),createdAt:x.createdAt||today(),updatedAt:x.updatedAt||today()}));
+  }
+
+  return d;
+}
 function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return}const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function persist(){try{if(db){await new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(data,'planner');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.error(e);toast('Não foi possível salvar. Exporte um backup e verifique o espaço disponível.');throw e}}
 async function init(){try{db=await openDB()}catch(e){console.warn('IndexedDB indisponível; usando localStorage',e)}
@@ -5005,6 +5098,29 @@ function record(title,desc='',meta='',actions=''){return `<div class="record"><d
 function action(type,id,label='Editar',danger=false){return `<button class="btn ${danger?'danger':'secondary'} small" onclick="editRecord('${type}','${String(id)}')">${label}</button>`}
 function delAction(type,id){return `<button class="btn danger small" onclick="deleteRecord('${type}','${String(id)}')">Excluir</button>`}
 function delAction(type,id){return `<button class="btn danger small" onclick="deleteRecord('${type}','${String(id)}')">Excluir</button>`}
+function renderFocus(){
+  return `<div class="page-header"><h2>Focus Mode</h2><p>Seu espaço de concentração.</p></div>`;
+}
+
+function renderMemoryPalace(){
+  return `<div class="page-header"><h2>Memory Palace</h2><p>Organize seus palácios da memória.</p></div>`;
+}
+
+function renderLibrary(){
+  return `<div class="page-header"><h2>Library</h2><p>Sua biblioteca pessoal.</p></div>`;
+}
+
+function renderInformation(){
+  return `<div class="page-header"><h2>Information Center</h2><p>Suas informações em um só lugar.</p></div>`;
+}
+
+function renderReports(){
+  return `<div class="page-header"><h2>Reports</h2><p>Acompanhe seus resultados.</p></div>`;
+}
+
+function renderWatchlist(){
+  return `<div class="page-header"><h2>Watchlist</h2><p>Seu catálogo pessoal de entretenimento.</p></div>`;
+}
 function render(){const root=$('content');const pages={home:renderHome,calendar:renderCalendar,tasks:renderTasks,studies:renderStudies,academic:renderAcademic,habits:renderHabits,water:renderWater,meals:renderMeals,shopping:renderShopping,notes:renderNotes,projects:renderProjects,search:renderSearch};root.innerHTML=(pages[page]||renderHome)()}
 function renderHome(){
   const day=today();
