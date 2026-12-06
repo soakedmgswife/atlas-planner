@@ -2300,6 +2300,137 @@ dialog::backdrop{
   display: flex !important;
   flex-shrink: 0 !important;
 }
+   /* =====================================
+   ATLAS — CENTRAL ACADÊMICA
+===================================== */
+
+.academic-tabs {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 8px 3px 16px;
+  margin-bottom: 18px;
+  scrollbar-width: thin;
+}
+
+.academic-tabs button {
+  flex: 0 0 auto;
+  padding: 11px 17px;
+  border: 1px solid rgba(170, 195, 220, .18);
+  border-radius: 13px;
+  background: rgba(15, 32, 55, .65);
+  color: #aebed1;
+  font-size: 12px;
+  transition: .25s ease;
+}
+
+.academic-tabs button.active {
+  color: #f1f6ff;
+  background: linear-gradient(135deg, #263f60, #142943);
+  border-color: rgba(180, 210, 240, .55);
+  box-shadow: 0 5px 20px rgba(30, 65, 105, .2);
+}
+
+.academic-layout {
+  gap: 16px;
+  align-items: stretch;
+}
+
+.academic-layout .card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(170, 195, 220, .16);
+  border-radius: 19px;
+  background: linear-gradient(
+    145deg,
+    rgba(27, 47, 72, .88),
+    rgba(12, 25, 43, .96)
+  );
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+  padding: 21px;
+}
+
+.academic-layout .card h3 {
+  color: #e2ebf7;
+  letter-spacing: .2px;
+  margin-bottom: 16px;
+}
+
+.academic-layout .metric,
+.academic-layout .kpi {
+  color: #e6f0ff;
+  font-weight: 650;
+  letter-spacing: -.5px;
+}
+
+.academic-layout .muted {
+  color: #9cacc0;
+  line-height: 1.6;
+}
+
+.academic-layout .field {
+  border: 1px solid rgba(175, 198, 224, .17);
+  border-radius: 11px;
+  background: rgba(5, 17, 32, .55);
+  color: #e7eef8;
+}
+
+.academic-layout .btn {
+  border-radius: 11px;
+  background: linear-gradient(135deg, #466487, #263f60);
+  border: 1px solid rgba(190, 215, 240, .2);
+  color: #f4f7fc;
+}
+
+.academic-layout .record {
+  border-bottom: 1px solid rgba(170, 195, 220, .12);
+  padding: 13px 3px;
+}
+
+.academic-overview .card {
+  min-height: 125px;
+}
+
+.academic-overview .card:nth-child(1),
+.academic-overview .card:nth-child(2),
+.academic-overview .card:nth-child(3),
+.academic-overview .card:nth-child(4) {
+  background: linear-gradient(145deg, #263e5c, #142943);
+}
+
+.academic-structure .card {
+  background: linear-gradient(145deg, #1c344e, #101f34);
+}
+
+.academic-study .card {
+  background: linear-gradient(145deg, #1b344d, #101f34);
+}
+
+.academic-questions .card {
+  background: linear-gradient(145deg, #26364e, #111f34);
+}
+
+.academic-reviews .card {
+  background: linear-gradient(145deg, #1c3a4b, #102334);
+}
+
+.academic-assessment .card {
+  background: linear-gradient(145deg, #283953, #111f34);
+}
+
+.academic-layout .formgrid {
+  gap: 11px;
+}
+
+@media (max-width: 600px) {
+  .academic-layout .card {
+    padding: 16px;
+  }
+
+  .academic-tabs button {
+    padding: 10px 13px;
+  }
+}
 </style>
 </head>
 <body>
@@ -3051,7 +3182,7 @@ function renderAcademic(){
  const due=data.reviewSchedules.filter(r=>!r.done&&r.dueDate===today()).length;
  const tab=(id,label)=>`<button class="${academicTab===id?'active':''}" onclick="setAcademicTab('${id}')">${label}</button>`;
  const header=`<div class="academic-tabs">${tab('overview','Painel')}${tab('structure','Estrutura')}${tab('study','Planejamento e sessões')}${tab('questions','Questões e erros')}${tab('reviews','Revisões')}${tab('assessment','Simulados e redações')}${tab('goals','Metas e análise')}</div>`;
- if(academicTab==='overview')return `${header}<div class="grid">
+ if(academicTab==='overview')return `${header}<div class="grid academic-layout academic-${academicTab}">
  ${card(3,'Estudo hoje',`<div class="metric">${(todayM/60).toFixed(1)} h</div><div class="muted">Tempo efetivamente registrado</div>`)}
  ${card(3,'Estudo na semana',`<div class="metric">${(weekM/60).toFixed(1)} h</div><div class="muted">Sessões salvas</div>`)}
  ${card(3,'Questões válidas',`<div class="metric">${st.valid.length}</div><div class="muted">${st.correct} acertos • ${st.wrong} erros</div>`)}
@@ -3062,24 +3193,24 @@ function renderAcademic(){
  ${card(6,'Distribuição por disciplina',data.subjects.map(s=>{let q=st.valid.filter(x=>x.subject===s.name),m=data.logs.filter(x=>x.name===s.name).reduce((a,x)=>a+Number(x.duration||0),0);return record(esc(s.name),`${q.length} questões • ${m} min estudados`,q.length?`${Math.round(q.filter(x=>x.result==='acerto').length/q.length*100)}% de acertos`:'Sem questões registradas')}).join('')||empty('Sem disciplinas.'))}
  ${card(6,'Atenção acadêmica',`${overdue?`<div>${overdue} revisão(ões) atrasada(s)</div>`:''}${data.errorRecords.filter(e=>!['corrigido'].includes(e.status)).length?`<div>${data.errorRecords.filter(e=>!['corrigido'].includes(e.status)).length} erro(s) aguardando acompanhamento</div>`:''}${!overdue&&!data.errorRecords.some(e=>e.status!=='corrigido')?empty('Nenhuma pendência acadêmica registrada.') : ''}`)}
  </div>`;
- if(academicTab==='structure')return `${header}<div class="grid">
+ if(academicTab==='structure')return `${header}<div class="grid academic-layout academic-${academicTab}">
  ${card(6,'Áreas do ENEM',data.academicAreas.map(a=>record(esc(a.name),`${a.subjects?.length||0} disciplinas vinculadas`,'Estrutura principal')).join(''))}
  ${card(6,'Cadastrar disciplina adicional',`<form class="formgrid" onsubmit="addAcademicSubject(event)"><input class="field" name="name" placeholder="Nome da disciplina" required><select class="field" name="areaId">${data.academicAreas.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select><textarea class="field wide" name="goal" placeholder="Objetivo ou observações"></textarea><button class="btn">Adicionar disciplina</button></form>${data.subjects.map(s=>record(esc(s.name),esc(data.academicAreas.find(a=>a.id===s.areaId)?.name||'Disciplina legada'),s.system?'Padrão ENEM':'Personalizada',s.system?'':action('subjects',s.id)+delAction('subjects',s.id))).join('')}`)}
  ${card(12,'Cadastrar conteúdo / subconteúdo',`<form class="formgrid" onsubmit="addAcademicContent(event)"><select class="field" name="subject" required>${data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select><input class="field" name="name" placeholder="Conteúdo" required><input class="field" name="subcontent" placeholder="Subconteúdo (opcional)"><select class="field" name="priority"><option>média</option><option>alta</option><option>baixa</option></select><textarea class="field wide" name="description" placeholder="Descrição"></textarea><button class="btn">Salvar conteúdo</button></form>${data.academicContents.map(c=>record(esc(c.name),`${esc(c.subject)}${c.subcontent?' • '+esc(c.subcontent):''}`,`Prioridade ${esc(c.priority||'média')} • ${esc(c.status||'Não iniciado')}`,action('academicContents',c.id)+delAction('academicContents',c.id))).join('')||empty('Nenhum conteúdo cadastrado.')}`)}
  </div>`;
- if(academicTab==='study')return `${header}<div class="grid">
+ if(academicTab==='study')return `${header}<div class="grid academic-layout academic-${academicTab}">
  ${card(6,'Planejar bloco de estudo',`<form class="formgrid" onsubmit="addStudyPlan(event)"><input class="field" name="title" placeholder="Objetivo do bloco" required><input class="field" type="date" name="date" value="${today()}" required><input class="field" type="time" name="start" aria-label="Início"><input class="field" type="number" min="1" name="plannedMinutes" placeholder="Duração planejada (min)"><select class="field" name="subject">${data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select><select class="field" name="contentId"><option value="">Sem conteúdo vinculado</option>${data.academicContents.map(c=>`<option value="${c.id}">${esc(c.subject)} • ${esc(c.name)}</option>`).join('')}</select><textarea class="field wide" name="objective" placeholder="Objetivo da sessão"></textarea><button class="btn">Adicionar ao planejamento</button></form>`)}
  ${card(6,'Registrar sessão realizada',`<form class="formgrid" onsubmit="addAcademicSession(event)"><select class="field" name="subject">${data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select><select class="field" name="contentId"><option value="">Conteúdo não especificado</option>${data.academicContents.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><input class="field" type="date" name="date" value="${today()}"><input class="field" type="number" min="1" name="duration" placeholder="Duração real em minutos" required><select class="field" name="method"><option>Leitura</option><option>Aula</option><option>Resolução de exercícios</option><option>Revisão</option><option>Resumo</option><option>Flashcards</option><option>Memorização</option><option>Simulado</option><option>Produção textual</option><option>Outros</option></select><select class="field" name="comprehension"><option>Não avaliado</option><option>Não compreendi</option><option>Compreensão parcial</option><option>Compreendi</option><option>Consigo resolver questões</option><option>Consigo explicar o conteúdo</option></select><textarea class="field wide" name="notes" placeholder="Observações e dificuldades"></textarea><button class="btn">Salvar sessão real</button></form>`)}
  ${card(12,'Planejamento pendente',data.studyPlans.map(p=>record(esc(p.title),`${dateBR(p.date)} • ${p.plannedMinutes||'—'} min planejados`,`${esc(p.subject)} • ${p.status||'Planejado'}`,`<button class="btn small" onclick="completeStudyPlan('${p.id}')">Registrar como concluído</button>${action('studyPlans',p.id)+delAction('studyPlans',p.id)}`)).join('')||empty('Nenhum bloco planejado.'))}
  ${card(12,'Histórico real de sessões',data.logs.map(l=>record(esc(l.name),esc(l.content||''),`${dateBR(l.date)} • ${l.duration||0} min${l.method?' • '+esc(l.method):''}`,action('logs',l.id)+delAction('logs',l.id))).join('')||empty('Nenhuma sessão registrada.'))}
  </div>`;
- if(academicTab==='questions')return `${header}<div class="grid">
+ if(academicTab==='questions')return `${header}<div class="grid academic-layout academic-${academicTab}">
  ${card(6,'Registrar questão',`<form class="formgrid" onsubmit="addQuestion(event)"><input class="field" name="source" placeholder="Fonte / plataforma"><input class="field" name="year" type="number" placeholder="Ano (opcional)"><select class="field" name="subject">${data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select><select class="field" name="contentId"><option value="">Conteúdo não especificado</option>${data.academicContents.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><select class="field" name="result"><option value="acerto">Acerto</option><option value="erro">Erro</option><option value="anulada">Anulada</option><option value="sem resultado">Sem resultado</option></select><select class="field" name="difficulty"><option>Não avaliada</option><option>Fácil</option><option>Média</option><option>Difícil</option></select><textarea class="field wide" name="statement" placeholder="Identificação / referência da questão"></textarea><textarea class="field wide" name="explanation" placeholder="Resolução ou explicação"></textarea><button class="btn">Salvar questão</button></form>`)}
  ${card(6,'Indicadores de questões',`<div class="kpi">${st.valid.length}</div><div class="muted">Válidas • ${st.correct} acertos • ${st.wrong} erros</div><div class="kpi">${st.rate===null?'—':st.rate+'%'}</div><div class="muted">Questões anuladas e sem resultado ficam fora da taxa</div>`)}
  ${card(12,'Histórico de questões',data.questions.map(q=>record(`${esc(q.subject)} • ${esc(q.result)}`,esc(q.statement||q.source||'Questão sem descrição'),`${dateBR(q.date)} • ${esc(q.contentName||'Conteúdo não especificado')}`,action('questions',q.id)+delAction('questions',q.id))).join('')||empty('Nenhuma questão registrada.'))}
  ${card(12,'Banco de erros',data.errorRecords.map(e=>record(`${esc(e.subject)} • ${esc(e.reason||'Motivo não classificado')}`,esc(e.explanation||''),`${dateBR(e.date)} • ${esc(e.status||'Não revisado')}`,action('errorRecords',e.id)+delAction('errorRecords',e.id))).join('')||empty('Nenhum erro registrado. Erros cadastrados em questões serão vinculados automaticamente.'))}
  </div>`;
- if(academicTab==='reviews')return `${header}<div class="grid">
+ if(academicTab==='reviews')return `${header}<div class="grid academic-layout academic-${academicTab}">
  ${card(6,'Agendar revisão',`<form class="formgrid" onsubmit="addReview(event)"><select class="field" name="contentId" required>${data.academicContents.map(c=>`<option value="${c.id}">${esc(c.subject)} • ${esc(c.name)}</option>`).join('')}</select><input class="field" type="date" name="dueDate" value="${today()}" required><select class="field" name="priority"><option>média</option><option>alta</option><option>baixa</option></select><button class="btn">Agendar</button></form>`)}
  ${card(6,'Resumo de revisões',`<div class="kpi">${due} hoje</div><div class="kpi">${overdue} atrasadas</div><div class="muted">Registros concluídos permanecem no histórico.</div>`)}
  ${card(12,'Agenda e histórico',data.reviewSchedules.map(r=>record(esc(r.contentName),`${dateBR(r.dueDate)} • ${r.done?'Concluída':'Pendente'}`,`Prioridade ${esc(r.priority||'média')}`,r.done?'':`<button class="btn small" onclick="completeReview('${r.id}')">Concluir revisão</button>`+action('reviewSchedules',r.id)+delAction('reviewSchedules',r.id))).join('')||empty('Nenhuma revisão agendada.'))}
