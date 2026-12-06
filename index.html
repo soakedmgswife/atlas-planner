@@ -6465,6 +6465,7 @@ dialog::backdrop{
   <button data-page="information">◷ Information Center</button>
   <button data-page="reports">▥ Reports</button>
   <button data-page="watchlist">▷ Watchlist</button>
+   <button data-page="gym">♧ Gym Tracker</button>
 
   <button data-page="search">⌕ Busca global</button>
 </nav>
@@ -8164,6 +8165,7 @@ function render(){
     information:renderInformation,
     reports:renderReports,
     watchlist:renderWatchlist
+    gym:renderGym
   };
   root.innerHTML=(pages[page]||renderHome)();
 }
