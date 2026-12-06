@@ -6516,7 +6516,9 @@ const defaults=()=>({
   libraryItems:[],
   informationWidgets:[],
   watchlistItems:[],
-
+  gymSplit:[],
+  gymSessions:[],
+  gymGoals:[],
   settings:{waterGoal:null}
 });
 let data=defaults(),page='home',taskFilter='all',taskPriorityFilter='all',taskDateFilter='all',calendarMonth=new Date(),selectedDate=today(),shoppingCurrent=null,searchTerm='';
@@ -6532,7 +6534,8 @@ function normalize(raw){
     'mockExamResults','essays','essayCompetencies','repertories',
     'academicGoals',
     'focusSessions','memoryPalaces','libraryItems',
-    'informationWidgets','watchlistItems'
+    'informationWidgets','watchlistItems',
+    'gymSplit','gymSessions','gymGoals'
   ]){
     if(!Array.isArray(d[k]))d[k]=[];
   }
