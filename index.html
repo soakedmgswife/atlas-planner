@@ -2762,6 +2762,447 @@ dialog::backdrop{
     justify-content: flex-end;
   }
 }
+   /* ATLAS — WATER / HYDRATION TRACKER */
+
+.water-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.water-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid rgba(164,190,216,.22);
+  border-radius: 23px;
+  background:
+    radial-gradient(circle at 85% 30%, rgba(86,151,195,.19), transparent 35%),
+    linear-gradient(135deg,#101f35,#172e49 58%,#203e59);
+  color: #edf5fc;
+  box-shadow: 0 12px 32px rgba(3,13,27,.2);
+}
+
+.water-hero-heading,
+.water-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.water-eyebrow {
+  display: block;
+  color: #9bb9d2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.water-hero h2,
+.water-section-heading h3,
+.water-goal-panel h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.water-hero-heading p,
+.water-section-heading p,
+.water-goal-panel p {
+  margin: 7px 0 0;
+  color: #a9bdcf;
+  font-size: 12px;
+}
+
+.water-date-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 125px;
+}
+
+.water-date-control span,
+.water-custom-form label span {
+  color: #a9bdcf;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.water-date-control .field {
+  width: 100%;
+  min-width: 0;
+  color: #edf5fc;
+  background: rgba(255,255,255,.08);
+  border-color: rgba(190,211,231,.2);
+}
+
+.water-main-content {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 0 22px;
+}
+
+.water-ring {
+  flex: 0 0 142px;
+  width: 142px;
+  height: 142px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(
+    #a9d7f2 var(--water-progress),
+    rgba(220,235,248,.13) var(--water-progress)
+  );
+  position: relative;
+}
+
+.water-ring::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #172e49;
+  border: 1px solid rgba(190,215,235,.15);
+}
+
+.water-ring-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.water-ring-percent {
+  font-size: 29px;
+  font-weight: 750;
+  color: #f2f8fd;
+}
+
+.water-ring-label {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #a9c6dd;
+}
+
+.water-main-stats {
+  flex: 1;
+  min-width: 0;
+}
+
+.water-stat-label {
+  display: block;
+  color: #a9c6dd;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.water-main-stats > strong {
+  display: block;
+  margin: 5px 0 15px;
+  font-size: clamp(27px,6vw,38px);
+  color: #f2f8fd;
+  line-height: 1.2;
+}
+
+.water-main-stats > strong small {
+  font-size: 15px;
+  color: #a9c6dd;
+}
+
+.water-goal-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(220,235,248,.12);
+  color: #b5c8d9;
+  font-size: 11px;
+}
+
+.water-goal-line b {
+  color: #edf5fc;
+  text-align: right;
+}
+
+.water-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(220,235,248,.15);
+}
+
+.water-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#7eb8dc,#d5eafa);
+  transition: width .35s ease;
+}
+
+.water-progress-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #a9bdcf;
+  font-size: 10px;
+}
+
+.water-quick-panel,
+.water-history-panel,
+.water-goal-panel {
+  padding: 21px;
+  border: 1px solid rgba(139,169,197,.2);
+  border-radius: 19px;
+  background: linear-gradient(145deg,rgba(28,48,70,.96),rgba(17,31,49,.98));
+  box-shadow: 0 9px 24px rgba(3,13,27,.12);
+  color: #edf5fc;
+}
+
+.water-section-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  color: #c2e0f3;
+  background: rgba(153,197,226,.12);
+  font-size: 25px;
+}
+
+.water-quick-buttons {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  margin: 19px 0;
+}
+
+.water-quick-button {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  min-height: 58px;
+  border: 1px solid rgba(157,190,218,.25);
+  border-radius: 13px;
+  color: #eaf5fc;
+  background: linear-gradient(145deg,rgba(116,163,198,.16),rgba(255,255,255,.035));
+  font-size: 18px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.water-quick-button small {
+  color: #9bb9d2;
+  font-size: 10px;
+}
+
+.water-quick-button:active {
+  transform: scale(.97);
+}
+
+.water-custom-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(157,190,218,.16);
+}
+
+.water-custom-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.water-custom-form .field,
+.water-goal-form .field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.water-custom-form button {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.water-history-total {
+  padding: 8px 11px;
+  border-radius: 10px;
+  color: #d7eafa;
+  background: rgba(137,184,218,.12);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.water-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.water-log-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid rgba(157,190,218,.13);
+  border-radius: 13px;
+  background: rgba(255,255,255,.035);
+}
+
+.water-log-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  color: #b8dff5;
+  background: rgba(112,172,211,.13);
+  font-size: 24px;
+}
+
+.water-log-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.water-log-info strong {
+  font-size: 14px;
+  color: #edf5fc;
+}
+
+.water-log-info span,
+.water-log-info small {
+  color: #9fb4c8;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.water-log-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.water-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 28px 12px;
+  text-align: center;
+  border: 1px dashed rgba(157,190,218,.2);
+  border-radius: 14px;
+}
+
+.water-empty > span {
+  color: #a9cce5;
+  font-size: 32px;
+}
+
+.water-empty strong {
+  font-size: 13px;
+}
+
+.water-empty p {
+  margin: 0;
+  color: #9fb4c8;
+  font-size: 11px;
+}
+
+.water-goal-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.water-goal-form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%,350px);
+}
+
+.water-goal-form button {
+  flex-shrink: 0;
+}
+
+@media(max-width:600px) {
+  .water-hero,
+  .water-quick-panel,
+  .water-history-panel,
+  .water-goal-panel {
+    padding: 17px;
+  }
+
+  .water-main-content {
+    gap: 17px;
+  }
+
+  .water-ring {
+    flex-basis: 116px;
+    width: 116px;
+    height: 116px;
+  }
+
+  .water-ring-percent {
+    font-size: 25px;
+  }
+
+  .water-goal-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .water-goal-form {
+    width: 100%;
+  }
+}
+
+@media(max-width:390px) {
+  .water-hero-heading {
+    flex-direction: column;
+  }
+
+  .water-date-control {
+    width: 100%;
+  }
+
+  .water-main-content {
+    gap: 12px;
+  }
+
+  .water-ring {
+    flex-basis: 102px;
+    width: 102px;
+    height: 102px;
+  }
+
+  .water-ring-percent {
+    font-size: 22px;
+  }
+
+  .water-main-stats > strong {
+    font-size: 25px;
+  }
+   }
 </style>
 </head>
 <body>
@@ -3732,7 +4173,150 @@ function renderHabits(){
 function selectHabitDate(d){selectedDate=d;render()}
 async function createHabit(e){e.preventDefault();let f=new FormData(e.target);data.habits.push({id:uid(),name:f.get('name').trim(),createdAt:today()});await save();toast('Hábito criado.')}
 async function toggleHabit(id,checked){let a=data.checks[selectedDate]||[];data.checks[selectedDate]=checked?[...new Set([...a,String(id)])]:a.filter(x=>String(x)!==String(id));await save()}
-function renderWater(){const day=selectedDate,logs=data.waterLogs.filter(x=>x.date===day).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),total=logs.reduce((s,x)=>s+Number(x.ml),0);return `<div class="grid"><div class="card span4"><div class="muted">Total registrado em ${dateBR(day)}</div><div class="metric">${total} ml</div><div class="muted">Meta opcional: ${data.settings.waterGoal?data.settings.waterGoal+' ml':'não definida'}</div></div><div class="card span8"><div class="sectionhead"><h2>Registro rápido</h2><input class="field" style="max-width:170px" type="date" value="${day}" onchange="selectDay(this.value)"></div><div class="formactions"><button class="btn" onclick="quickWater(150)">+150 ml</button><button class="btn" onclick="quickWater(250)">+250 ml</button><button class="btn" onclick="quickWater(500)">+500 ml</button></div><form class="formgrid" onsubmit="createWater(event)"><input class="field" name="ml" type="number" min="1" placeholder="Quantidade em ml" required><input class="field" name="time" type="time" value="${new Date().toTimeString().slice(0,5)}"><button class="btn">Adicionar quantidade</button></form><form class="formgrid" onsubmit="setWaterGoal(event)"><input class="field" name="goal" type="number" min="1" placeholder="Meta opcional em ml" value="${data.settings.waterGoal||''}"><button class="btn secondary">Salvar meta opcional</button></form></div><div class="card span12"><h2>Histórico do dia</h2>${logs.map(x=>record(`${x.ml} ml`,esc(x.note||''),x.time?`Horário: ${esc(x.time)}`:'Horário não informado',action('waterLogs',x.id)+delAction('waterLogs',x.id))).join('')||empty('Nenhum consumo registrado nesta data.')}</div></div>`}
+function renderWater(){
+  const day=selectedDate;
+  const logs=data.waterLogs
+    .filter(x=>x.date===day)
+    .sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+
+  const total=logs.reduce((s,x)=>s+Number(x.ml),0);
+  const goal=Number(data.settings.waterGoal)||0;
+  const percent=goal?Math.round(total/goal*100):0;
+  const progress=Math.min(percent,100);
+  const remaining=goal?Math.max(goal-total,0):0;
+  const now=new Date().toTimeString().slice(0,5);
+
+  return `
+    <div class="water-dashboard">
+
+      <section class="water-hero">
+        <div class="water-hero-heading">
+          <div>
+            <span class="water-eyebrow">HYDRATION TRACKER</span>
+            <h2>Seu consumo diário</h2>
+            <p>Acompanhe sua hidratação ao longo do dia.</p>
+          </div>
+          <label class="water-date-control">
+            <span>DATA</span>
+            <input class="field" type="date" value="${day}" onchange="selectDay(this.value)">
+          </label>
+        </div>
+
+        <div class="water-main-content">
+          <div class="water-ring" style="--water-progress:${progress}%">
+            <div class="water-ring-inner">
+              <span class="water-ring-percent">${goal?percent+'%':'—'}</span>
+              <span class="water-ring-label">DA META</span>
+            </div>
+          </div>
+
+          <div class="water-main-stats">
+            <span class="water-stat-label">TOTAL CONSUMIDO</span>
+            <strong>${total.toLocaleString('pt-BR')} <small>ml</small></strong>
+            <div class="water-goal-line">
+              <span>Meta diária</span>
+              <b>${goal?goal.toLocaleString('pt-BR')+' ml':'Não definida'}</b>
+            </div>
+            <div class="water-goal-line">
+              <span>${goal?(remaining?'Restante':'Meta alcançada'):'Defina uma meta'}</span>
+              <b>${goal?(remaining?remaining.toLocaleString('pt-BR')+' ml':'✓'):''}</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="water-progress-track">
+          <div class="water-progress-fill" style="width:${progress}%"></div>
+        </div>
+        <div class="water-progress-caption">
+          <span>0 ml</span>
+          <span>${goal?goal.toLocaleString('pt-BR')+' ml':'Sem meta definida'}</span>
+        </div>
+      </section>
+
+      <section class="water-quick-panel">
+        <div class="water-section-heading">
+          <div>
+            <span class="water-eyebrow">QUICK REGISTER</span>
+            <h3>Registro rápido</h3>
+          </div>
+          <span class="water-section-icon">◌</span>
+        </div>
+
+        <div class="water-quick-buttons">
+          <button class="water-quick-button" onclick="quickWater(150)">
+            <span>+150</span><small>ml</small>
+          </button>
+          <button class="water-quick-button" onclick="quickWater(250)">
+            <span>+250</span><small>ml</small>
+          </button>
+          <button class="water-quick-button" onclick="quickWater(500)">
+            <span>+500</span><small>ml</small>
+          </button>
+        </div>
+
+        <form class="water-custom-form" onsubmit="createWater(event)">
+          <label>
+            <span>QUANTIDADE PERSONALIZADA</span>
+            <input class="field" name="ml" type="number" min="1" placeholder="Quantidade em ml" required>
+          </label>
+          <label>
+            <span>HORÁRIO</span>
+            <input class="field" name="time" type="time" value="${now}">
+          </label>
+          <button class="btn">Adicionar registro</button>
+        </form>
+      </section>
+
+      <section class="water-history-panel">
+        <div class="water-section-heading">
+          <div>
+            <span class="water-eyebrow">DAILY RECORDS</span>
+            <h3>Histórico do dia</h3>
+            <p>${logs.length} registro(s) nesta data</p>
+          </div>
+          <span class="water-history-total">${total.toLocaleString('pt-BR')} ml</span>
+        </div>
+
+        <div class="water-history-list">
+          ${logs.map(x=>`
+            <article class="water-log-card">
+              <div class="water-log-icon">◌</div>
+              <div class="water-log-info">
+                <strong>${Number(x.ml).toLocaleString('pt-BR')} ml</strong>
+                <span>${x.time?'Registrado às '+esc(x.time):'Horário não informado'}</span>
+                ${x.note?`<small>${esc(x.note)}</small>`:''}
+              </div>
+              <div class="water-log-actions">
+                ${action('waterLogs',x.id)}
+                ${delAction('waterLogs',x.id)}
+              </div>
+            </article>
+          `).join('')||`
+            <div class="water-empty">
+              <span>◌</span>
+              <strong>Nenhum registro por enquanto</strong>
+              <p>Seus registros de consumo aparecerão aqui.</p>
+            </div>
+          `}
+        </div>
+      </section>
+
+      <section class="water-goal-panel">
+        <div>
+          <span class="water-eyebrow">DAILY TARGET</span>
+          <h3>Meta de hidratação</h3>
+          <p>Configure sua meta diária de consumo.</p>
+        </div>
+        <form class="water-goal-form" onsubmit="setWaterGoal(event)">
+          <input class="field" name="goal" type="number" min="1"
+            placeholder="Meta em ml" value="${data.settings.waterGoal||''}">
+          <button class="btn secondary">Salvar meta</button>
+        </form>
+      </section>
+
+    </div>
+  `;
+}
 function selectDay(d){selectedDate=d;render()}
 async function quickWater(ml){data.waterLogs.unshift({id:uid(),ml,date:selectedDate,time:new Date().toTimeString().slice(0,5)});await save();toast(`${ml} ml registrados.`)}
 async function createWater(e){e.preventDefault();let f=new FormData(e.target);data.waterLogs.unshift({id:uid(),ml:Number(f.get('ml')),date:selectedDate,time:f.get('time')});await save();toast('Consumo registrado.')}
