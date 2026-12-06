@@ -4299,6 +4299,344 @@ dialog::backdrop{
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
 }
+   /* ATLAS — NOTAS E MEMÓRIA */
+
+.notes-dashboard{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  min-width:0;
+}
+
+.notes-header{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  padding:28px;
+  border:1px solid rgba(177,202,229,.2);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(111,157,204,.2),transparent 42%),
+    linear-gradient(135deg,#142b43,#0b1728 75%);
+}
+
+.notes-header-copy{
+  max-width:540px;
+}
+
+.notes-eyebrow{
+  display:block;
+  margin-bottom:10px;
+  color:#9eb8d2;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.notes-header h2{
+  margin:0;
+  color:#edf4fb;
+  font-size:clamp(24px,4vw,34px);
+  letter-spacing:-1px;
+}
+
+.notes-header p{
+  max-width:430px;
+  margin:10px 0 0;
+  color:#aabbd0;
+  line-height:1.6;
+  font-size:13px;
+}
+
+.notes-header-stats{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.notes-stat{
+  min-width:78px;
+  padding:12px;
+  border:1px solid rgba(205,222,241,.17);
+  border-radius:13px;
+  background:rgba(224,237,250,.06);
+  text-align:center;
+}
+
+.notes-stat strong{
+  display:block;
+  color:#e8f1fa;
+  font-size:22px;
+}
+
+.notes-stat span{
+  color:#a9bdd2;
+  font-size:10px;
+}
+
+.notes-editor-panel,
+.notes-pinned-section,
+.notes-library-section{
+  padding:22px;
+  border:1px solid var(--line,rgba(160,185,215,.2));
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(24,43,64,.88),rgba(12,25,41,.94));
+}
+
+.notes-section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.notes-section-heading h3{
+  margin:0;
+  color:#e8f0f8;
+  font-size:19px;
+}
+
+.notes-section-heading .notes-eyebrow{
+  margin-bottom:5px;
+}
+
+.notes-editor-symbol{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(190,211,235,.24);
+  border-radius:14px;
+  color:#c6d8eb;
+  font-size:23px;
+  background:rgba(185,210,237,.07);
+}
+
+.notes-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.notes-form-row{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:12px;
+}
+
+.notes-writing-area{
+  min-height:145px;
+  resize:vertical;
+  line-height:1.7;
+}
+
+.notes-form-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.notes-form-footer span{
+  color:#91a6bd;
+  font-size:11px;
+}
+
+.notes-section-count{
+  color:#9eb5ce;
+  font-size:10px;
+  letter-spacing:1.3px;
+}
+
+.notes-pinned-grid,
+.notes-library-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.notes-pinned-card,
+.notes-library-card{
+  min-width:0;
+  padding:17px;
+  border:1px solid rgba(170,197,225,.17);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(110,148,187,.11),rgba(12,26,43,.55));
+}
+
+.notes-pinned-card{
+  border-color:rgba(175,204,235,.32);
+  background:linear-gradient(145deg,rgba(104,147,191,.2),rgba(13,29,48,.8));
+}
+
+.notes-card-top,
+.notes-library-card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.notes-pin-label{
+  color:#c5d8ec;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.notes-card-category{
+  color:#a9c0d9;
+  font-size:10px;
+}
+
+.notes-card-date{
+  color:#8399b1;
+  font-size:10px;
+}
+
+.notes-pinned-card h4,
+.notes-library-card h4{
+  margin:15px 0 9px;
+  color:#edf4fb;
+  font-size:16px;
+  overflow-wrap:anywhere;
+}
+
+.notes-pinned-card p,
+.notes-library-card p{
+  margin:0;
+  color:#b1c1d2;
+  font-size:12px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.notes-card-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:17px;
+  padding-top:13px;
+  border-top:1px solid rgba(174,197,222,.13);
+}
+
+.notes-card-footer>span{
+  color:#879db5;
+  font-size:10px;
+}
+
+.notes-card-footer>div,
+.notes-card-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.notes-tags{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.notes-tags span{
+  padding:4px 8px;
+  border:1px solid rgba(174,199,226,.15);
+  border-radius:20px;
+  color:#a9bfd7;
+  font-size:10px;
+  background:rgba(173,202,232,.06);
+}
+
+.notes-card-actions{
+  margin-top:15px;
+  padding-top:12px;
+  border-top:1px solid rgba(174,197,222,.13);
+}
+
+.notes-empty-state{
+  grid-column:1/-1;
+  padding:38px 18px;
+  border:1px dashed rgba(172,198,226,.24);
+  border-radius:16px;
+  text-align:center;
+}
+
+.notes-empty-state>span{
+  color:#b6cce3;
+  font-size:28px;
+}
+
+.notes-empty-state h3{
+  margin:10px 0 5px;
+  color:#e4edf7;
+}
+
+.notes-empty-state p{
+  margin:0;
+  color:#91a7bf;
+  font-size:12px;
+}
+
+.notes-legacy-notice{
+  display:flex;
+  gap:13px;
+  padding:16px;
+  border:1px solid rgba(164,192,221,.2);
+  border-radius:14px;
+  background:rgba(132,165,199,.07);
+}
+
+.notes-legacy-notice>span{
+  color:#c3d7eb;
+  font-size:20px;
+}
+
+.notes-legacy-notice strong{
+  color:#dce8f5;
+  font-size:12px;
+}
+
+.notes-legacy-notice p{
+  margin:5px 0 0;
+  color:#9eb2c8;
+  font-size:11px;
+  line-height:1.5;
+}
+
+@media(max-width:650px){
+  .notes-header{
+    flex-direction:column;
+    align-items:stretch;
+    padding:21px;
+  }
+
+  .notes-header-stats{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .notes-form-row,
+  .notes-pinned-grid,
+  .notes-library-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .notes-editor-panel,
+  .notes-pinned-section,
+  .notes-library-section{
+    padding:16px;
+  }
+}
 </style>
 </head>
 <body>
@@ -6012,7 +6350,165 @@ async function updateShoppingBudget(e,id){
 }
 async function toggleBought(lid,id,checked){let l=data.shoppingLists.find(x=>x.id===lid),i=l?.items.find(x=>x.id===id);if(i)i.done=checked;await save()}
 async function deleteShoppingItem(lid,id){if(!confirm('Excluir este item?'))return;let l=data.shoppingLists.find(x=>x.id===lid);if(l)l.items=l.items.filter(i=>i.id!==id);await save()}
-function renderNotes(){const a=[...data.memoryItems].sort((x,y)=>Number(y.pinned)-Number(x.pinned)||(y.updatedAt||'').localeCompare(x.updatedAt||''));return `<div class="card"><div class="sectionhead"><h2>Nova anotação</h2><span class="tag">${data.memoryItems.length} registros</span></div><form class="formgrid" onsubmit="createMemory(event)"><input class="field" name="title" placeholder="Título" required><select class="field" name="category"><option>Ideias</option><option>Informações importantes</option><option>Estudos</option><option>Projetos</option><option>Pensamentos</option><option>Referências</option><option>Lembretes</option><option>Pessoal</option><option>Outros</option></select><input class="field wide" name="tags" placeholder="Tags separadas por vírgula"><textarea class="field wide" name="content" placeholder="Escreva o que deseja guardar..." required></textarea><button class="btn">Salvar anotação</button></form><h2 style="margin-top:20px">Informações guardadas</h2>${a.map(n=>record(`${n.pinned?'✧ ':''}${esc(n.title)}`,esc(n.content),`${esc(n.category)} • ${n.tags.map(esc).join(', ')} • Atualizado ${dateBR(n.updatedAt)}`,`<button class="btn secondary small" onclick="togglePin('${n.id}')">${n.pinned?'Desafixar':'Fixar'}</button> ${action('memoryItems',n.id)} ${delAction('memoryItems',n.id)}`)).join('')||empty('Suas anotações individuais aparecerão aqui.')}${data.notes?`<div class="notice">O texto original de anotações da versão 2.2 foi preservado. ${esc(data.notes.slice(0,150))}</div>`:''}</div>`}
+function renderNotes(){
+  const a=[...data.memoryItems].sort((x,y)=>
+    Number(y.pinned)-Number(x.pinned)||
+    (y.updatedAt||'').localeCompare(x.updatedAt||'')
+  );
+
+  const pinned=a.filter(n=>n.pinned);
+  const categories=[...new Set(a.map(n=>n.category).filter(Boolean))];
+
+  return `
+    <div class="notes-dashboard">
+
+      <section class="notes-header">
+        <div class="notes-header-copy">
+          <span class="notes-eyebrow">ATLAS PERSONAL ARCHIVE</span>
+          <h2>Notas e Memória</h2>
+          <p>Um espaço para guardar ideias, pensamentos e tudo aquilo que merece permanecer.</p>
+        </div>
+        <div class="notes-header-stats">
+          <div class="notes-stat">
+            <strong>${a.length}</strong>
+            <span>Registros</span>
+          </div>
+          <div class="notes-stat">
+            <strong>${pinned.length}</strong>
+            <span>Fixados</span>
+          </div>
+          <div class="notes-stat">
+            <strong>${categories.length}</strong>
+            <span>Categorias</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="notes-editor-panel">
+        <div class="notes-section-heading">
+          <div>
+            <span class="notes-eyebrow">CAPTURE YOUR THOUGHTS</span>
+            <h3>Nova anotação</h3>
+          </div>
+          <span class="notes-editor-symbol">✧</span>
+        </div>
+
+        <form class="notes-form" onsubmit="createMemory(event)">
+          <div class="notes-form-row">
+            <input class="field" name="title" placeholder="Título da anotação" required>
+            <select class="field" name="category">
+              <option>Ideias</option>
+              <option>Informações importantes</option>
+              <option>Estudos</option>
+              <option>Projetos</option>
+              <option>Pensamentos</option>
+              <option>Referências</option>
+              <option>Lembretes</option>
+              <option>Pessoal</option>
+              <option>Outros</option>
+            </select>
+          </div>
+
+          <input class="field" name="tags" placeholder="Tags separadas por vírgula">
+
+          <textarea class="field notes-writing-area" name="content"
+            placeholder="Comece a escrever aqui..." required></textarea>
+
+          <div class="notes-form-footer">
+            <span>Suas ideias ficam salvas no arquivo pessoal.</span>
+            <button class="btn">Salvar anotação ↗</button>
+          </div>
+        </form>
+      </section>
+
+      ${pinned.length?`
+        <section class="notes-pinned-section">
+          <div class="notes-section-heading">
+            <div>
+              <span class="notes-eyebrow">IMPORTANT RECORDS</span>
+              <h3>Anotações fixadas</h3>
+            </div>
+            <span class="notes-section-count">${pinned.length} FIXADAS</span>
+          </div>
+
+          <div class="notes-pinned-grid">
+            ${pinned.map(n=>`
+              <article class="notes-pinned-card">
+                <div class="notes-card-top">
+                  <span class="notes-pin-label">✧ FIXADA</span>
+                  <span class="notes-card-category">${esc(n.category)}</span>
+                </div>
+                <h4>${esc(n.title)}</h4>
+                <p>${esc(n.content)}</p>
+                <div class="notes-card-footer">
+                  <span>${dateBR(n.updatedAt)}</span>
+                  <div>
+                    <button class="btn secondary small" onclick="togglePin('${n.id}')">Desafixar</button>
+                    ${action('memoryItems',n.id)}
+                    ${delAction('memoryItems',n.id)}
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `:''}
+
+      <section class="notes-library-section">
+        <div class="notes-section-heading">
+          <div>
+            <span class="notes-eyebrow">YOUR PRIVATE COLLECTION</span>
+            <h3>Biblioteca de anotações</h3>
+          </div>
+          <span class="notes-section-count">${a.length} REGISTROS</span>
+        </div>
+
+        <div class="notes-library-grid">
+          ${a.map(n=>`
+            <article class="notes-library-card">
+              <div class="notes-library-card-top">
+                <span class="notes-card-category">${esc(n.category)}</span>
+                <span class="notes-card-date">${dateBR(n.updatedAt)}</span>
+              </div>
+
+              <h4>${esc(n.title)}</h4>
+              <p>${esc(n.content)}</p>
+
+              <div class="notes-tags">
+                ${(n.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}
+              </div>
+
+              <div class="notes-card-actions">
+                <button class="btn secondary small" onclick="togglePin('${n.id}')">
+                  ${n.pinned?'Desafixar':'✧ Fixar'}
+                </button>
+                ${action('memoryItems',n.id)}
+                ${delAction('memoryItems',n.id)}
+              </div>
+            </article>
+          `).join('')||`
+            <div class="notes-empty-state">
+              <span>✧</span>
+              <h3>Sua biblioteca começa aqui</h3>
+              <p>Guarde pensamentos, referências, ideias e descobertas importantes.</p>
+            </div>
+          `}
+        </div>
+      </section>
+
+      ${data.notes?`
+        <div class="notes-legacy-notice">
+          <span>✧</span>
+          <div>
+            <strong>Arquivo anterior preservado</strong>
+            <p>${esc(data.notes.slice(0,150))}</p>
+          </div>
+        </div>
+      `:''}
+
+    </div>
+  `;
+   }
 async function createMemory(e){e.preventDefault();let f=new FormData(e.target);data.memoryItems.unshift({id:uid(),title:f.get('title').trim(),category:f.get('category'),tags:f.get('tags').split(',').map(x=>x.trim()).filter(Boolean),content:f.get('content').trim(),createdAt:today(),updatedAt:today(),pinned:false});await save();toast('Anotação salva.')}
 async function togglePin(id){let n=data.memoryItems.find(x=>x.id===id);if(n)n.pinned=!n.pinned;await save()}
 function renderProjects(){return `<div class="card"><h2>Novo projeto</h2><form class="formgrid" onsubmit="createProject(event)"><input class="field" name="name" placeholder="Nome do projeto" required><select class="field" name="status"><option>em andamento</option><option>pausado</option><option>concluído</option></select><textarea class="field wide" name="detail" placeholder="Descrição, objetivo ou próximo passo"></textarea><button class="btn">Criar projeto</button></form>${data.projects.map(p=>record(esc(p.name),esc(p.detail||''),`Status: ${esc(p.status)}`,action('projects',p.id)+delAction('projects',p.id))).join('')||empty('Nenhum projeto cadastrado.')}</div>`}
