@@ -4962,6 +4962,121 @@ dialog::backdrop{
     padding:16px;
   }
 }
+   /* =================================
+   ATLAS — FOCUS MODE
+================================= */
+
+.focus-dashboard {
+  display: grid;
+  gap: 22px;
+}
+
+.focus-panel {
+  background: linear-gradient(145deg, #101d32, #091323);
+  border: 1px solid rgba(190, 205, 225, .14);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .16);
+}
+
+.focus-heading {
+  color: #dce5f1;
+  font-size: 1.35rem;
+  letter-spacing: .04em;
+}
+
+.focus-description {
+  color: #91a2b9;
+  margin-top: 7px;
+}
+
+.focus-clock {
+  font-size: clamp(58px, 12vw, 92px);
+  font-weight: 300;
+  letter-spacing: .08em;
+  color: #e2eaf5;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 30px 0 12px;
+  text-shadow: 0 0 30px rgba(160, 190, 225, .12);
+}
+
+.focus-status {
+  text-align: center;
+  color: #91a9c5;
+  font-size: .9rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.focus-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.focus-controls .btn {
+  min-width: 105px;
+}
+
+.focus-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.focus-stat {
+  background: rgba(19, 34, 55, .8);
+  border: 1px solid rgba(190, 205, 225, .12);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.focus-stat span {
+  display: block;
+  color: #91a2b9;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  margin-bottom: 10px;
+}
+
+.focus-stat strong {
+  color: #e1eaf5;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.focus-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(190, 205, 225, .12);
+  color: #dce5f1;
+}
+
+.focus-history-item small {
+  display: block;
+  color: #91a2b9;
+  margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+  .focus-panel {
+    padding: 19px;
+  }
+
+  .focus-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-controls .btn {
+    flex: 1 1 40%;
+  }
+}
 </style>
 </head>
 <body>
@@ -5099,7 +5214,231 @@ function action(type,id,label='Editar',danger=false){return `<button class="btn 
 function delAction(type,id){return `<button class="btn danger small" onclick="deleteRecord('${type}','${String(id)}')">Excluir</button>`}
 function delAction(type,id){return `<button class="btn danger small" onclick="deleteRecord('${type}','${String(id)}')">Excluir</button>`}
 function renderFocus(){
-  return `<div class="page-header"><h2>Focus Mode</h2><p>Seu espaço de concentração.</p></div>`;
+  const sessions=data.focusSessions;
+  const completed=sessions.filter(s=>s.completed);
+  const totalMinutes=completed.reduce((sum,s)=>sum+Number(s.duration||0),0);
+
+  return `
+  <div class="page-header">
+    <h2>Focus Mode</h2>
+    <p>Concentração, disciplina e consistência.</p>
+  </div>
+
+  <div class="focus-dashboard">
+
+    <div class="focus-stats">
+      <article class="focus-stat">
+        <span>SESSÕES CONCLUÍDAS</span>
+        <strong>${completed.length}</strong>
+      </article>
+      <article class="focus-stat">
+        <span>TEMPO CONCENTRADO</span>
+        <strong>${(totalMinutes/60).toFixed(1)}h</strong>
+      </article>
+    </div>
+
+    <section class="focus-panel">
+      <h2 class="focus-heading">Modo de concentração</h2>
+      <p class="focus-description">Reserve um momento para aquilo que importa.</p>
+
+      <div class="formgrid" style="margin-top:20px">
+        <label>Tipo de sessão
+          <select class="field" id="focusMode" onchange="changeFocusMode(this.value)">
+            <option value="pomodoro">Pomodoro</option>
+            <option value="free">Cronômetro livre</option>
+          </select>
+        </label>
+
+        <label>Duração (minutos)
+          <input class="field" id="focusDuration" type="number" min="1" max="180" value="25">
+        </label>
+      </div>
+
+      <div class="focus-clock" id="focusClock">25:00</div>
+      <div class="focus-status" id="focusStatus">Pronto para começar</div>
+
+      <div class="focus-controls">
+        <button class="btn" id="focusStart" onclick="startFocus()">Iniciar</button>
+        <button class="btn secondary" onclick="pauseFocus()">Pausar</button>
+        <button class="btn secondary" onclick="finishFocus()">Finalizar</button>
+        <button class="btn secondary" onclick="resetFocus()">Reiniciar</button>
+      </div>
+    </section>
+
+    <section class="focus-panel">
+      <h2 class="focus-heading">Histórico de sessões</h2>
+      <p class="focus-description">Seu progresso ao longo do tempo.</p>
+
+      ${completed.length ? completed.slice().reverse().map(s=>`
+        <div class="focus-history-item">
+          <div>
+            <strong>${esc(s.mode==='free'?'Cronômetro livre':'Pomodoro')}</strong>
+            <small>${esc(s.date)}</small>
+          </div>
+          <strong>${Number(s.duration)} min</strong>
+        </div>
+      `).join('') : '<p class="focus-description">Nenhuma sessão concluída ainda.</p>'}
+    </section>
+
+  </div>
+  `;
+}
+  const sessions=data.focusSessions;
+  const completed=sessions.filter(s=>s.completed);
+  const totalMinutes=completed.reduce((sum,s)=>sum+Number(s.duration||0),0);
+
+  return `
+  <div class="page-header">
+    <h2>Focus Mode</h2>
+    <p>Concentração, disciplina e consistência.</p>
+  </div>
+
+  <div class="home-metrics">
+    <article class="home-metric">
+      <span class="home-label">SESSÕES CONCLUÍDAS</span>
+      <strong>${completed.length}</strong>
+    </article>
+    <article class="home-metric">
+      <span class="home-label">TEMPO CONCENTRADO</span>
+      <strong>${(totalMinutes/60).toFixed(1)}h</strong>
+    </article>
+  </div>
+
+  <section class="card" style="padding:24px;margin-top:20px">
+    <h2>Modo de concentração</h2>
+
+    <div class="formgrid">
+      <label>Tipo de sessão
+        <select class="field" id="focusMode" onchange="changeFocusMode(this.value)">
+          <option value="pomodoro">Pomodoro</option>
+          <option value="free">Cronômetro livre</option>
+        </select>
+      </label>
+
+      <label>Duração (minutos)
+        <input class="field" id="focusDuration" type="number" min="1" max="180" value="25">
+      </label>
+    </div>
+
+    <div style="text-align:center;padding:30px 0">
+      <div id="focusClock" style="font-size:clamp(48px,12vw,76px);font-weight:600;letter-spacing:3px;font-variant-numeric:tabular-nums">25:00</div>
+      <p id="focusStatus">Pronto para começar</p>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="focusStart" onclick="startFocus()">Iniciar</button>
+      <button class="btn secondary" onclick="pauseFocus()">Pausar</button>
+      <button class="btn secondary" onclick="finishFocus()">Finalizar</button>
+      <button class="btn secondary" onclick="resetFocus()">Reiniciar</button>
+    </div>
+  </section>
+
+  <section class="card" style="padding:24px;margin-top:20px">
+    <h2>Histórico de sessões</h2>
+    ${completed.length ? completed.slice().reverse().map(s=>`
+      <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+        <strong>${esc(s.mode==='free'?'Cronômetro livre':'Pomodoro')}</strong>
+        <span>${Number(s.duration)} min</span>
+        <small style="display:block">${esc(s.date)}</small>
+      </div>
+    `).join('') : '<p>Nenhuma sessão concluída ainda.</p>'}
+  </section>
+  `;
+}
+
+let focusTimer=null;
+let focusRemaining=1500;
+let focusStartedAt=null;
+let focusRunning=false;
+let focusElapsed=0;
+
+function changeFocusMode(mode){
+  resetFocus();
+  const duration=document.getElementById('focusDuration');
+  if(duration)duration.disabled=mode==='free';
+}
+
+function updateFocusClock(){
+  const clock=document.getElementById('focusClock');
+  if(!clock)return;
+  const seconds=document.getElementById('focusMode')?.value==='free'
+    ?focusElapsed
+    :focusRemaining;
+  clock.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+
+function startFocus(){
+  if(focusRunning)return;
+  const mode=document.getElementById('focusMode')?.value||'pomodoro';
+  if(mode==='pomodoro'&&!focusStartedAt){
+    const minutes=Number(document.getElementById('focusDuration')?.value||25);
+    if(!Number.isFinite(minutes)||minutes<1||minutes>180){
+      toast('Escolha uma duração entre 1 e 180 minutos.');
+      return;
+    }
+    focusRemaining=Math.round(minutes*60);
+  }
+  focusStartedAt=focusStartedAt||Date.now();
+  focusRunning=true;
+  const status=document.getElementById('focusStatus');
+  if(status)status.textContent='Sessão em andamento';
+  focusTimer=setInterval(()=>{
+    if(mode==='free')focusElapsed++;
+    else focusRemaining--;
+    updateFocusClock();
+    if(mode==='pomodoro'&&focusRemaining<=0){
+      finishFocus();
+      toast('Pomodoro concluído!');
+    }
+  },1000);
+}
+
+function pauseFocus(){
+  if(focusTimer)clearInterval(focusTimer);
+  focusTimer=null;
+  focusRunning=false;
+  const status=document.getElementById('focusStatus');
+  if(status)status.textContent='Sessão pausada';
+}
+
+function resetFocus(){
+  pauseFocus();
+  focusStartedAt=null;
+  focusElapsed=0;
+  const mode=document.getElementById('focusMode')?.value||'pomodoro';
+  const minutes=Number(document.getElementById('focusDuration')?.value||25);
+  focusRemaining=mode==='free'?0:Math.round(minutes*60);
+  updateFocusClock();
+  const status=document.getElementById('focusStatus');
+  if(status)status.textContent='Pronto para começar';
+}
+
+async function finishFocus(){
+  if(!focusStartedAt){
+    pauseFocus();
+    return;
+  }
+  pauseFocus();
+  const mode=document.getElementById('focusMode')?.value||'pomodoro';
+  const elapsed=mode==='free'
+    ?focusElapsed
+    :Math.max(0,Math.round((Date.now()-focusStartedAt)/1000));
+  const minutes=Math.floor(elapsed/60);
+
+  if(minutes>0){
+    data.focusSessions.push({
+      id:uid(),
+      mode,
+      duration:minutes,
+      date:today(),
+      completed:true
+    });
+    await save();
+    toast('Sessão registrada.');
+  }else{
+    toast('Sessão muito curta para registrar.');
+  }
+  resetFocus();
 }
 
 function renderMemoryPalace(){
