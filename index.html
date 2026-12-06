@@ -2259,50 +2259,46 @@ dialog::backdrop{
     margin-left: auto;
   }
 }
-   /* FIX — DISCIPLINAS */
+/* ATLAS — FIX DEFINITIVO DOS CARTÕES DE DISCIPLINAS */
+
+.study-subjects-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 12px;
+}
 
 .study-subject-card {
-  min-width: 0;
-  width: 100%;
-  flex-wrap: nowrap;
+  display: grid !important;
+  grid-template-columns: 40px minmax(0, 1fr) auto !important;
+  align-items: center;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
 }
 
 .study-subject-info {
-  flex: 1 1 auto;
-  min-width: 0;
-  width: 100%;
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  overflow: visible !important;
 }
 
 .study-subject-info h3,
 .study-subject-info p {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: normal !important;
   word-break: normal !important;
   overflow-wrap: break-word !important;
-  white-space: normal !important;
-  hyphens: none;
-}
-
-.study-subject-info h3 {
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.study-subject-info p {
-  font-size: 11px;
-  line-height: 1.5;
+  writing-mode: horizontal-tb !important;
 }
 
 .study-subject-actions {
-  flex-shrink: 0;
-}
-
-.study-subjects-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-@media (max-width: 760px) {
-  .study-subjects-grid {
-    grid-template-columns: 1fr;
-  }
+  display: flex !important;
+  flex-shrink: 0 !important;
 }
 </style>
 </head>
