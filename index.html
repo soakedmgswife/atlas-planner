@@ -6441,6 +6441,52 @@ dialog::backdrop{
     height: 220px;
   }
 }
+   /* ATLAS | GYM TRACKER */
+
+.gym-page{display:flex;flex-direction:column;gap:26px;color:var(--text,#edf1fa)}
+.gym-heading{display:flex;align-items:center;justify-content:space-between;padding:26px;border:1px solid rgba(180,195,220,.14);border-radius:22px;background:linear-gradient(135deg,rgba(40,57,85,.55),rgba(12,22,40,.8))}
+.gym-kicker{display:block;color:#9eabc2;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+.gym-heading h1{font-size:clamp(28px,5vw,42px);margin:0}
+.gym-heading p,.gym-description{color:#aab5c8;font-size:13px;margin:9px 0 0}
+.gym-symbol{display:grid;place-items:center;width:60px;height:60px;border:1px solid rgba(200,215,240,.25);border-radius:50%;color:#dce6f7;font-size:30px;background:rgba(170,190,220,.08)}
+.gym-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gym-stat{padding:18px;border:1px solid rgba(180,195,220,.13);border-radius:16px;background:rgba(25,39,61,.5)}
+.gym-stat span{display:block;color:#9eabc2;font-size:11px}
+.gym-stat strong{display:block;margin-top:9px;font-size:27px;font-weight:600}
+.gym-section{display:flex;flex-direction:column;gap:16px}
+.gym-section-head,.gym-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gym-section-head h2{margin:0;font-size:21px;font-weight:600}
+.gym-days,.gym-goals,.gym-history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gym-card{min-width:0;padding:19px;border:1px solid rgba(180,195,220,.14);border-radius:17px;background:rgba(20,34,55,.62)}
+.gym-card h3{margin:5px 0;font-size:16px;font-weight:600}
+.gym-muted{color:#9eabc2;font-size:11px}
+.gym-exercise{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(180,195,220,.1)}
+.gym-exercise strong,.gym-exercise span{display:block}
+.gym-exercise strong{font-size:13px}
+.gym-exercise span{color:#aab5c8;font-size:11px;margin-top:4px}
+.gym-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.gym-button{border:1px solid rgba(190,207,235,.22);border-radius:10px;padding:10px 14px;color:#eef3fc;background:rgba(115,143,181,.2);font-size:12px;font-weight:600;cursor:pointer}
+.gym-button.secondary{background:rgba(255,255,255,.045);color:#c4cee0}
+.gym-delete{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border:1px solid rgba(200,210,230,.14);border-radius:9px;color:#aab5c8;background:rgba(255,255,255,.04);font-size:19px;cursor:pointer}
+.gym-empty-panel{padding:24px;border:1px dashed rgba(180,195,220,.2);border-radius:15px;text-align:center;color:#9eabc2;font-size:12px;grid-column:1/-1}
+.gym-goals p{color:#c3cee0;font-size:13px}
+.gym-progress{height:7px;margin:13px 0;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.09)}
+.gym-progress span{display:block;height:100%;border-radius:10px;background:#a9bad5}
+.gym-history .gym-card{display:flex;flex-direction:column;gap:12px}
+.gym-notes{margin:0;color:#b9c5d8;font-size:12px;white-space:pre-wrap}
+.gym-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;padding:16px;border:1px solid rgba(180,195,220,.13);border-radius:16px;background:rgba(20,34,55,.55)}
+.gym-weekday,.gym-calendar-day{display:grid;place-items:center;min-height:37px;border-radius:9px;font-size:11px}
+.gym-weekday{color:#9eabc2;font-weight:700}
+.gym-calendar-day{color:#d6deec;background:rgba(255,255,255,.035)}
+.gym-calendar-day.trained{color:#fff;background:rgba(115,150,195,.48);border:1px solid rgba(190,210,240,.35)}
+.gym-calendar-day.today{outline:1px solid #dce6f7;outline-offset:1px}
+@media(max-width:700px){
+  .gym-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gym-days,.gym-goals,.gym-history{grid-template-columns:1fr}
+  .gym-heading{padding:20px}
+  .gym-symbol{width:48px;height:48px;font-size:23px}
+  .gym-card-actions .gym-button{flex:1}
+}
 </style>
 </head>
 <body>
@@ -8144,6 +8190,392 @@ function filterWatchlist(){
     ?filtered.slice().reverse().map(item=>watchlistCard(item)).join('')
     :'<div class="watch-empty"><p>Nenhuma obra encontrada.</p></div>';
 }
+   function renderGym(){
+  const split=data.gymSplit||[];
+  const sessions=data.gymSessions||[];
+  const goals=data.gymGoals||[];
+
+  return `
+    <section class="gym-page">
+
+      <header class="gym-heading">
+        <div>
+          <span class="gym-kicker">ATLAS PERFORMANCE</span>
+          <h1>Gym Tracker</h1>
+          <p>Seu espaço de organização e acompanhamento físico.</p>
+        </div>
+        <div class="gym-symbol">♧</div>
+      </header>
+
+      <div class="gym-stats">
+        <article class="gym-stat">
+          <span>Treinos registrados</span>
+          <strong>${sessions.length}</strong>
+        </article>
+        <article class="gym-stat">
+          <span>Dias planejados</span>
+          <strong>${split.length}</strong>
+        </article>
+        <article class="gym-stat">
+          <span>Exercícios planejados</span>
+          <strong>${split.reduce((n,d)=>n+(d.exercises||[]).length,0)}</strong>
+        </article>
+        <article class="gym-stat">
+          <span>Metas</span>
+          <strong>${goals.length}</strong>
+        </article>
+      </div>
+
+      <div class="gym-section">
+        <div class="gym-section-head">
+          <div>
+            <span class="gym-kicker">ORGANIZAÇÃO</span>
+            <h2>Divisão semanal</h2>
+          </div>
+          <button class="gym-button" onclick="gymAddDay()">+ Novo dia</button>
+        </div>
+
+        <div class="gym-days">
+          ${split.length?split.map(day=>`
+            <article class="gym-card">
+              <div class="gym-card-head">
+                <div>
+                  <span class="gym-muted">${gymDayName(day.day)}</span>
+                  <h3>${esc(day.title)}</h3>
+                </div>
+                <button class="gym-delete" onclick="gymDeleteDay('${day.id}')">×</button>
+              </div>
+
+              ${(day.exercises||[]).map(ex=>`
+                <div class="gym-exercise">
+                  <div>
+                    <strong>${esc(ex.name)}</strong>
+                    <span>${esc(ex.sets)} séries · ${esc(ex.reps)} repetições</span>
+                  </div>
+                  <button class="gym-delete" onclick="gymDeleteExercise('${day.id}','${ex.id}')">×</button>
+                </div>
+              `).join('')}
+
+              <div class="gym-card-actions">
+                <button class="gym-button secondary" onclick="gymAddExercise('${day.id}')">+ Exercício</button>
+                <button class="gym-button" onclick="gymStartSession('${day.id}')">Registrar treino</button>
+              </div>
+            </article>
+          `).join(''):'<div class="gym-empty-panel">Sua divisão semanal aparecerá aqui.</div>'}
+        </div>
+      </div>
+
+      <div class="gym-section">
+        <div class="gym-section-head">
+          <div>
+            <span class="gym-kicker">ACOMPANHAMENTO</span>
+            <h2>Histórico de treinos</h2>
+          </div>
+          <button class="gym-button" onclick="gymNewSession()">+ Treino livre</button>
+        </div>
+
+        <div class="gym-history">
+          ${sessions.length?[...sessions].sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`
+            <article class="gym-card">
+              <div class="gym-card-head">
+                <div>
+                  <span class="gym-muted">${gymDate(s.date)}</span>
+                  <h3>${esc(s.title)}</h3>
+                </div>
+                <button class="gym-delete" onclick="gymDeleteSession('${s.id}')">×</button>
+              </div>
+              ${(s.exercises||[]).map(ex=>`
+                <div class="gym-exercise">
+                  <strong>${esc(ex.name)}</strong>
+                  <span>${esc(ex.sets)} séries · ${esc(ex.reps)} repetições · ${esc(ex.load||'Carga não informada')}</span>
+                </div>
+              `).join('')}
+              <p class="gym-notes">${esc(s.notes||'')}</p>
+              <button class="gym-button secondary" onclick="gymAddSessionExercise('${s.id}')">+ Exercício</button>
+            </article>
+          `).join(''):'<div class="gym-empty-panel">Seus registros aparecerão aqui.</div>'}
+        </div>
+      </div>
+
+      <div class="gym-section">
+        <div class="gym-section-head">
+          <div>
+            <span class="gym-kicker">OBJETIVOS</span>
+            <h2>Metas</h2>
+          </div>
+          <button class="gym-button" onclick="gymAddGoal()">+ Nova meta</button>
+        </div>
+
+        <div class="gym-goals">
+          ${goals.length?goals.map(g=>`
+            <article class="gym-card">
+              <div class="gym-card-head">
+                <h3>${esc(g.title)}</h3>
+                <button class="gym-delete" onclick="gymDeleteGoal('${g.id}')">×</button>
+              </div>
+              <p>${esc(g.current)} / ${esc(g.target)} ${esc(g.unit)}</p>
+              <div class="gym-progress">
+                <span style="width:${Math.min(100,Math.max(0,Number(g.current)/Math.max(1,Number(g.target))*100))}%"></span>
+              </div>
+              <button class="gym-button secondary" onclick="gymUpdateGoal('${g.id}')">Atualizar progresso</button>
+            </article>
+          `).join(''):'<div class="gym-empty-panel">Suas metas aparecerão aqui.</div>'}
+        </div>
+      </div>
+
+      <div class="gym-section">
+        <span class="gym-kicker">CONSISTÊNCIA</span>
+        <h2>Calendário de treinos</h2>
+        <div class="gym-calendar">
+          ${gymCalendarDays(new Date(),sessions)}
+        </div>
+      </div>
+
+    </section>
+  `;
+   }
+   // ===============================
+// GYM TRACKER | FUNÇÕES AUXILIARES
+// ===============================
+
+function gymRefresh(){
+  save();
+  render();
+}
+
+function gymDayName(day){
+  const names={
+    '1':'Segunda',
+    '2':'Terça',
+    '3':'Quarta',
+    '4':'Quinta',
+    '5':'Sexta',
+    '6':'Sábado',
+    '0':'Domingo'
+  };
+  return names[String(day)]||'';
+}
+
+function gymDate(value){
+  if(!value)return '';
+  const p=value.split('-');
+  return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:value;
+}
+
+function gymCalendarDays(month,sessions){
+  const year=month.getFullYear();
+  const m=month.getMonth();
+  const first=new Date(year,m,1).getDay();
+  const count=new Date(year,m+1,0).getDate();
+  const trained=new Set(sessions.map(s=>s.date));
+  let html=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
+    .map(d=>`<span class="gym-weekday">${d}</span>`).join('');
+
+  for(let i=0;i<first;i++){
+    html+='<span class="gym-calendar-day"></span>';
+  }
+
+  for(let d=1;d<=count;d++){
+    const key=`${year}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    html+=`<span class="gym-calendar-day ${trained.has(key)?'trained':''} ${key===today()?'today':''}">${d}</span>`;
+  }
+
+  return html;
+}
+
+// DIVISÃO SEMANAL
+
+function gymAddDay(){
+  const day=prompt('Dia da semana: 1 segunda, 2 terça, 3 quarta, 4 quinta, 5 sexta, 6 sábado, 0 domingo');
+  if(day===null)return;
+
+  if(!['0','1','2','3','4','5','6'].includes(day)){
+    alert('Digite um número de 0 a 6.');
+    return;
+  }
+
+  const title=prompt('Nome do treino:');
+  if(!title?.trim())return;
+
+  data.gymSplit.push({
+    id:uid(),
+    day,
+    title:title.trim(),
+    exercises:[]
+  });
+
+  gymRefresh();
+}
+
+function gymAddExercise(dayId){
+  const day=data.gymSplit.find(x=>String(x.id)===String(dayId));
+  if(!day)return;
+
+  const name=prompt('Nome do exercício:');
+  if(!name?.trim())return;
+
+  const sets=prompt('Quantidade de séries:','3');
+  if(sets===null)return;
+
+  const reps=prompt('Repetições por série:','10');
+  if(reps===null)return;
+
+  const notes=prompt('Observações (opcional):','')||'';
+
+  day.exercises=day.exercises||[];
+  day.exercises.push({
+    id:uid(),
+    name:name.trim(),
+    sets,
+    reps,
+    notes
+  });
+
+  gymRefresh();
+}
+
+function gymDeleteDay(id){
+  if(!confirm('Excluir este dia e seus exercícios da divisão?'))return;
+
+  data.gymSplit=data.gymSplit.filter(x=>String(x.id)!==String(id));
+  gymRefresh();
+}
+
+function gymDeleteExercise(dayId,exerciseId){
+  const day=data.gymSplit.find(x=>String(x.id)===String(dayId));
+  if(!day)return;
+
+  day.exercises=day.exercises.filter(x=>String(x.id)!==String(exerciseId));
+  gymRefresh();
+}
+
+// REGISTRO DE TREINOS
+
+function gymStartSession(dayId){
+  const day=data.gymSplit.find(x=>String(x.id)===String(dayId));
+  if(!day)return;
+
+  const session={
+    id:uid(),
+    date:today(),
+    dayName:gymDayName(day.day),
+    title:day.title,
+    notes:'',
+    exercises:(day.exercises||[]).map(ex=>({
+      name:ex.name,
+      sets:ex.sets,
+      reps:ex.reps,
+      load:''
+    }))
+  };
+
+  data.gymSessions.push(session);
+  gymRefresh();
+
+  alert('Treino registrado no histórico!');
+}
+
+function gymNewSession(){
+  const title=prompt('Nome do treino:','Treino livre');
+  if(!title?.trim())return;
+
+  const date=prompt('Data do treino (AAAA-MM-DD):',today());
+  if(!date)return;
+
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
+    alert('Use o formato AAAA-MM-DD.');
+    return;
+  }
+
+  const notes=prompt('Observações iniciais (opcional):','')||'';
+
+  data.gymSessions.push({
+    id:uid(),
+    date,
+    title:title.trim(),
+    dayName:'Treino livre',
+    notes,
+    exercises:[]
+  });
+
+  gymRefresh();
+}
+
+function gymAddSessionExercise(id){
+  const session=data.gymSessions.find(x=>String(x.id)===String(id));
+  if(!session)return;
+
+  const name=prompt('Nome do exercício:');
+  if(!name?.trim())return;
+
+  const sets=prompt('Quantidade de séries:','3');
+  if(sets===null)return;
+
+  const reps=prompt('Repetições por série:','10');
+  if(reps===null)return;
+
+  const load=prompt('Carga utilizada em kg (opcional):','');
+  if(load===null)return;
+
+  session.exercises=session.exercises||[];
+  session.exercises.push({
+    name:name.trim(),
+    sets,
+    reps,
+    load
+  });
+
+  gymRefresh();
+}
+
+function gymDeleteSession(id){
+  if(!confirm('Excluir este registro de treino?'))return;
+
+  data.gymSessions=data.gymSessions.filter(x=>String(x.id)!==String(id));
+  gymRefresh();
+}
+
+// METAS
+
+function gymAddGoal(){
+  const title=prompt('Nome da meta:');
+  if(!title?.trim())return;
+
+  const target=prompt('Valor desejado:');
+  if(target===null)return;
+
+  const unit=prompt('Unidade (kg, sessões, exercícios etc.):','kg')||'';
+  const deadline=prompt('Prazo (AAAA-MM-DD, opcional):','')||'';
+
+  data.gymGoals.push({
+    id:uid(),
+    title:title.trim(),
+    target,
+    current:0,
+    unit,
+    deadline
+  });
+
+  gymRefresh();
+}
+
+function gymUpdateGoal(id){
+  const goal=data.gymGoals.find(x=>String(x.id)===String(id));
+  if(!goal)return;
+
+  const current=prompt('Progresso atual:',String(goal.current||0));
+  if(current===null)return;
+
+  goal.current=current;
+  gymRefresh();
+}
+
+function gymDeleteGoal(id){
+  if(!confirm('Excluir esta meta?'))return;
+
+  data.gymGoals=data.gymGoals.filter(x=>String(x.id)!==String(id));
+  gymRefresh();
+   }
 function render(){
   const root=$('content');
   const pages={
