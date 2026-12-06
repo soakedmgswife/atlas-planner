@@ -8754,14 +8754,13 @@ function gymDeleteGoal(id){
   data.gymGoals=data.gymGoals.filter(x=>String(x.id)!==String(id));
   gymRefresh();
    }
-   function renderGlobalSearch(){
+   function renderizarPesquisaGlobal(){
   return `
     <section class="global-search-page">
-
       <header class="global-search-header">
         <span class="global-search-eyebrow">ATLAS SYSTEM</span>
         <h2>Busca Global</h2>
-        <p>Um único lugar para encontrar qualquer informação do seu planner.</p>
+        <p>Todo o seu universo organizado em um único lugar.</p>
       </header>
 
       <div class="global-search-box">
@@ -8769,29 +8768,28 @@ function gymDeleteGoal(id){
         <input
           type="search"
           id="globalSearchInput"
-          placeholder="Pesquisar em todo o ATLAS..."
+          placeholder="O que você está procurando?"
           autocomplete="off"
           oninput="globalSearch(this.value)"
         >
-        <span class="global-search-shortcut">GLOBAL</span>
+        <span class="global-search-shortcut">ATLAS</span>
       </div>
 
       <div class="global-search-categories">
-        <span>BUSCA EM TODO O PLANNER</span>
+        <span>BUSCA EM TODOS OS MÓDULOS</span>
       </div>
 
-      <div class="global-search-summary" id="globalSearchSummary">
+      <div id="globalSearchSummary" class="global-search-summary">
         Seus registros estão a um termo de distância.
       </div>
 
-      <div class="global-search-results" id="globalSearchResults">
+      <div id="globalSearchResults" class="global-search-results">
         <div class="global-search-empty">
           <span>⌕</span>
           <h3>O que você procura?</h3>
-          <p>Pesquise tarefas, estudos, biblioteca, treinos, projetos e muito mais.</p>
+          <p>Pesquise em qualquer área do seu ATLAS.</p>
         </div>
       </div>
-
     </section>
   `;
 }
@@ -8820,15 +8818,12 @@ function globalSearch(query){
       <div class="global-search-empty">
         <span>⌕</span>
         <h3>O que você procura?</h3>
-        <p>Pesquise em todos os módulos do ATLAS.</p>
-      </div>
-    `;
+        <p>Pesquise em qualquer área do seu ATLAS.</p>
+      </div>`;
     return;
   }
 
-  const results=[];
-  const ignoredKeys=new Set(['settings']);
-  const sectionNames={
+  const names={
     tasks:'Tarefas',
     habits:'Hábitos',
     events:'Eventos',
@@ -8848,6 +8843,9 @@ function globalSearch(query){
     goals:'Metas'
   };
 
+  const ignored=new Set(['settings']);
+  const results=[];
+
   function scan(value,section,path=''){
     if(value===null || value===undefined || results.length>=100)return;
 
@@ -8860,7 +8858,7 @@ function globalSearch(query){
 
     if(typeof value==='object'){
       Object.entries(value).forEach(([key,item])=>{
-        if(ignoredKeys.has(key))return;
+        if(ignored.has(key))return;
         scan(item,section,path ? `${path}.${key}` : key);
       });
       return;
@@ -8872,7 +8870,7 @@ function globalSearch(query){
 
     if(content.toLowerCase().includes(term)){
       results.push({
-        section:sectionNames[section] || section,
+        section:names[section] || section,
         content,
         path
       });
@@ -8880,7 +8878,7 @@ function globalSearch(query){
   }
 
   Object.entries(data || {}).forEach(([section,value])=>{
-    if(!ignoredKeys.has(section)){
+    if(!ignored.has(section)){
       scan(value,section);
     }
   });
@@ -8894,23 +8892,20 @@ function globalSearch(query){
         <span>⌕</span>
         <h3>Nenhum resultado encontrado</h3>
         <p>Tente pesquisar usando outros termos.</p>
-      </div>
-    `;
+      </div>`;
     return;
   }
 
   container.innerHTML=results.map(item=>`
     <article class="global-search-result">
-      <div class="global-search-result-top">
-        <span class="global-search-result-category">
-          ${globalSearchEscape(item.section)}
-        </span>
-      </div>
+      <span class="global-search-result-category">
+        ${globalSearchEscape(item.section)}
+      </span>
       <p>${globalSearchEscape(item.content)}</p>
       <small>${globalSearchEscape(item.path)}</small>
     </article>
   `).join('');
-   }
+}
 function render(){
   const root=$('content');
   const pages={
