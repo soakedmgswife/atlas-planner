@@ -4637,6 +4637,331 @@ dialog::backdrop{
     padding:16px;
   }
 }
+   /* ATLAS — PROJECT MANAGEMENT */
+
+.projects-dashboard{
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  min-width:0;
+}
+
+.projects-hero{
+  position:relative;
+  overflow:hidden;
+  padding:27px;
+  border:1px solid rgba(176,202,230,.2);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(111,159,207,.2),transparent 40%),
+    linear-gradient(135deg,#172f49,#0b192b 75%);
+}
+
+.projects-hero-copy{
+  position:relative;
+  z-index:1;
+  max-width:500px;
+}
+
+.projects-eyebrow{
+  display:block;
+  margin-bottom:9px;
+  color:#9fb9d4;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.projects-hero h2{
+  margin:0;
+  color:#edf4fb;
+  font-size:32px;
+  letter-spacing:-1px;
+}
+
+.projects-hero p{
+  margin:9px 0 0;
+  color:#a9bdd1;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.projects-hero-symbol{
+  position:absolute;
+  top:12px;
+  right:28px;
+  color:rgba(203,222,243,.13);
+  font-size:105px;
+  font-weight:200;
+}
+
+.projects-overview{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:27px;
+}
+
+.projects-overview-item{
+  padding:13px;
+  border:1px solid rgba(198,218,239,.15);
+  border-radius:13px;
+  background:rgba(218,234,250,.06);
+}
+
+.projects-overview-item strong{
+  display:block;
+  color:#edf4fb;
+  font-size:25px;
+}
+
+.projects-overview-item span{
+  color:#a9bdd1;
+  font-size:10px;
+}
+
+.projects-create-panel,
+.projects-list-section{
+  padding:22px;
+  border:1px solid var(--line,rgba(160,185,215,.2));
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(24,43,64,.88),rgba(12,25,41,.94));
+}
+
+.projects-section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.projects-section-heading h3{
+  margin:0;
+  color:#e8f0f8;
+  font-size:19px;
+}
+
+.projects-section-heading p{
+  margin:5px 0 0;
+  color:#91a7bf;
+  font-size:11px;
+}
+
+.projects-create-icon{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(190,211,235,.24);
+  border-radius:14px;
+  color:#c6d8eb;
+  font-size:25px;
+  background:rgba(185,210,237,.07);
+}
+
+.projects-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.projects-form-row{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:12px;
+}
+
+.projects-description-field{
+  min-height:95px;
+  resize:vertical;
+}
+
+.projects-form-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.projects-form-footer span{
+  color:#91a6bd;
+  font-size:11px;
+}
+
+.projects-total-label{
+  color:#9eb5ce;
+  font-size:10px;
+  letter-spacing:1.3px;
+}
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.project-card{
+  position:relative;
+  overflow:hidden;
+  min-width:0;
+  padding:18px;
+  border:1px solid rgba(170,197,225,.17);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(100,140,181,.12),rgba(12,26,43,.65));
+}
+
+.project-card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,rgba(177,208,239,.7),transparent);
+}
+
+.project-completed:before{
+  background:linear-gradient(90deg,#91b8d7,transparent);
+}
+
+.project-paused:before{
+  background:linear-gradient(90deg,#778da6,transparent);
+}
+
+.project-card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.project-number{
+  color:#829bb5;
+  font-size:9px;
+  letter-spacing:1.3px;
+}
+
+.project-status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#b9cde1;
+  font-size:10px;
+}
+
+.project-status i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#9abbdc;
+}
+
+.project-status-paused i{
+  background:#8496aa;
+}
+
+.project-status-completed i{
+  background:#c0d5e9;
+}
+
+.project-card-symbol{
+  display:grid;
+  place-items:center;
+  width:39px;
+  height:39px;
+  margin-top:20px;
+  border:1px solid rgba(179,204,231,.2);
+  border-radius:12px;
+  color:#c4d8eb;
+  background:rgba(176,207,237,.08);
+  font-size:19px;
+}
+
+.project-card h4{
+  margin:14px 0 8px;
+  color:#edf4fb;
+  font-size:17px;
+  overflow-wrap:anywhere;
+}
+
+.project-description{
+  min-height:42px;
+  margin:0;
+  color:#a9bbce;
+  font-size:12px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.project-card-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:17px;
+  padding-top:13px;
+  border-top:1px solid rgba(174,197,222,.13);
+}
+
+.project-card-footer>span{
+  color:#8299b2;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.project-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.projects-empty{
+  padding:38px 18px;
+  border:1px dashed rgba(172,198,226,.24);
+  border-radius:16px;
+  text-align:center;
+}
+
+.projects-empty>span{
+  color:#b6cce3;
+  font-size:32px;
+}
+
+.projects-empty h3{
+  margin:10px 0 5px;
+  color:#e4edf7;
+}
+
+.projects-empty p{
+  margin:0;
+  color:#91a7bf;
+  font-size:12px;
+}
+
+@media(max-width:650px){
+  .projects-overview{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .projects-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .projects-form-row{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .projects-create-panel,
+  .projects-list-section{
+    padding:16px;
+  }
+}
 </style>
 </head>
 <body>
@@ -6511,7 +6836,140 @@ function renderNotes(){
    }
 async function createMemory(e){e.preventDefault();let f=new FormData(e.target);data.memoryItems.unshift({id:uid(),title:f.get('title').trim(),category:f.get('category'),tags:f.get('tags').split(',').map(x=>x.trim()).filter(Boolean),content:f.get('content').trim(),createdAt:today(),updatedAt:today(),pinned:false});await save();toast('Anotação salva.')}
 async function togglePin(id){let n=data.memoryItems.find(x=>x.id===id);if(n)n.pinned=!n.pinned;await save()}
-function renderProjects(){return `<div class="card"><h2>Novo projeto</h2><form class="formgrid" onsubmit="createProject(event)"><input class="field" name="name" placeholder="Nome do projeto" required><select class="field" name="status"><option>em andamento</option><option>pausado</option><option>concluído</option></select><textarea class="field wide" name="detail" placeholder="Descrição, objetivo ou próximo passo"></textarea><button class="btn">Criar projeto</button></form>${data.projects.map(p=>record(esc(p.name),esc(p.detail||''),`Status: ${esc(p.status)}`,action('projects',p.id)+delAction('projects',p.id))).join('')||empty('Nenhum projeto cadastrado.')}</div>`}
+function renderProjects(){
+  const projects=data.projects;
+  const active=projects.filter(p=>p.status==='em andamento').length;
+  const paused=projects.filter(p=>p.status==='pausado').length;
+  const completed=projects.filter(p=>p.status==='concluído').length;
+
+  const statusLabel={
+    'em andamento':'Em andamento',
+    'pausado':'Pausado',
+    'concluído':'Concluído'
+  };
+
+  return `
+    <div class="projects-dashboard">
+
+      <section class="projects-hero">
+        <div class="projects-hero-copy">
+          <span class="projects-eyebrow">ATLAS PROJECT MANAGEMENT</span>
+          <h2>Projetos</h2>
+          <p>Ideias transformadas em planos. Planos transformados em realizações.</p>
+        </div>
+        <div class="projects-hero-symbol">⌘</div>
+
+        <div class="projects-overview">
+          <div class="projects-overview-item">
+            <strong>${projects.length}</strong>
+            <span>Total de projetos</span>
+          </div>
+          <div class="projects-overview-item">
+            <strong>${active}</strong>
+            <span>Em andamento</span>
+          </div>
+          <div class="projects-overview-item">
+            <strong>${completed}</strong>
+            <span>Concluídos</span>
+          </div>
+          <div class="projects-overview-item">
+            <strong>${paused}</strong>
+            <span>Pausados</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects-create-panel">
+        <div class="projects-section-heading">
+          <div>
+            <span class="projects-eyebrow">NEW INITIATIVE</span>
+            <h3>Criar projeto</h3>
+            <p>Defina uma nova iniciativa para acompanhar.</p>
+          </div>
+          <span class="projects-create-icon">＋</span>
+        </div>
+
+        <form class="projects-form" onsubmit="createProject(event)">
+          <div class="projects-form-row">
+            <input class="field" name="name"
+              placeholder="Nome do projeto" required>
+
+            <select class="field" name="status">
+              <option>em andamento</option>
+              <option>pausado</option>
+              <option>concluído</option>
+            </select>
+          </div>
+
+          <textarea class="field projects-description-field"
+            name="detail"
+            placeholder="Descreva o objetivo, a ideia ou o próximo passo..."></textarea>
+
+          <div class="projects-form-footer">
+            <span>Organize suas iniciativas em um só lugar.</span>
+            <button class="btn">Criar projeto ↗</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="projects-list-section">
+        <div class="projects-section-heading">
+          <div>
+            <span class="projects-eyebrow">YOUR WORKSPACE</span>
+            <h3>Visão geral</h3>
+          </div>
+          <span class="projects-total-label">${projects.length} PROJETOS</span>
+        </div>
+
+        ${projects.length?`
+          <div class="projects-grid">
+            ${projects.map((p,index)=>{
+              const status=p.status||'em andamento';
+              const statusClass=status==='concluído'?'completed':
+                status==='pausado'?'paused':'active';
+
+              return `
+                <article class="project-card project-${statusClass}">
+                  <div class="project-card-top">
+                    <span class="project-number">PROJECT / ${String(index+1).padStart(2,'0')}</span>
+                    <span class="project-status project-status-${statusClass}">
+                      <i></i>${statusLabel[status]||esc(status)}
+                    </span>
+                  </div>
+
+                  <div class="project-card-symbol">
+                    ${status==='concluído'?'✓':status==='pausado'?'Ⅱ':'✧'}
+                  </div>
+
+                  <h4>${esc(p.name)}</h4>
+
+                  <p class="project-description">
+                    ${esc(p.detail||'Nenhuma descrição adicionada.')}
+                  </p>
+
+                  <div class="project-card-footer">
+                    <span>ATLAS WORKSPACE</span>
+                    <div class="project-actions">
+                      ${action('projects',p.id)}
+                      ${delAction('projects',p.id)}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `:`
+          <div class="projects-empty">
+            <span>⌘</span>
+            <h3>Nenhum projeto por enquanto</h3>
+            <p>Seus projetos aparecerão aqui assim que forem criados.</p>
+          </div>
+        `}
+      </section>
+
+    </div>
+  `;
+                                                                                                         }
 async function createProject(e){e.preventDefault();let f=new FormData(e.target);data.projects.unshift({id:uid(),name:f.get('name').trim(),status:f.get('status'),detail:f.get('detail').trim(),createdAt:today()});await save();toast('Projeto criado.')}
 function searchable(){let all=[];const add=(type,label,title,body,meta,id,tags=[])=>all.push({type,label,title:String(title||''),body:String(body||''),meta:String(meta||''),id,tags:Array.isArray(tags)?tags:[]});
 data.academicContents.forEach(x=>add('academicContents','Conteúdo',x.name,`${x.subject} ${x.subcontent||''} ${x.description||''}`,x.status,x.id));data.studyPlans.forEach(x=>add('studyPlans','Planejamento',x.title,x.objective,`${x.date||''} ${x.subject||''}`,x.id));data.questions.forEach(x=>add('questions','Questão',x.statement||x.subject,x.explanation,`${x.subject} ${x.contentName||''} ${x.result}`,x.id));data.errorRecords.forEach(x=>add('errorRecords','Erro',x.reason,x.explanation,`${x.subject} ${x.contentName||''}`,x.id));data.reviewSchedules.forEach(x=>add('reviewSchedules','Revisão',x.contentName,x.subject,x.dueDate,x.id));data.mockExams.forEach(x=>add('mockExams','Simulado',x.name,x.source,x.date,x.id));data.essays.forEach(x=>add('essays','Redação',x.theme,x.notes,x.date,x.id));data.academicGoals.forEach(x=>add('academicGoals','Meta acadêmica',x.title,x.category,x.deadline,x.id));data.tasks.forEach(x=>add('tasks','Tarefa',x.title,x.description,`${x.category||''} ${x.status||''}`,x.id));data.events.forEach(x=>add('events','Evento',x.title,x.description,`${x.date||''} ${x.time||''}`,x.id));data.subjects.forEach(x=>add('subjects','Disciplina',x.name,x.goal,'',x.id));data.logs.forEach(x=>add('logs','Estudo',x.name,x.content,`${x.date||''} ${x.difficulty||''}`,x.id));data.habits.forEach(x=>add('habits','Hábito',x.name,'','',x.id));data.projects.forEach(x=>add('projects','Projeto',x.name,x.detail,x.status,x.id));data.memoryItems.forEach(x=>add('memoryItems','Anotação',x.title,x.content,x.category,x.id,x.tags));data.waterLogs.forEach(x=>add('waterLogs','Água',`${x.ml} ml`,x.note,x.date,x.id));data.meals.forEach(x=>add('meals','Refeição',x.type,x.description,`${x.date||''} ${x.time||''}`,x.id));data.shoppingLists.forEach(l=>{add('shoppingLists','Lista de compras',l.name,l.items.map(i=>i.name).join(', '),`${l.items.filter(i=>!i.done).length} pendentes`,l.id);l.items.forEach(i=>add('shoppingItem:'+l.id,'Compra',i.name,`${i.quantity||''} ${i.unit||''}`,`${l.name} ${i.category||''}`,i.id))});return all}
