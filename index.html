@@ -6487,6 +6487,184 @@ dialog::backdrop{
   .gym-symbol{width:48px;height:48px;font-size:23px}
   .gym-card-actions .gym-button{flex:1}
 }
+   /* =================================
+   ATLAS | GLOBAL SEARCH
+================================= */
+
+.global-search-page{
+  width:100%;
+  max-width:1050px;
+  margin:0 auto;
+  padding:28px 22px;
+  color:var(--text,#e8eaf0);
+}
+
+.global-search-header{
+  margin-bottom:30px;
+}
+
+.global-search-eyebrow{
+  display:block;
+  color:#8295bd;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+.global-search-header h2{
+  font-size:28px;
+  font-weight:600;
+  margin:0 0 9px;
+}
+
+.global-search-header p{
+  color:var(--muted,#9299a9);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.global-search-box{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:17px 20px;
+  border:1px solid rgba(130,149,189,.25);
+  border-radius:15px;
+  background:rgba(25,35,55,.65);
+  transition:border .2s,box-shadow .2s;
+}
+
+.global-search-box:focus-within{
+  border-color:#8295bd;
+  box-shadow:0 0 0 3px rgba(130,149,189,.10);
+}
+
+.global-search-icon{
+  font-size:27px;
+  color:#9aaccd;
+}
+
+.global-search-box input{
+  flex:1;
+  min-width:0;
+  border:none;
+  outline:none;
+  background:transparent;
+  color:inherit;
+  font-size:15px;
+}
+
+.global-search-box input::placeholder{
+  color:#858da0;
+}
+
+.global-search-shortcut{
+  color:#8295bd;
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+
+.global-search-categories{
+  margin:20px 0 12px;
+}
+
+.global-search-categories span{
+  color:#8295bd;
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+.global-search-summary{
+  color:var(--muted,#9299a9);
+  font-size:12px;
+  margin-bottom:17px;
+}
+
+.global-search-results{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.global-search-empty{
+  text-align:center;
+  padding:65px 15px;
+  color:#9299a9;
+}
+
+.global-search-empty>span{
+  display:block;
+  font-size:42px;
+  color:#8295bd;
+  margin-bottom:12px;
+}
+
+.global-search-empty h3{
+  color:var(--text,#e8eaf0);
+  font-size:16px;
+  margin:0 0 8px;
+}
+
+.global-search-empty p{
+  font-size:12px;
+  line-height:1.6;
+}
+
+.global-search-result{
+  padding:16px 18px;
+  border:1px solid rgba(130,149,189,.16);
+  border-radius:12px;
+  background:rgba(25,35,55,.45);
+  transition:background .2s,border .2s;
+}
+
+.global-search-result:hover{
+  background:rgba(45,58,83,.45);
+  border-color:rgba(130,149,189,.35);
+}
+
+.global-search-result-category{
+  display:inline-block;
+  color:#9aaccd;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+.global-search-result p{
+  margin:0;
+  font-size:13px;
+  color:var(--text,#e8eaf0);
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.global-search-result small{
+  display:block;
+  margin-top:9px;
+  color:#8295bd;
+  font-size:10px;
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:600px){
+  .global-search-page{
+    padding:20px 12px;
+  }
+
+  .global-search-header h2{
+    font-size:24px;
+  }
+
+  .global-search-box{
+    padding:14px;
+  }
+
+  .global-search-shortcut{
+    display:none;
+  }
+                                      }
 </style>
 </head>
 <body>
@@ -8576,6 +8754,163 @@ function gymDeleteGoal(id){
   data.gymGoals=data.gymGoals.filter(x=>String(x.id)!==String(id));
   gymRefresh();
    }
+   function renderGlobalSearch(){
+  return `
+    <section class="global-search-page">
+
+      <header class="global-search-header">
+        <span class="global-search-eyebrow">ATLAS SYSTEM</span>
+        <h2>Busca Global</h2>
+        <p>Um único lugar para encontrar qualquer informação do seu planner.</p>
+      </header>
+
+      <div class="global-search-box">
+        <span class="global-search-icon">⌕</span>
+        <input
+          type="search"
+          id="globalSearchInput"
+          placeholder="Pesquisar em todo o ATLAS..."
+          autocomplete="off"
+          oninput="globalSearch(this.value)"
+        >
+        <span class="global-search-shortcut">GLOBAL</span>
+      </div>
+
+      <div class="global-search-categories">
+        <span>BUSCA EM TODO O PLANNER</span>
+      </div>
+
+      <div class="global-search-summary" id="globalSearchSummary">
+        Seus registros estão a um termo de distância.
+      </div>
+
+      <div class="global-search-results" id="globalSearchResults">
+        <div class="global-search-empty">
+          <span>⌕</span>
+          <h3>O que você procura?</h3>
+          <p>Pesquise tarefas, estudos, biblioteca, treinos, projetos e muito mais.</p>
+        </div>
+      </div>
+
+    </section>
+  `;
+}
+
+function globalSearchEscape(value){
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[char]));
+}
+
+function globalSearch(query){
+  const container=document.getElementById('globalSearchResults');
+  const summary=document.getElementById('globalSearchSummary');
+
+  if(!container || !summary)return;
+
+  const term=String(query || '').trim().toLowerCase();
+
+  if(!term){
+    summary.textContent='Seus registros estão a um termo de distância.';
+    container.innerHTML=`
+      <div class="global-search-empty">
+        <span>⌕</span>
+        <h3>O que você procura?</h3>
+        <p>Pesquise em todos os módulos do ATLAS.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const results=[];
+  const ignoredKeys=new Set(['settings']);
+  const sectionNames={
+    tasks:'Tarefas',
+    habits:'Hábitos',
+    events:'Eventos',
+    notes:'Anotações',
+    subjects:'Estudos',
+    studySessions:'Sessões de estudo',
+    focusSessions:'Focus Mode',
+    memoryPalaces:'Palácio da Memória',
+    libraryItems:'Biblioteca',
+    informationWidgets:'Central de Informações',
+    watchlistItems:'Lista de acompanhamento',
+    gymSplit:'Divisão de treinos',
+    gymSessions:'Histórico de treinos',
+    gymGoals:'Metas de treino',
+    shoppingLists:'Listas de compras',
+    projects:'Projetos',
+    goals:'Metas'
+  };
+
+  function scan(value,section,path=''){
+    if(value===null || value===undefined || results.length>=100)return;
+
+    if(Array.isArray(value)){
+      value.forEach((item,index)=>{
+        scan(item,section,`${path}[${index}]`);
+      });
+      return;
+    }
+
+    if(typeof value==='object'){
+      Object.entries(value).forEach(([key,item])=>{
+        if(ignoredKeys.has(key))return;
+        scan(item,section,path ? `${path}.${key}` : key);
+      });
+      return;
+    }
+
+    if(typeof value!=='string' && typeof value!=='number')return;
+
+    const content=String(value);
+
+    if(content.toLowerCase().includes(term)){
+      results.push({
+        section:sectionNames[section] || section,
+        content,
+        path
+      });
+    }
+  }
+
+  Object.entries(data || {}).forEach(([section,value])=>{
+    if(!ignoredKeys.has(section)){
+      scan(value,section);
+    }
+  });
+
+  summary.textContent=
+    `${results.length} resultado(s) encontrado(s) para "${query.trim()}".`;
+
+  if(!results.length){
+    container.innerHTML=`
+      <div class="global-search-empty">
+        <span>⌕</span>
+        <h3>Nenhum resultado encontrado</h3>
+        <p>Tente pesquisar usando outros termos.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML=results.map(item=>`
+    <article class="global-search-result">
+      <div class="global-search-result-top">
+        <span class="global-search-result-category">
+          ${globalSearchEscape(item.section)}
+        </span>
+      </div>
+      <p>${globalSearchEscape(item.content)}</p>
+      <small>${globalSearchEscape(item.path)}</small>
+    </article>
+  `).join('');
+   }
 function render(){
   const root=$('content');
   const pages={
@@ -8590,7 +8925,7 @@ function render(){
     shopping:renderShopping,
     notes:renderNotes,
     projects:renderProjects,
-    search:renderSearch,
+    globalsearch:renderglobalSearch,
     focus:renderFocus,
     memoryPalace:renderMemoryPalace,
     library:renderLibrary,
