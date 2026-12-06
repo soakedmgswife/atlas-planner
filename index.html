@@ -5166,52 +5166,6 @@ function renderHome(){
 
   return `
   <div class="home-layout">
-function render(){
-  const root=$('content');
-  const pages={
-    home:renderHome,
-    calendar:renderCalendar,
-    tasks:renderTasks,
-    studies:renderStudies,
-    academic:renderAcademic,
-    habits:renderHabits,
-    water:renderWater,
-    meals:renderMeals,
-    shopping:renderShopping,
-    notes:renderNotes,
-    projects:renderProjects,
-    search:renderSearch,
-
-    focus:renderFocus,
-    memoryPalace:renderMemoryPalace,
-    library:renderLibrary,
-    information:renderInformation,
-    reports:renderReports,
-    watchlist:renderWatchlist
-  };
-  root.innerHTML=(pages[page]||renderHome)();
-}
-function renderHome(){
-  const day=today();
-  const tasks=data.tasks.filter(t=>t.dueDate===day&&t.status!=='concluída');
-  const done=data.tasks.filter(t=>t.status==='concluída'&&t.completedAt===day).length;
-  const mins=data.logs.filter(l=>l.date===day).reduce((s,l)=>s+Number(l.duration||0),0);
-  const hab=data.habits.length;
-  const checks=data.checks[day]||[];
-  const water=data.waterLogs.filter(x=>x.date===day).reduce((s,x)=>s+Number(x.ml||0),0);
-  const meals=data.meals.filter(x=>x.date===day);
-  const pending=data.shoppingLists.reduce((s,l)=>s+l.items.filter(i=>!i.done).length,0);
-  const events=data.events.filter(e=>e.date>=day)
-    .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))
-    .slice(0,4);
-  const notes=[...data.memoryItems]
-    .sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''))
-    .slice(0,3);
-  const projects=data.projects.filter(p=>p.status!=='concluído');
-  const pinned=data.memoryItems.filter(n=>n.pinned).slice(0,4);
-
-  return `
-  <div class="home-layout">
 
     <section class="home-hero">
       <div class="hero-content">
