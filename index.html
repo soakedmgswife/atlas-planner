@@ -5881,6 +5881,282 @@ dialog::backdrop{
     font-size: 2.5rem;
   }
                              }
+   /* =================================
+   ATLAS — REPORTS
+================================= */
+
+.report-panel {
+  background: linear-gradient(145deg,#101d32,#091323);
+  border: 1px solid rgba(190,205,225,.14);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.14);
+}
+
+.report-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.report-heading h3 {
+  color: #dce5f1;
+  margin: 0;
+}
+
+.report-heading span {
+  color: #8195b0;
+  font-size: .68rem;
+  letter-spacing: .12em;
+}
+
+.report-periods {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.report-period {
+  background: rgba(5,14,27,.55);
+  border: 1px solid rgba(190,205,225,.13);
+  border-radius: 10px;
+  padding: 11px 20px;
+  color: #91a2b9;
+  cursor: pointer;
+  font: inherit;
+}
+
+.report-period.active {
+  background: rgba(126,153,186,.2);
+  border-color: rgba(190,205,225,.4);
+  color: #e2eaf5;
+}
+
+.report-period-label {
+  color: #8195b0;
+  font-size: .8rem;
+  margin: 16px 0 0;
+}
+
+.report-metrics {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.report-metric {
+  background: linear-gradient(145deg,#14243b,#0a1526);
+  border: 1px solid rgba(190,205,225,.13);
+  border-radius: 16px;
+  padding: 21px;
+  min-width: 0;
+}
+
+.report-metric span {
+  display: block;
+  color: #91a2b9;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  margin-bottom: 10px;
+}
+
+.report-metric strong {
+  display: block;
+  color: #e2eaf5;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.report-metric small {
+  display: block;
+  color: #8195b0;
+  margin-top: 8px;
+  font-size: .76rem;
+}
+
+.report-subject-list {
+  display: grid;
+  gap: 19px;
+}
+
+.report-subject-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.report-subject-info span {
+  color: #c4d2e4;
+  font-size: .9rem;
+}
+
+.report-subject-info strong {
+  color: #a9bfdc;
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.report-bar {
+  height: 8px;
+  background: rgba(190,205,225,.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.report-bar div {
+  height: 100%;
+  background: linear-gradient(90deg,#758ba9,#c1d0e2);
+  border-radius: inherit;
+}
+
+.report-task-progress {
+  height: 10px;
+  border-radius: 20px;
+  background: rgba(190,205,225,.1);
+  overflow: hidden;
+}
+
+.report-task-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,#7189a9,#c4d2e4);
+  border-radius: inherit;
+}
+
+.report-task-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 14px 0 20px;
+  color: #a6b6ca;
+  font-size: .82rem;
+}
+
+.report-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: #91a9c5;
+}
+
+.report-dot.pending {
+  background: #586a83;
+}
+
+.report-task-list,
+.report-habit-list,
+.report-goal-list {
+  display: grid;
+  gap: 10px;
+}
+
+.report-task-item,
+.report-habit-item,
+.report-goal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  background: rgba(5,14,27,.45);
+  border: 1px solid rgba(190,205,225,.09);
+  border-radius: 11px;
+}
+
+.report-task-item span,
+.report-habit-item span,
+.report-goal strong {
+  color: #dce5f1;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+
+.report-task-item span.is-done {
+  color: #91a9c5;
+}
+
+.report-task-item small,
+.report-habit-item small,
+.report-goal small {
+  color: #8195b0;
+  font-size: .76rem;
+  flex-shrink: 0;
+}
+
+.report-simple-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: rgba(5,14,27,.45);
+  border-radius: 13px;
+  margin-bottom: 14px;
+}
+
+.report-simple-stat strong {
+  color: #e2eaf5;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.report-simple-stat span {
+  color: #91a2b9;
+  font-size: .85rem;
+}
+
+.report-goal {
+  align-items: flex-start;
+}
+
+.report-goal strong {
+  display: block;
+}
+
+.report-goal small {
+  display: block;
+  margin-top: 6px;
+}
+
+.report-empty,
+.report-footnote {
+  color: #8195b0;
+  font-size: .84rem;
+  line-height: 1.55;
+}
+
+.report-footnote {
+  margin-top: 16px;
+}
+
+@media(max-width:600px) {
+  .report-panel {
+    padding: 18px;
+  }
+
+  .report-metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .report-metric {
+    padding: 15px;
+  }
+
+  .report-metric strong {
+    font-size: 1.65rem;
+  }
+
+  .report-task-item,
+  .report-habit-item {
+    align-items: flex-start;
+  }
+   }
 </style>
 </head>
 <body>
@@ -7011,9 +7287,225 @@ async function loadInformationWeather(){
   }
    }
 
-function renderReports(){
-  return `<div class="page-header"><h2>Reports</h2><p>Acompanhe seus resultados.</p></div>`;
+function reportDateKey(date){
+  const d=new Date(date);
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,'0'),
+    String(d.getDate()).padStart(2,'0')
+  ].join('-');
 }
+
+function reportPeriodRange(period){
+  const now=new Date();
+  const end=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let start=new Date(end);
+
+  if(period==='day'){
+    // Apenas o dia atual.
+  }else if(period==='week'){
+    const weekday=(end.getDay()+6)%7;
+    start.setDate(start.getDate()-weekday);
+  }else{
+    start=new Date(end.getFullYear(),end.getMonth(),1);
+  }
+
+  return {start,end};
+}
+
+function reportInRange(date,range){
+  if(!date)return false;
+  const d=new Date(String(date).slice(0,10)+'T12:00:00');
+  return !isNaN(d)&&d>=range.start&&d<=range.end;
+}
+
+function reportTaskDone(task){
+  return task.status==='concluída'||
+    task.status==='concluida'||
+    task.status==='concluído'||
+    task.status==='concluido'||
+    task.done===true;
+}
+
+function renderReports(){
+  const period=window.atlasReportPeriod||'week';
+  const range=reportPeriodRange(period);
+
+  const logs=data.logs.filter(l=>reportInRange(l.date,range));
+  const tasks=data.tasks.filter(t=>reportInRange(t.createdAt||t.date,range));
+  const completedTasks=tasks.filter(reportTaskDone);
+  const pendingTasks=tasks.filter(t=>!reportTaskDone(t));
+
+  const studyMinutes=logs.reduce((sum,l)=>{
+    return sum+Math.max(0,Number(l.duration)||0);
+  },0);
+
+  const studyHours=(studyMinutes/60).toFixed(1);
+  const completion=tasks.length
+    ?Math.round(completedTasks.length/tasks.length*100):0;
+
+  const goals=data.academicGoals||[];
+  const habits=data.habits||[];
+
+  const periodLabels={
+    day:'Hoje',
+    week:'Esta semana',
+    month:'Este mês'
+  };
+
+  const subjectTotals={};
+  logs.forEach(log=>{
+    const subject=log.subject||log.content||'Estudo sem categoria';
+    subjectTotals[subject]=(subjectTotals[subject]||0)+(Number(log.duration)||0);
+  });
+
+  const subjects=Object.entries(subjectTotals)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,6);
+
+  const maxSubject=Math.max(1,...subjects.map(x=>x[1]));
+
+  return `
+    <div class="page-header">
+      <h2>Reports</h2>
+      <p>Indicadores, evolução e visão geral do seu desempenho.</p>
+    </div>
+
+    <section class="report-panel">
+      <div class="report-heading">
+        <h3>Período de análise</h3>
+        <span>ANALYTICS</span>
+      </div>
+
+      <div class="report-periods">
+        <button class="report-period ${period==='day'?'active':''}" onclick="changeReportPeriod('day')">Diário</button>
+        <button class="report-period ${period==='week'?'active':''}" onclick="changeReportPeriod('week')">Semanal</button>
+        <button class="report-period ${period==='month'?'active':''}" onclick="changeReportPeriod('month')">Mensal</button>
+      </div>
+
+      <p class="report-period-label">${periodLabels[period]||'Esta semana'} · ${reportDateKey(range.start)} até ${reportDateKey(range.end)}</p>
+    </section>
+
+    <div class="report-metrics">
+      <article class="report-metric">
+        <span>HORAS DE ESTUDO</span>
+        <strong>${studyHours}h</strong>
+        <small>${studyMinutes} minutos registrados</small>
+      </article>
+
+      <article class="report-metric">
+        <span>TAREFAS CONCLUÍDAS</span>
+        <strong>${completedTasks.length}</strong>
+        <small>Dentro do período</small>
+      </article>
+
+      <article class="report-metric">
+        <span>TAREFAS PENDENTES</span>
+        <strong>${pendingTasks.length}</strong>
+        <small>Dentro do período</small>
+      </article>
+
+      <article class="report-metric">
+        <span>TAXA DE CONCLUSÃO</span>
+        <strong>${completion}%</strong>
+        <small>${tasks.length} tarefas registradas</small>
+      </article>
+    </div>
+
+    <section class="report-panel">
+      <div class="report-heading">
+        <h3>Distribuição dos estudos</h3>
+        <span>STUDY ANALYSIS</span>
+      </div>
+
+      ${subjects.length?`
+        <div class="report-subject-list">
+          ${subjects.map(([name,minutes])=>`
+            <div class="report-subject">
+              <div class="report-subject-info">
+                <span>${esc(name)}</span>
+                <strong>${(minutes/60).toFixed(1)}h</strong>
+              </div>
+              <div class="report-bar">
+                <div style="width:${minutes/maxSubject*100}%"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `:'<p class="report-empty">Ainda não existem registros de estudo neste período.</p>'}
+    </section>
+
+    <section class="report-panel">
+      <div class="report-heading">
+        <h3>Tarefas</h3>
+        <span>TASK OVERVIEW</span>
+      </div>
+
+      <div class="report-task-progress">
+        <div class="report-task-progress-fill" style="width:${completion}%"></div>
+      </div>
+
+      <div class="report-task-legend">
+        <span><i class="report-dot done"></i> Concluídas: ${completedTasks.length}</span>
+        <span><i class="report-dot pending"></i> Pendentes: ${pendingTasks.length}</span>
+      </div>
+
+      <div class="report-task-list">
+        ${tasks.length?tasks.slice(0,8).map(t=>`
+          <div class="report-task-item">
+            <span class="${reportTaskDone(t)?'is-done':''}">${esc(t.title||t.name||'Tarefa')}</span>
+            <small>${reportTaskDone(t)?'Concluída':'Pendente'}</small>
+          </div>
+        `).join(''):'<p class="report-empty">Nenhuma tarefa registrada neste período.</p>'}
+      </div>
+    </section>
+
+    <section class="report-panel">
+      <div class="report-heading">
+        <h3>Hábitos</h3>
+        <span>HABIT TRACKING</span>
+      </div>
+
+      <div class="report-simple-stat">
+        <strong>${habits.length}</strong>
+        <span>hábitos cadastrados no ATLAS</span>
+      </div>
+
+      <div class="report-habit-list">
+        ${habits.length?habits.map(h=>`
+          <div class="report-habit-item">
+            <span>${esc(h.name||h.title||'Hábito')}</span>
+            <small>Em acompanhamento</small>
+          </div>
+        `).join(''):'<p class="report-empty">Nenhum hábito cadastrado.</p>'}
+      </div>
+      <p class="report-footnote">O total de hábitos cadastrados é exibido aqui. A taxa de cumprimento será integrada ao formato de registros do seu rastreador de hábitos.</p>
+    </section>
+
+    <section class="report-panel">
+      <div class="report-heading">
+        <h3>Metas acadêmicas</h3>
+        <span>GOALS</span>
+      </div>
+
+      <div class="report-goal-list">
+        ${goals.length?goals.map(g=>`
+          <article class="report-goal">
+            <div>
+              <strong>${esc(g.title||g.name||'Meta acadêmica')}</strong>
+              <small>${esc(g.status||'Em acompanhamento')}</small>
+            </div>
+          </article>
+        `).join(''):'<p class="report-empty">Nenhuma meta acadêmica cadastrada.</p>'}
+      </div>
+    </section>
+  `;
+}
+
+function changeReportPeriod(period){
+  window.atlasReportPeriod=period;
+  render();
+   }
 
 function renderWatchlist(){
   return `<div class="page-header"><h2>Watchlist</h2><p>Seu catálogo pessoal de entretenimento.</p></div>`;
